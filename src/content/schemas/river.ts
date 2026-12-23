@@ -97,11 +97,29 @@ export const RiverContentSchema = z
     laterStops: z.array(
       z.object({ id: SlugSchema, word: TextSchema, meaning: TextSchema }),
     ),
+    challenge: z
+      .array(
+        z
+          .object({
+            id: SlugSchema,
+            action: TextSchema,
+            teacherSays: z.array(TextSchema).min(1),
+          })
+          .strict(),
+      )
+      .min(3),
   })
   .strict()
   .refine(
     ({ stops }) => new Set(stops.map(({ id }) => id)).size === stops.length,
     { message: 'River stop IDs must be unique' },
+  )
+  .refine(
+    ({ challenge, laterStops, stops }) =>
+      challenge.every(({ id }) =>
+        [...stops, ...laterStops].some((word) => word.id === id),
+      ),
+    { message: 'Every challenge word must be a stop or a later stop' },
   )
 
 export type RiverContent = z.infer<typeof RiverContentSchema>

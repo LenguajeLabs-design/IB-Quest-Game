@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { riverContent } from '../../content/river'
 import type { RiverOption, RiverStopContent } from '../../content/schemas/river'
@@ -7,10 +7,13 @@ import { MusicButton } from '../../lib/MusicButton'
 import { speak, stopSpeaking } from '../../lib/speech'
 import {
   DisplayBoard,
+  Feedback,
   HomeText,
   LanguagePicker,
+  OptionButton,
   Panda,
   SpeakButton,
+  StepHeading,
   StreamPicture,
 } from './parts'
 import { Photo } from './Photo'
@@ -22,83 +25,6 @@ import { useHomeLanguage } from './useHomeLanguage'
 type StepProps = { onNext: () => void; stop: RiverStopContent }
 
 const stepNames = ['Hear it', 'Do it', 'Say it', 'Win it'] as const
-
-function StepHeading({
-  children,
-  homeOf = children,
-}: {
-  children: string
-  homeOf?: string
-}) {
-  const ref = useRef<HTMLHeadingElement>(null)
-  useEffect(() => ref.current?.focus(), [])
-  return (
-    <h1 className={styles.stepHeading} ref={ref} tabIndex={-1}>
-      {children}
-      <HomeText text={homeOf} />
-    </h1>
-  )
-}
-
-function Feedback({
-  good,
-  home,
-  text,
-}: {
-  good: boolean
-  home?: string | undefined
-  text: string | null
-}) {
-  const { translate } = useHomeLanguage()
-  const homeLine = home ?? (text ? translate(text) : undefined)
-
-  return (
-    <div className={styles.feedbackRow} aria-live="polite">
-      {text ? (
-        <p className={good ? styles.feedbackGood : styles.feedbackTry}>
-          <strong>{good ? 'Yes!' : 'Try again.'}</strong>{' '}
-          {text.replace(/^Yes!\s*/, '')}
-          {homeLine ? (
-            <HomeText
-              text={text}
-              home={
-                good
-                  ? homeLine
-                  : (joinHome(translate('Try again.'), homeLine) ?? homeLine)
-              }
-            />
-          ) : null}
-        </p>
-      ) : null}
-    </div>
-  )
-}
-
-function OptionButton({
-  onPick,
-  option,
-  picked,
-}: {
-  onPick: () => void
-  option: RiverOption
-  picked: boolean
-}) {
-  const state = picked ? (option.correct ? styles.right : styles.wrong) : ''
-  return (
-    <div className={styles.optionRow}>
-      <button
-        aria-pressed={picked}
-        className={`${styles.option} ${state}`}
-        type="button"
-        onClick={onPick}
-      >
-        {option.text}
-        <HomeText text={option.text} />
-      </button>
-      <SpeakButton label={`Hear: ${option.text}`} text={option.text} />
-    </div>
-  )
-}
 
 function HearStep({ onNext, stop }: StepProps) {
   const [picked, setPicked] = useState<RiverOption | null>(null)
@@ -366,7 +292,7 @@ function WinStep({
 }) {
   const { translate } = useHomeLanguage()
   const allDone = completed.length === riverContent.stops.length
-  const next = getNextStop({ completed, steps: {} })
+  const next = getNextStop({ completed })
 
   return (
     <div className={styles.win}>
@@ -387,15 +313,17 @@ function WinStep({
       </p>
       <DisplayBoard completed={completed} />
       <div className={styles.winLinks}>
-        {allDone ? null : (
+        {allDone ? (
+          <Link className={styles.mainButton} to="/river/challenge">
+            What did my teacher mean?
+            <HomeText text="What did my teacher mean?" />
+          </Link>
+        ) : (
           <Link className={styles.mainButton} to={`/river/${next.id}`}>
             Next: {next.word}
           </Link>
         )}
-        <Link
-          className={allDone ? styles.mainButton : styles.quietButton}
-          to="/river"
-        >
+        <Link className={styles.quietButton} to="/river">
           Back to the river
           <HomeText text="Back to the river" />
         </Link>

@@ -21,8 +21,11 @@ export function RiverMap() {
   const { translate } = useHomeLanguage()
   const nextStop = getNextStop(progress)
   const allDone = progress.completed.length === riverContent.stops.length
+  const challengeDone = progress.challengeBest !== null
   const greeting = allDone
-    ? 'You did it! I am ready to talk about my inquiry.'
+    ? challengeDone
+      ? 'You did it! I am ready to talk about my inquiry.'
+      : 'You finished the stops! Now try the big challenge.'
     : 'Help me get ready for my PYPx! I need to learn what my teacher’s words mean.'
 
   return (
@@ -93,6 +96,42 @@ export function RiverMap() {
           })}
         </ol>
 
+        <Link
+          className={`${styles.challengeCard} ${allDone && !challengeDone ? styles.stopNext : ''}`}
+          to="/river/challenge"
+        >
+          <span className={styles.challengeIcon} aria-hidden="true">
+            👂
+          </span>
+          <div>
+            <strong>
+              What did my teacher mean?
+              <HomeText text="What did my teacher mean?" />
+            </strong>
+            <span>
+              All the words are mixed up. Listen, then choose what to do.
+              <HomeText text="All the words are mixed up. Listen, then choose what to do." />
+            </span>
+          </div>
+          <em>
+            {challengeDone ? (
+              <span
+                aria-label={`Best score: ${progress.challengeBest} of ${riverContent.challenge.length}`}
+                role="img"
+              >
+                ★ {progress.challengeBest} / {riverContent.challenge.length}
+              </span>
+            ) : (
+              <>
+                {allDone ? 'Play' : 'Best after the three stops'}
+                <HomeText
+                  text={allDone ? 'Play' : 'Best after the three stops'}
+                />
+              </>
+            )}
+          </em>
+        </Link>
+
         <DisplayBoard completed={progress.completed} />
 
         <section className={styles.laterStops} aria-labelledby="later-title">
@@ -125,7 +164,7 @@ export function RiverMap() {
           </ul>
         </section>
 
-        {progress.completed.length > 0 ? (
+        {progress.completed.length > 0 || challengeDone ? (
           <div className={styles.resetRow}>
             {confirmReset ? (
               <>

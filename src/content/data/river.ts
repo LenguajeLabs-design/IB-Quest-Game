@@ -430,6 +430,11 @@ export const riverData = {
   ],
   laterStops: [
     {
+      id: 'central-idea',
+      word: 'Central idea',
+      meaning: 'The one big idea we are learning about.',
+    },
+    {
       id: 'finding-out',
       word: 'Finding out',
       meaning: 'Getting information: reading, asking, watching.',
@@ -448,6 +453,73 @@ export const riverData = {
       id: 'taking-action',
       word: 'Taking action',
       meaning: 'Doing something with what I learned.',
+    },
+  ],
+  /** Each word needs one action and some things a teacher might say. */
+  challenge: [
+    {
+      id: 'tuning-in',
+      action: 'Share what I already know and wonder',
+      teacherSays: [
+        'Before we start, let’s do some tuning in.',
+        'Today we are still tuning in.',
+      ],
+    },
+    {
+      id: 'central-idea',
+      action: 'Say the one big idea I am learning about',
+      teacherSays: [
+        'What is your central idea?',
+        'Let’s go back to the central idea.',
+      ],
+    },
+    {
+      id: 'lines-of-inquiry',
+      action: 'Look at the smaller parts of the big idea',
+      teacherSays: [
+        'Let’s check our lines of inquiry.',
+        'Tell me about your lines of inquiry.',
+      ],
+    },
+    {
+      id: 'finding-out',
+      action: 'Read, ask and watch to get information',
+      teacherSays: [
+        'This week is all about finding out.',
+        'How will you do your finding out?',
+      ],
+    },
+    {
+      id: 'sorting-out',
+      action: 'Group my notes and look for patterns',
+      teacherSays: [
+        'Your group is ready for sorting out.',
+        'Let’s spend today sorting out.',
+      ],
+    },
+    {
+      id: 'going-further',
+      action: 'Follow a new question more deeply',
+      teacherSays: [
+        'I think you are ready for going further.',
+        'What will you do for going further?',
+      ],
+    },
+    {
+      id: 'making-conclusions',
+      action: 'Say what I think now, and why',
+      teacherSays: [
+        'It is time to start making conclusions.',
+        'Today you will be making conclusions.',
+      ],
+    },
+    {
+      id: 'taking-action',
+      action: 'Use what I learned to help or change something',
+      teacherSays: [
+        'How will your group be taking action?',
+        'Let’s plan for taking action.',
+      ],
     },
   ],
 } satisfies RiverContent

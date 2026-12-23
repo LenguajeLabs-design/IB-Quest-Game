@@ -8,11 +8,17 @@ const LAST_STEP = 3
 const ProgressSchema = z.object({
   completed: z.array(z.string()),
   steps: z.record(z.string(), z.number().int().min(0).max(LAST_STEP)),
+  // Most words understood first time. Older saves do not have this.
+  challengeBest: z.number().int().min(0).nullable().default(null),
 })
 
 export type RiverProgress = z.infer<typeof ProgressSchema>
 
-const emptyProgress: RiverProgress = { completed: [], steps: {} }
+const emptyProgress: RiverProgress = {
+  completed: [],
+  steps: {},
+  challengeBest: null,
+}
 
 function loadProgress(): RiverProgress {
   try {
@@ -37,7 +43,7 @@ function saveProgress(progress: RiverProgress) {
   }
 }
 
-export function getNextStop(progress: RiverProgress) {
+export function getNextStop(progress: Pick<RiverProgress, 'completed'>) {
   const next =
     riverContent.stops.find(({ id }) => !progress.completed.includes(id)) ??
     riverContent.stops[0]
@@ -58,6 +64,7 @@ export function useRiverProgress() {
       const current = loadProgress()
       const finished = step >= LAST_STEP
       update({
+        ...current,
         completed:
           finished && !current.completed.includes(stopId)
             ? [...current.completed, stopId]
@@ -69,7 +76,18 @@ export function useRiverProgress() {
     [update],
   )
 
+  const saveChallenge = useCallback(
+    (score: number) => {
+      const current = loadProgress()
+      update({
+        ...current,
+        challengeBest: Math.max(score, current.challengeBest ?? 0),
+      })
+    },
+    [update],
+  )
+
   const reset = useCallback(() => update(emptyProgress), [update])
 
-  return { progress, goToStep, reset }
+  return { progress, goToStep, saveChallenge, reset }
 }

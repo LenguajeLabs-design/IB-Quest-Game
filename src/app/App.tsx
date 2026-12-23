@@ -71,6 +71,18 @@ export function HomePage() {
   const nextStop = getNextStop(progress)
   const doneCount = progress.completed.length
   const stopCount = riverContent.stops.length
+  const allDone = doneCount === stopCount
+  const next = allDone
+    ? {
+        path: '/river/challenge',
+        title: 'What did my teacher mean?',
+        text: 'Listen to your teacher, then choose what to do.',
+      }
+    : {
+        path: `/river/${nextStop.id}`,
+        title: nextStop.word,
+        text: simpleEnglish ? nextStop.meaning : nextStop.goal,
+      }
 
   if (!mission) {
     throw new Error('The content registry does not contain a starting mission.')
@@ -141,7 +153,9 @@ export function HomePage() {
                 aria-label="Hear welcome message"
                 onClick={() =>
                   speak(
-                    `Welcome, Explorer. Your next stop is ${nextStop.word}, on Inquiry River.`,
+                    allDone
+                      ? 'Welcome, Explorer. You are ready for the big challenge: What did my teacher mean?'
+                      : `Welcome, Explorer. Your next stop is ${nextStop.word}, on Inquiry River.`,
                   )
                 }
               >
@@ -212,10 +226,10 @@ export function HomePage() {
               <span>★</span>
             </div>
             <div className={styles.missionCopy}>
-              <p>{doneCount === stopCount ? 'Play again' : 'Your next stop'}</p>
-              <h2>{nextStop.word}</h2>
-              <span>{simpleEnglish ? nextStop.meaning : nextStop.goal}</span>
-              <Link to={`/river/${nextStop.id}`}>
+              <p>{allDone ? 'Your big challenge' : 'Your next stop'}</p>
+              <h2>{next.title}</h2>
+              <span>{next.text}</span>
+              <Link to={next.path}>
                 Continue <span aria-hidden="true">›</span>
               </Link>
             </div>

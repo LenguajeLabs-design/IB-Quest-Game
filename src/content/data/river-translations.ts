@@ -675,6 +675,136 @@ export const riverContentTranslations: Translations = {
     ko: '배운 것으로 무언가를 해요.',
     de: 'Mit dem, was ich gelernt habe, etwas tun.',
   },
+  'Central idea': {
+    'zh-Hans': '中心思想',
+    ko: '중심 아이디어',
+    de: 'Zentrale Idee',
+  },
+  'The one big idea we are learning about.': {
+    'zh-Hans': '我们正在学习的那一个大概念。',
+    ko: '우리가 배우고 있는 하나의 큰 생각이에요.',
+    de: 'Die eine große Idee, über die wir lernen.',
+  },
+  'Share what I already know and wonder': {
+    'zh-Hans': '说说我已经知道什么、想知道什么',
+    ko: '내가 이미 아는 것과 궁금한 것 말하기',
+    de: 'Erzählen, was ich schon weiß und was ich mich frage',
+  },
+  'Before we start, let’s do some tuning in.': {
+    'zh-Hans': '开始之前，我们先来做 “tuning in”。',
+    ko: '시작하기 전에 “tuning in”을 해 봅시다.',
+    de: 'Bevor wir anfangen, machen wir „tuning in“.',
+  },
+  'Today we are still tuning in.': {
+    'zh-Hans': '今天我们还在做 “tuning in”。',
+    ko: '오늘도 계속 “tuning in”을 해요.',
+    de: 'Heute sind wir noch beim „tuning in“.',
+  },
+  'Say the one big idea I am learning about': {
+    'zh-Hans': '说出我正在学习的那一个大概念',
+    ko: '내가 배우고 있는 하나의 큰 생각 말하기',
+    de: 'Die eine große Idee sagen, über die ich lerne',
+  },
+  'What is your central idea?': {
+    'zh-Hans': '你的 “central idea” 是什么？',
+    ko: '여러분의 “central idea”는 무엇인가요?',
+    de: 'Was ist deine „central idea“?',
+  },
+  'Let’s go back to the central idea.': {
+    'zh-Hans': '我们回到 “central idea”。',
+    ko: '“central idea”로 다시 돌아가 봅시다.',
+    de: 'Gehen wir zurück zur „central idea“.',
+  },
+  'Look at the smaller parts of the big idea': {
+    'zh-Hans': '看看大概念的几个小部分',
+    ko: '큰 생각의 작은 부분들 살펴보기',
+    de: 'Die kleineren Teile der großen Idee anschauen',
+  },
+  'Let’s check our lines of inquiry.': {
+    'zh-Hans': '我们来检查一下 “lines of inquiry”。',
+    ko: '우리의 “lines of inquiry”를 확인해 봅시다.',
+    de: 'Prüfen wir unsere „lines of inquiry“.',
+  },
+  'Tell me about your lines of inquiry.': {
+    'zh-Hans': '跟我说说你的 “lines of inquiry”。',
+    ko: '여러분의 “lines of inquiry”에 대해 말해 주세요.',
+    de: 'Erzähl mir von deinen „lines of inquiry“.',
+  },
+  'Read, ask and watch to get information': {
+    'zh-Hans': '通过阅读、提问和观察来获取信息',
+    ko: '읽고, 묻고, 관찰해서 정보 모으기',
+    de: 'Lesen, fragen und beobachten, um Informationen zu bekommen',
+  },
+  'This week is all about finding out.': {
+    'zh-Hans': '这个星期我们主要做 “finding out”。',
+    ko: '이번 주에는 “finding out”을 해요.',
+    de: 'Diese Woche geht es nur um „finding out“.',
+  },
+  'How will you do your finding out?': {
+    'zh-Hans': '你打算怎么做 “finding out”？',
+    ko: '“finding out”을 어떻게 할 건가요?',
+    de: 'Wie wirst du dein „finding out“ machen?',
+  },
+  'Group my notes and look for patterns': {
+    'zh-Hans': '把我的笔记分组，找出规律',
+    ko: '내 노트를 묶고 규칙 찾기',
+    de: 'Meine Notizen gruppieren und Muster suchen',
+  },
+  'Your group is ready for sorting out.': {
+    'zh-Hans': '你们小组可以开始 “sorting out” 了。',
+    ko: '여러분 모둠은 “sorting out”을 할 준비가 됐어요.',
+    de: 'Eure Gruppe ist bereit für „sorting out“.',
+  },
+  'Let’s spend today sorting out.': {
+    'zh-Hans': '今天我们来做 “sorting out”。',
+    ko: '오늘은 “sorting out”을 해 봅시다.',
+    de: 'Heute nehmen wir uns Zeit für „sorting out“.',
+  },
+  'Follow a new question more deeply': {
+    'zh-Hans': '更深入地探究一个新问题',
+    ko: '새로운 질문을 더 깊이 탐구하기',
+    de: 'Einer neuen Frage genauer nachgehen',
+  },
+  'I think you are ready for going further.': {
+    'zh-Hans': '我觉得你们可以开始 “going further” 了。',
+    ko: '여러분은 “going further”를 할 준비가 된 것 같아요.',
+    de: 'Ich glaube, ihr seid bereit für „going further“.',
+  },
+  'What will you do for going further?': {
+    'zh-Hans': '在 “going further” 时，你要做什么？',
+    ko: '“going further”를 위해 무엇을 할 건가요?',
+    de: 'Was wirst du beim „going further“ machen?',
+  },
+  'Say what I think now, and why': {
+    'zh-Hans': '说说我现在怎么想，为什么',
+    ko: '지금 내 생각과 그 이유 말하기',
+    de: 'Sagen, was ich jetzt denke und warum',
+  },
+  'It is time to start making conclusions.': {
+    'zh-Hans': '现在该开始 “making conclusions” 了。',
+    ko: '이제 “making conclusions”를 시작할 시간이에요.',
+    de: 'Es ist Zeit, mit „making conclusions“ anzufangen.',
+  },
+  'Today you will be making conclusions.': {
+    'zh-Hans': '今天你们要做 “making conclusions”。',
+    ko: '오늘은 “making conclusions”를 할 거예요.',
+    de: 'Heute macht ihr „making conclusions“.',
+  },
+  'Use what I learned to help or change something': {
+    'zh-Hans': '用我学到的东西去帮忙或改变一件事',
+    ko: '배운 것으로 돕거나 무언가를 바꾸기',
+    de: 'Mit dem, was ich gelernt habe, helfen oder etwas verändern',
+  },
+  'How will your group be taking action?': {
+    'zh-Hans': '你们小组打算怎样 “taking action”？',
+    ko: '여러분 모둠은 “taking action”을 어떻게 할 건가요?',
+    de: 'Wie wird eure Gruppe „taking action“ umsetzen?',
+  },
+  'Let’s plan for taking action.': {
+    'zh-Hans': '我们来计划 “taking action”。',
+    ko: '“taking action”을 계획해 봅시다.',
+    de: 'Planen wir unser „taking action“.',
+  },
 }
 
 export const riverUiTranslations = {
@@ -783,5 +913,75 @@ export const riverUiTranslations = {
     'zh-Hans': '不，保留',
     ko: '아니요, 그대로 둘래요',
     de: 'Nein, behalten',
+  },
+  'What did my teacher mean?': {
+    'zh-Hans': '老师是什么意思？',
+    ko: '선생님 말씀은 무슨 뜻일까요?',
+    de: 'Was hat meine Lehrkraft gemeint?',
+  },
+  'All the words are mixed up. Listen, then choose what to do.': {
+    'zh-Hans': '所有的词都混在一起了。先听，再选要做什么。',
+    ko: '모든 말이 섞여 있어요. 잘 듣고 무엇을 할지 고르세요.',
+    de: 'Alle Wörter sind gemischt. Hör zu und wähle dann, was du tun sollst.',
+  },
+  'What should you do?': {
+    'zh-Hans': '你应该做什么？',
+    ko: '무엇을 해야 할까요?',
+    de: 'Was sollst du tun?',
+  },
+  'Listen to your teacher': {
+    'zh-Hans': '听老师说',
+    ko: '선생님 말씀을 들어 보세요',
+    de: 'Hör deiner Lehrkraft zu',
+  },
+  'Show the words': {
+    'zh-Hans': '显示文字',
+    ko: '글로 보기',
+    de: 'Wörter zeigen',
+  },
+  'That matches:': {
+    'zh-Hans': '这个对应的是：',
+    ko: '이것에 맞는 말:',
+    de: 'Das passt zu:',
+  },
+  'Listen again.': {
+    'zh-Hans': '再听一遍。',
+    ko: '다시 들어 보세요.',
+    de: 'Hör noch einmal zu.',
+  },
+  'Next question': {
+    'zh-Hans': '下一题',
+    ko: '다음 문제',
+    de: 'Nächste Frage',
+  },
+  'See my stars': {
+    'zh-Hans': '看看我的星星',
+    ko: '내 별 보기',
+    de: 'Meine Sterne ansehen',
+  },
+  'You are ready for your teacher!': {
+    'zh-Hans': '你准备好听懂老师的话了！',
+    ko: '이제 선생님 말씀을 알아들을 준비가 됐어요!',
+    de: 'Du bist bereit für deine Lehrkraft!',
+  },
+  'You understood every word the first time!': {
+    'zh-Hans': '每个词你都一次就听懂了！',
+    ko: '모든 말을 한 번에 알아들었어요!',
+    de: 'Du hast jedes Wort beim ersten Mal verstanden!',
+  },
+  'You found every answer. Practise these words again:': {
+    'zh-Hans': '你找到了所有答案。再练习一下这些词：',
+    ko: '모든 답을 찾았어요. 이 말들을 다시 연습해 보세요:',
+    de: 'Du hast jede Antwort gefunden. Übe diese Wörter noch einmal:',
+  },
+  'You finished the stops! Now try the big challenge.': {
+    'zh-Hans': '你完成了所有站点！现在来试试大挑战吧。',
+    ko: '모든 정거장을 끝냈어요! 이제 큰 도전을 해 보세요.',
+    de: 'Du hast alle Stationen geschafft! Jetzt probier die große Herausforderung.',
+  },
+  'Best after the three stops': {
+    'zh-Hans': '完成三个站点后再玩更好',
+    ko: '정거장 세 곳을 끝낸 뒤에 하면 더 좋아요',
+    de: 'Am besten nach den drei Stationen',
   },
 } satisfies Translations

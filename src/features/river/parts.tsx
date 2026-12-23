@@ -1,6 +1,9 @@
+import { useEffect, useRef } from 'react'
 import { homeLanguages } from '../../content/homeLanguages'
 import { riverContent } from '../../content/river'
+import type { RiverOption } from '../../content/schemas/river'
 import { speak } from '../../lib/speech'
+import { joinHome } from './homeSentence'
 import styles from './River.module.css'
 import { setHomeLanguage, useHomeLanguage } from './useHomeLanguage'
 
@@ -141,6 +144,83 @@ export function StreamPicture({ found }: { found: number }) {
         ))}
       </svg>
       <span className="sr-only">{found} of 3 streams found</span>
+    </div>
+  )
+}
+
+export function StepHeading({
+  children,
+  homeOf = children,
+}: {
+  children: string
+  homeOf?: string
+}) {
+  const ref = useRef<HTMLHeadingElement>(null)
+  useEffect(() => ref.current?.focus(), [])
+  return (
+    <h1 className={styles.stepHeading} ref={ref} tabIndex={-1}>
+      {children}
+      <HomeText text={homeOf} />
+    </h1>
+  )
+}
+
+export function Feedback({
+  good,
+  home,
+  text,
+}: {
+  good: boolean
+  home?: string | undefined
+  text: string | null
+}) {
+  const { translate } = useHomeLanguage()
+  const homeLine = home ?? (text ? translate(text) : undefined)
+
+  return (
+    <div className={styles.feedbackRow} aria-live="polite">
+      {text ? (
+        <p className={good ? styles.feedbackGood : styles.feedbackTry}>
+          <strong>{good ? 'Yes!' : 'Try again.'}</strong>{' '}
+          {text.replace(/^Yes!\s*/, '')}
+          {homeLine ? (
+            <HomeText
+              text={text}
+              home={
+                good
+                  ? homeLine
+                  : (joinHome(translate('Try again.'), homeLine) ?? homeLine)
+              }
+            />
+          ) : null}
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
+export function OptionButton({
+  onPick,
+  option,
+  picked,
+}: {
+  onPick: () => void
+  option: RiverOption
+  picked: boolean
+}) {
+  const state = picked ? (option.correct ? styles.right : styles.wrong) : ''
+  return (
+    <div className={styles.optionRow}>
+      <button
+        aria-pressed={picked}
+        className={`${styles.option} ${state}`}
+        type="button"
+        onClick={onPick}
+      >
+        {option.text}
+        <HomeText text={option.text} />
+      </button>
+      <SpeakButton label={`Hear: ${option.text}`} text={option.text} />
     </div>
   )
 }

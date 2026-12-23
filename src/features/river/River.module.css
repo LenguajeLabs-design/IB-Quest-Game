@@ -132,6 +132,106 @@
   margin-bottom: 0.8rem;
 }
 
+.challengeCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 1rem 1.4rem;
+  gap: 1.2rem;
+  color: white;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  text-decoration: none;
+  background: #174f9d;
+  border: 0.25rem solid #8fd8ee;
+  border-radius: 1.5rem;
+}
+
+.challengeIcon {
+  font-size: 2.6rem;
+}
+
+.challengeCard strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.challengeCard em {
+  padding: 0.5rem 1.1rem;
+  color: #102c50;
+  font-style: normal;
+  font-weight: 800;
+  text-align: center;
+  background: #ffd43d;
+  border-radius: 1.4rem;
+}
+
+.stars {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0;
+  margin: 0 0 1rem;
+  gap: 0.3rem;
+  list-style: none;
+}
+
+.stars li {
+  color: #6d7f8c;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.stars .starWon {
+  color: #c98806;
+}
+
+.listen {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.2rem;
+  gap: 1.2rem;
+}
+
+.listen > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.wordsButton {
+  min-height: 2.9rem;
+  padding: 0.4rem 1.2rem;
+  margin-top: 0.7rem;
+  color: #102c50;
+  font-size: 1.05rem;
+  font-weight: 700;
+  background: #dff3fb;
+  border: 0.12rem solid #6bb6d2;
+  border-radius: 1.4rem;
+}
+
+.practiseList {
+  display: grid;
+  width: min(100%, 40rem);
+  padding: 0;
+  margin: 0 0 1rem;
+  gap: 0.6rem;
+  list-style: none;
+}
+
+.practiseList li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  gap: 0.8rem;
+  text-align: left;
+  background: #fff3b8;
+  border-radius: 0.8rem;
+}
+
 .board {
   padding: 1rem 1.2rem 1.2rem;
   color: #3a2408;
@@ -846,6 +946,14 @@
 
   .topbar {
     grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .challengeCard {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .challengeCard em {
+    grid-column: 1 / -1;
   }
 
   .topbar .toolbar {
