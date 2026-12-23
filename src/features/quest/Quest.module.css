@@ -1,0 +1,371 @@
+.trails {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  padding: 0;
+  margin: 0;
+  gap: 1rem;
+  list-style: none;
+}
+
+.trails a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.2rem;
+  gap: 0.4rem;
+  color: #102c50;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  text-decoration: none;
+  background: #fffdf4;
+  border: 0.25rem solid white;
+  border-radius: 1.5rem;
+}
+
+.trails a.next {
+  border-color: #ffcf31;
+  box-shadow: 0 0 0 0.3rem rgb(255 216 54 / 45%);
+}
+
+.trailIcon {
+  font-size: 3.4rem;
+  line-height: 1.15;
+}
+
+.trails strong {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+
+.trails small {
+  color: #3f5973;
+  font-size: 1rem;
+}
+
+.trailEnd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.6rem;
+  margin-top: auto;
+  gap: 0.6rem;
+}
+
+.trailEnd em {
+  padding: 0.5rem 1.3rem;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 700;
+  background: #ffd43d;
+  border-radius: 999px;
+}
+
+.path {
+  position: relative;
+  height: clamp(9.5rem, 27vh, 15rem);
+  margin-bottom: 1.3rem;
+  overflow: hidden;
+  background-position: center 55%;
+  background-size: cover;
+  border-radius: 1.3rem;
+}
+
+.marker {
+  position: absolute;
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  font-size: 1.4rem;
+  background: rgb(255 253 244 / 80%);
+  border: 0.2rem dashed #7a4d00;
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+}
+
+.found {
+  background: #ffd43d;
+  border-style: solid;
+}
+
+.walker {
+  position: absolute;
+  z-index: 1;
+  width: 6.6rem;
+  height: 6.6rem;
+  transform: translate(-50%, 0);
+}
+
+.walker canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.hop {
+  display: block;
+}
+
+.meet {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  max-width: 48rem;
+  padding: 1.2rem 1.4rem;
+  margin: 0 auto;
+  gap: 1.4rem;
+  background: #fff3b8;
+  border-radius: 1.4rem;
+}
+
+.meet h1 {
+  margin: 0 0 0.3rem;
+  text-align: left;
+}
+
+.wordIcon {
+  display: grid;
+  width: 7rem;
+  height: 7rem;
+  place-items: center;
+  font-size: 4.2rem;
+  background: #fffdf4;
+  border-radius: 1.3rem;
+}
+
+.kicker {
+  margin: 0 0 0.2rem;
+  font-weight: 700;
+}
+
+.meaning {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.35;
+}
+
+.count {
+  display: flex;
+  justify-content: center;
+  margin: 1rem 0 0;
+  gap: 0.5rem;
+}
+
+.count span {
+  width: 0.8rem;
+  height: 0.8rem;
+  background: #c8d6e0;
+  border-radius: 50%;
+}
+
+.count .dotOn {
+  background: #f2a900;
+}
+
+.clue {
+  display: flex;
+  align-items: center;
+  max-width: 48rem;
+  padding: 1rem 1.3rem;
+  margin: 0 auto 1.1rem;
+  gap: 1rem;
+  background: #e6f4fa;
+  border-radius: 1.3rem;
+}
+
+.clue p {
+  flex: 1;
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+.wordChoice {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.wordChoice > span {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.win .bigStars,
+.bigStars {
+  margin: 0 0 0.8rem;
+}
+
+.bigStars > span {
+  font-size: 3rem;
+}
+
+.progress {
+  height: 0.8rem;
+  margin-bottom: 1.4rem;
+  overflow: hidden;
+  background: #d5e3ea;
+  border-radius: 999px;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: #f2a900;
+  border-radius: inherit;
+}
+
+.posters {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+  gap: 1rem;
+  font-size: clamp(2.4rem, 8vw, 4rem);
+}
+
+.posters span {
+  padding: 0.3rem 1.2rem;
+  white-space: nowrap;
+  background: #c9ecff;
+  border-radius: 1.3rem;
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+
+.examples article {
+  padding: 1.2rem;
+  text-align: center;
+  background: #dcf5d2;
+  border-radius: 1.3rem;
+}
+
+.examples article:last-child {
+  background: #ffeadd;
+}
+
+.examples article > span {
+  font-size: 2.8rem;
+}
+
+.examples h2 {
+  margin: 0.2rem 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.examples p {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.reflection {
+  display: grid;
+  max-width: 46rem;
+  margin: 0 auto 1rem;
+  gap: 0.6rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.reflection textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  color: #102c50;
+  font: inherit;
+  font-weight: 500;
+  resize: vertical;
+  background: white;
+  border: 0.18rem solid #5b91ab;
+  border-radius: 1.1rem;
+}
+
+.stampName {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .walker {
+    transition:
+      left 700ms ease,
+      bottom 700ms ease;
+  }
+
+  .hop {
+    animation: hop 350ms ease 2;
+  }
+
+  .meet {
+    animation: deal 280ms ease-out;
+  }
+
+  .progress span {
+    transition: width 300ms ease;
+  }
+}
+
+@keyframes hop {
+  50% {
+    transform: translateY(-1.1rem);
+  }
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) rotate(-1deg);
+  }
+}
+
+@media (max-width: 48rem) {
+  .path {
+    height: 8.5rem;
+  }
+
+  .walker {
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .marker {
+    width: 1.9rem;
+    height: 1.9rem;
+    font-size: 1.05rem;
+  }
+
+  .meet {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .wordIcon {
+    width: 4.6rem;
+    height: 4.6rem;
+    font-size: 2.8rem;
+  }
+
+  .meet > :last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .meaning,
+  .clue p {
+    font-size: 1.2rem;
+  }
+
+  .clue > :last-child {
+    flex-direction: column;
+  }
+}

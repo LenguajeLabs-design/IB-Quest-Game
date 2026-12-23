@@ -1,5 +1,9 @@
 import { useSyncExternalStore } from 'react'
 import {
+  placeContentTranslations,
+  placeUiTranslations,
+} from '../../content/data/place-translations'
+import {
   riverContentTranslations,
   riverUiTranslations,
 } from '../../content/data/river-translations'
@@ -12,6 +16,8 @@ const STORAGE_KEY = 'ib-quest:home-language:v1'
 const translations: Record<string, Record<HomeLanguage, string>> = {
   ...riverContentTranslations,
   ...riverUiTranslations,
+  ...placeContentTranslations,
+  ...placeUiTranslations,
 }
 const listeners = new Set<() => void>()
 

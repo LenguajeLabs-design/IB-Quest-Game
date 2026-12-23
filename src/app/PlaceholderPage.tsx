@@ -1,23 +1,25 @@
 import { Link } from 'react-router-dom'
-import styles from './App.module.css'
+import { HomeText, Page, Panda } from '../features/river/parts'
+import river from '../features/river/River.module.css'
 
-type PlaceholderPageProps = {
-  title: string
-  icon?: string
-}
-
-export function PlaceholderPage({ icon = '🧭', title }: PlaceholderPageProps) {
+/** Shown when an address does not match any part of the game. */
+export function PlaceholderPage() {
   return (
-    <main className={styles.placeholderPage} id="main-content">
-      <section className={styles.placeholderCard}>
-        <span className={styles.placeholderIcon} aria-hidden="true">
-          {icon}
-        </span>
-        <p className={styles.placeholderKicker}>The trail continues soon</p>
-        <h1>{title}</h1>
-        <p>This part of the world will open in the next build.</p>
-        <Link to="/">Back to the world map</Link>
+    <Page>
+      <section className={river.playCard}>
+        <div className={river.win}>
+          <Panda mood="thinking" />
+          <h1 className={river.stepHeading}>Trail not found</h1>
+          <p>
+            This path is not on the map.
+            <HomeText text="This path is not on the map." />
+          </p>
+          <Link className={river.mainButton} to="/">
+            Back to the map
+            <HomeText text="Back to the map" />
+          </Link>
+        </div>
       </section>
-    </main>
+    </Page>
   )
 }

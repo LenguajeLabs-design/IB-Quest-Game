@@ -1,0 +1,40 @@
+.confetti {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .confetti {
+    position: fixed;
+    z-index: 60;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+    inset: 0;
+  }
+
+  .confetti span {
+    position: absolute;
+    top: -2rem;
+    width: 0.7rem;
+    height: 1.1rem;
+    border-radius: 0.15rem;
+    opacity: 0;
+    animation: fall linear 1;
+  }
+}
+
+@keyframes fall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(105vh) rotate(700deg);
+  }
+}

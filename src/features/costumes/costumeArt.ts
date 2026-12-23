@@ -109,7 +109,123 @@ function fivePoints(
 }
 
 export const costumeArt: Record<CostumeId, CostumeArt> = {
-  explorer: { body: (ctx, sway) => scarf(ctx, sway, '#1aa39a') },
+  explorer: {
+    back: (ctx) => {
+      box(ctx, '#8a5a2b', -28, -4, 20, 30, 7)
+      box(ctx, '#6d4420', -31, 10, 12, 13, 4)
+    },
+    body: (ctx, sway) => {
+      line(ctx, '#6d4420', 4, () => {
+        ctx.moveTo(-11, 0)
+        ctx.quadraticCurveTo(0, 12, -12, 27)
+      })
+      scarf(ctx, sway, '#1aa39a')
+    },
+  },
+
+  guide: {
+    back: (ctx) => {
+      box(ctx, '#b5541c', -31, -10, 22, 38, 7)
+      box(ctx, '#3f8f5a', -33, -20, 26, 11, 5)
+    },
+    body: (ctx) => {
+      oval(ctx, 0, 15, 21, 19, '#e23b3b')
+      line(ctx, '#ffd43d', 3, () => {
+        ctx.moveTo(-9, 0)
+        ctx.lineTo(12, 31)
+      })
+      line(ctx, 'white', 2.4, () => {
+        ctx.moveTo(4, 0)
+        ctx.lineTo(4, 14)
+      })
+    },
+    top: (ctx) => {
+      ctx.fillStyle = '#f59f00'
+      ctx.beginPath()
+      ctx.ellipse(1, -34, 25, 21, 0, Math.PI, Math.PI * 2)
+      ctx.fill()
+      box(ctx, '#c97a00', -26, -37, 54, 6, 3)
+      oval(ctx, 5, -46, 6, 6, '#4b5563')
+      oval(ctx, 5, -46, 4, 4, '#fff6a8')
+      // A flag for the top of the mountain
+      line(ctx, '#7c5528', 3, () => {
+        ctx.moveTo(30, 36)
+        ctx.lineTo(30, -24)
+      })
+      shape(ctx, '#2f86d6', [
+        [31, -24],
+        [47, -16],
+        [31, -8],
+      ])
+    },
+  },
+
+  inventor: {
+    body: (ctx) => {
+      box(ctx, '#7a5a3a', -14, 0, 32, 32, 8)
+      box(ctx, '#5e4329', -8, 15, 20, 11, 3)
+      line(ctx, '#7a5a3a', 4, () => {
+        ctx.moveTo(-9, 2)
+        ctx.lineTo(-13, -6)
+        ctx.moveTo(13, 2)
+        ctx.lineTo(15, -6)
+      })
+      line(ctx, '#c4ccd4', 3, () => {
+        ctx.moveTo(-3, 17)
+        ctx.lineTo(-3, 9)
+        ctx.moveTo(6, 17)
+        ctx.lineTo(6, 8)
+      })
+    },
+    top: (ctx) => {
+      line(ctx, '#5e4329', 6, () => {
+        ctx.moveTo(-22, -36)
+        ctx.quadraticCurveTo(2, -44, 26, -36)
+      })
+      for (const eye of [-8, 12]) {
+        oval(ctx, eye, -40, 10, 9, '#c98806')
+        oval(ctx, eye, -40, 6.8, 6, '#8fe3f5')
+        oval(ctx, eye - 2, -42, 1.8, 1.8, 'white')
+      }
+      // An idea
+      oval(ctx, 36, -2, 9, 9.5, '#ffe066')
+      box(ctx, '#8a99a8', 32, 6, 8, 7, 2)
+      line(ctx, '#ffc21a', 2.4, () => {
+        ctx.moveTo(36, -16)
+        ctx.lineTo(36, -20)
+        ctx.moveTo(48, -9)
+        ctx.lineTo(52, -12)
+      })
+    },
+  },
+
+  stargazer: {
+    back: (ctx, sway) => cape(ctx, sway, '#283a8f'),
+    body: (ctx) => {
+      oval(ctx, 0, 15, 21, 20, '#34489f')
+      fivePoints(ctx, -7, 10, 4, '#ffe066')
+      fivePoints(ctx, 9, 18, 5, '#ffe066')
+      fivePoints(ctx, -4, 26, 3, '#ffe066')
+      box(ctx, '#ffd43d', -15, -5, 32, 6, 3)
+    },
+    top: (ctx) => {
+      shape(ctx, '#34489f', [
+        [-21, -36],
+        [8, -72],
+        [23, -36],
+      ])
+      box(ctx, '#ffd43d', -23, -40, 48, 6, 3)
+      fivePoints(ctx, 3, -50, 6, '#ffe066')
+      // Telescope
+      ctx.save()
+      ctx.translate(30, 6)
+      ctx.rotate(-0.7)
+      box(ctx, '#c98806', -8, -4, 16, 8, 2)
+      box(ctx, '#8a5a2b', 6, -6, 16, 12, 2)
+      box(ctx, '#ffd43d', 20, -7, 4, 14, 1)
+      ctx.restore()
+    },
+  },
 
   detective: {
     body: (ctx, sway) => {

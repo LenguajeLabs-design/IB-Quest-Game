@@ -17,7 +17,8 @@ import {
   type Level,
   type Paint,
 } from './Game'
-import { challengeWords, shuffle, type ChallengeWord } from './notes'
+import { getSkyWords, type SkyWords } from '../words/wordSets'
+import { shuffle, type ChallengeWord } from './notes'
 
 const CRUISE_SECONDS = 3
 const READ_SECONDS = { 1: 5, 2: 4.4, 3: 4 }
@@ -38,16 +39,20 @@ export class SkyPanda extends Game {
   private distance = 0
   private boost = 0
   private oops = 0
-  private queue = shuffle(challengeWords)
+  private queue: ChallengeWord[]
   private solved = 0
 
-  constructor(level?: Level) {
+  constructor(
+    level?: Level,
+    private readonly set: SkyWords = getSkyWords(),
+  ) {
     super(level)
+    this.queue = shuffle(set.words)
     this.cruise()
   }
 
   get done() {
-    return this.solved / challengeWords.length
+    return this.solved / this.set.words.length
   }
 
   get word() {
@@ -76,7 +81,7 @@ export class SkyPanda extends Game {
       this.level === 3
         ? { label: 'What do we call this?', text: word.meaning }
         : {
-            label: 'Your teacher says',
+            label: this.set.label,
             text: shuffle(word.teacherSays)[0] ?? word.word,
           }
     if (this.level > 1) {
@@ -160,7 +165,7 @@ export class SkyPanda extends Game {
     this.phase = 'choose'
     this.clock = 0
     this.gateX = this.width * 2
-    const others = challengeWords.filter(({ id }) => id !== word.id)
+    const others = this.set.words.filter(({ id }) => id !== word.id)
     this.gates = shuffle([word, ...shuffle(others).slice(0, LANES - 1)])
   }
 

@@ -1,19 +1,20 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import type { RiverOption, RiverStopContent } from '../../content/schemas/river'
+import { Confetti } from '../../lib/Confetti'
 import { playEffect } from '../../lib/music'
-import { MusicButton } from '../../lib/MusicButton'
 import { speak, stopSpeaking } from '../../lib/speech'
 import { NewCostumes } from '../costumes/NewCostumes'
 import {
   DisplayBoard,
   Feedback,
   HomeText,
-  LanguagePicker,
   OptionButton,
+  Page,
   Panda,
   SpeakButton,
   StepHeading,
+  TopBar,
   StreamPicture,
 } from './parts'
 import { Photo } from './Photo'
@@ -297,6 +298,7 @@ function WinStep({
 
   return (
     <div className={styles.win}>
+      <Confetti />
       <Panda mood="happy" />
       <StepHeading homeOf={stop.word}>{`You know “${stop.word}”!`}</StepHeading>
       <p className={styles.winMeaning}>
@@ -348,16 +350,8 @@ function StopPlayer({ stop }: { stop: RiverStopContent }) {
   }
 
   return (
-    <main className={styles.stopPage} id="main-content">
-      <div className={styles.topbar}>
-        <Link to="/river" aria-label="Back to the river">
-          <span aria-hidden="true">←</span> River
-        </Link>
-        <strong>{stop.word}</strong>
-        <div className={styles.toolbar}>
-          <LanguagePicker />
-          <MusicButton className={styles.speakButton} />
-        </div>
+    <Page>
+      <TopBar back="/river" backLabel="River" title={stop.word}>
         <ol aria-label="Steps">
           {stepNames.map((name, index) => (
             <li
@@ -369,7 +363,7 @@ function StopPlayer({ stop }: { stop: RiverStopContent }) {
             </li>
           ))}
         </ol>
-      </div>
+      </TopBar>
       <section className={styles.playCard}>
         {step === 0 ? <HearStep stop={stop} onNext={onNext} /> : null}
         {step === 1 ? <SortStep stop={stop} onNext={onNext} /> : null}
@@ -378,7 +372,7 @@ function StopPlayer({ stop }: { stop: RiverStopContent }) {
           <WinStep stop={stop} completed={progress.completed} />
         ) : null}
       </section>
-    </main>
+    </Page>
   )
 }
 
@@ -389,14 +383,14 @@ export function RiverStop() {
 
   if (!stop) {
     return (
-      <main className={styles.stopPage} id="main-content">
+      <Page>
         <section className={styles.playCard}>
           <h1>This stop is not on the river yet.</h1>
           <Link className={styles.mainButton} to="/river">
             Back to the river
           </Link>
         </section>
-      </main>
+      </Page>
     )
   }
 

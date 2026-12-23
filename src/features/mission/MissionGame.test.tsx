@@ -34,12 +34,14 @@ describe('Be Open-Minded mission', () => {
     expect(screen.getByText(/which response makes room/i)).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: /try a choice/i }))
 
-    await user.click(screen.getByRole('button', { name: /already better/i }))
+    await user.click(
+      screen.getByRole('button', { name: /^tell them your plan/i }),
+    )
     expect(
       screen.getByText(/try a response that helps you learn more/i),
     ).toBeInTheDocument()
     await user.click(
-      screen.getByRole('button', { name: /explain their thinking/i }),
+      screen.getByRole('button', { name: /^ask them to explain/i }),
     )
     expect(
       screen.getByText(/helps you understand another point of view/i),
@@ -55,7 +57,7 @@ describe('Be Open-Minded mission', () => {
       screen.getByRole('heading', { name: 'Open-Minded Stamp' }),
     ).toBeInTheDocument()
     expect(
-      screen.getByRole('link', { name: /return to the world map/i }),
+      screen.getByRole('link', { name: /next adventure/i }),
     ).toBeInTheDocument()
   })
 })

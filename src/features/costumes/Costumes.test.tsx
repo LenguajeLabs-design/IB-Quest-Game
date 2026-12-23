@@ -2,6 +2,7 @@ import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { placeUiTranslations } from '../../content/data/place-translations'
 import { riverUiTranslations } from '../../content/data/river-translations'
 import { saveStars } from '../games/gameStars'
 import { RiverMap } from '../river/RiverMap'
@@ -46,7 +47,7 @@ describe('costumes', () => {
     const user = userEvent.setup()
     saveStars('sky-panda', 1, 3)
     show(<Wardrobe />)
-    expect(screen.getByText('Win 28 stars in the games.')).toBeInTheDocument()
+    expect(screen.getByText('Win 28 stars.')).toBeInTheDocument()
     expect(screen.getAllByRole('button', { name: /wear/i })).toHaveLength(2)
     await user.click(screen.getByRole('button', { name: 'Wear it' }))
     expect(screen.getAllByRole('button', { name: /wearing it/i })).toHaveLength(
@@ -58,7 +59,10 @@ describe('costumes', () => {
   it('have home-language text', () => {
     for (const { how, name } of costumes)
       for (const text of [how, name])
-        expect(Object.keys(riverUiTranslations)).toContain(text)
+        expect({
+          ...riverUiTranslations,
+          ...placeUiTranslations,
+        }).toHaveProperty([text])
   })
 })
 

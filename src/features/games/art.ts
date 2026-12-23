@@ -276,6 +276,7 @@ export function drawPanda(
   ctx: CanvasRenderingContext2D,
   pose: {
     angle?: number
+    blink?: boolean
     costume?: CostumeId
     legs?: number
     mood?: 'happy' | 'oops'
@@ -291,6 +292,7 @@ export function drawPanda(
 ) {
   const {
     angle = 0,
+    blink = false,
     costume = 'explorer',
     legs = 0,
     mood = 'happy',
@@ -357,6 +359,15 @@ export function drawPanda(
       ctx.lineTo(eye + 4, -18)
       ctx.moveTo(eye + 4, -25)
       ctx.lineTo(eye - 4, -18)
+      ctx.stroke()
+    }
+  } else if (blink) {
+    ctx.strokeStyle = '#21100a'
+    ctx.lineWidth = 2.6
+    ctx.lineCap = 'round'
+    for (const eye of [-7, 14]) {
+      ctx.beginPath()
+      ctx.arc(eye, -23, 5, 0.4, Math.PI - 0.4)
       ctx.stroke()
     }
   } else {

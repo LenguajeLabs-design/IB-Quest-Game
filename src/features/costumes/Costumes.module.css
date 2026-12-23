@@ -1,52 +1,7 @@
-.page {
-  min-height: 100vh;
-  padding: 1.25rem 1.25rem 7.5rem;
-  color: white;
-  background: linear-gradient(155deg, #0e315e 0%, #4a3a96 55%, #8d4fb0 100%);
-}
-
-.inner {
-  display: grid;
-  width: min(100%, 68rem);
-  margin: 0 auto;
-  gap: 1.1rem;
-}
-
-.header {
-  display: flex;
-  align-items: center;
-  padding: 0.8rem 1.4rem;
-  gap: 1.4rem;
-  color: #102c50;
-  background: #fffdf4;
-  border-radius: 1.5rem;
-}
-
-.header canvas {
-  flex: none;
-  width: 8.5rem;
-  height: 8.5rem;
-  background: #c9ecff;
-  border-radius: 50%;
-}
-
-.header h1 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.7rem, 4vw, 2.4rem);
-  line-height: 1.1;
-}
-
-.header p {
-  margin: 0.4rem 0 0;
-  font-size: 1.15rem;
-  line-height: 1.4;
-}
-
-.header .total {
+.total {
   color: #7a4d00;
-  font-size: 1.4rem;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: 700;
 }
 
 .costumes {
@@ -139,11 +94,6 @@
 
   .newCostume .wear {
     grid-column: 1 / -1;
-  }
-
-  .header canvas {
-    width: 6rem;
-    height: 6rem;
   }
 
   .costumes {
