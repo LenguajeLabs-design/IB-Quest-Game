@@ -1,0 +1,1099 @@
+.riverPage {
+  min-height: 100vh;
+  padding: 1.25rem 1.25rem 7.5rem;
+  color: white;
+  background-color: #0e4a7a;
+  background-position: center;
+  background-size: cover;
+}
+
+.riverInner {
+  display: grid;
+  width: min(100%, 68rem);
+  margin: 0 auto;
+  gap: 1.1rem;
+}
+
+.riverHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.riverGreeting {
+  position: relative;
+  flex: 1;
+  padding: 1rem 4.6rem 1rem 1.4rem;
+  color: #102c50;
+  background: #fffdf4;
+  border-radius: 1.5rem;
+}
+
+.riverGreeting h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.riverGreeting p {
+  margin: 0.3rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.riverGreeting .speakGroup {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+}
+
+.panda {
+  flex: none;
+  width: 7.5rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 0.3rem solid #ffd84f;
+  border-radius: 50%;
+}
+
+.panda canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #c9ecff;
+}
+
+.panda img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.topics {
+  padding: 0.8rem 1.1rem 1rem;
+  background: rgb(7 28 75 / 82%);
+  border-radius: 1.4rem;
+}
+
+.topics h2 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.topics > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.8rem;
+}
+
+.topics button {
+  display: flex;
+  align-items: center;
+  padding: 0.6rem;
+  gap: 0.9rem;
+  color: #102c50;
+  line-height: 1.35;
+  text-align: left;
+  background: #dfe9f2;
+  border: 0.25rem solid transparent;
+  border-radius: 1.1rem;
+}
+
+.topics button[aria-pressed='true'] {
+  background: #fffdf4;
+  border-color: #ffcf31;
+}
+
+.topics img {
+  flex: none;
+  width: 6.2rem;
+  height: 4.7rem;
+  object-fit: cover;
+  border-radius: 0.7rem;
+}
+
+.topics strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.stopList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
+  gap: 1rem;
+  list-style: none;
+}
+
+.stopCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.1rem;
+  color: #102c50;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  text-decoration: none;
+  background: #fffdf4;
+  border: 0.25rem solid white;
+  border-radius: 1.5rem;
+}
+
+.stopNext {
+  border-color: #ffcf31;
+  box-shadow: 0 0 0 0.3rem rgb(255 216 54 / 45%);
+}
+
+.stopPhoto {
+  width: calc(100% + 2.2rem);
+  height: 8.5rem;
+  margin: -1.1rem -1.1rem 0;
+  object-fit: cover;
+  border-radius: 1.2rem 1.2rem 0 0;
+}
+
+.stopCard .stopIcon {
+  width: fit-content;
+  padding: 0.2rem 0.6rem;
+  margin-top: -1.8rem;
+  background: #fffdf4;
+  border-radius: 1rem;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.stopCard strong {
+  margin: 0.2rem 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.stopCard em {
+  align-self: flex-start;
+  padding: 0.5rem 1.1rem;
+  margin-top: auto;
+  font-style: normal;
+  font-weight: 800;
+  background: #ffd43d;
+  border-radius: 999px;
+}
+
+.stopCard > span:not(.stopIcon) {
+  margin-bottom: 0.8rem;
+}
+
+.challengeCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 1rem 1.4rem;
+  gap: 1.2rem;
+  color: white;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  text-decoration: none;
+  background: #174f9d;
+  border: 0.25rem solid #8fd8ee;
+  border-radius: 1.5rem;
+}
+
+.challengeIcon {
+  font-size: 2.6rem;
+}
+
+.challengeCard strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.challengeCard em {
+  padding: 0.5rem 1.1rem;
+  color: #102c50;
+  font-style: normal;
+  font-weight: 800;
+  text-align: center;
+  background: #ffd43d;
+  border-radius: 1.4rem;
+}
+
+.stars {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0;
+  margin: 0 0 1rem;
+  gap: 0.3rem;
+  list-style: none;
+}
+
+.stars li {
+  color: #6d7f8c;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.stars .starWon {
+  color: #c98806;
+}
+
+.listen {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.2rem;
+  gap: 1.2rem;
+}
+
+.listen > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.wordsButton {
+  min-height: 2.9rem;
+  padding: 0.4rem 1.2rem;
+  margin-top: 0.7rem;
+  color: #102c50;
+  font-size: 1.05rem;
+  font-weight: 700;
+  background: #dff3fb;
+  border: 0.12rem solid #6bb6d2;
+  border-radius: 1.4rem;
+}
+
+.practiseList {
+  display: grid;
+  width: min(100%, 40rem);
+  padding: 0;
+  margin: 0 0 1rem;
+  gap: 0.6rem;
+  list-style: none;
+}
+
+.practiseList li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  gap: 0.8rem;
+  text-align: left;
+  background: #fff3b8;
+  border-radius: 0.8rem;
+}
+
+.board {
+  padding: 1rem 1.2rem 1.2rem;
+  color: #3a2408;
+  background: #dcb179;
+  border: 0.45rem solid #8a5a2b;
+  border-radius: 1rem;
+}
+
+.board h2,
+.laterStops h2 {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.board ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
+  gap: 0.8rem;
+  list-style: none;
+}
+
+.board li {
+  display: flex;
+  align-items: center;
+  min-height: 4.2rem;
+  padding: 0.6rem 0.8rem;
+  gap: 0.6rem;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  text-align: left;
+  border-radius: 0.3rem;
+}
+
+.board li > span {
+  font-size: 1.6rem;
+}
+
+.pinned {
+  color: #102c50;
+  font-weight: 800;
+  background: #fffdf4;
+  box-shadow: 0 0.3rem 0.6rem rgb(60 34 4 / 35%);
+  transform: rotate(-1deg);
+}
+
+.unpinned {
+  border: 0.15rem dashed #7a4c1f;
+}
+
+.laterStops {
+  padding: 1rem 1.2rem;
+  background: rgb(7 28 75 / 82%);
+  border-radius: 1.2rem;
+}
+
+.laterStops ul {
+  display: grid;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  gap: 0.8rem 1.4rem;
+}
+
+.laterStops li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.6rem;
+}
+
+.laterStops li > strong {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.laterStops li > span {
+  grid-row: 2;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.laterStops .speakGroup {
+  grid-row: 1 / 3;
+  grid-column: 2;
+}
+
+.resetRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.7rem;
+}
+
+.resetRow button {
+  min-height: 2.8rem;
+  padding: 0.4rem 1.1rem;
+  color: white;
+  font-weight: 700;
+  background: rgb(7 28 75 / 82%);
+  border: 0.12rem solid white;
+  border-radius: 999px;
+}
+
+.stopPage {
+  min-height: 100vh;
+  padding: 1rem 1rem 2rem;
+  background: linear-gradient(155deg, #0e315e 0%, #146b92 52%, #47cbb6 100%);
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  width: min(100%, 62rem);
+  padding: 0.6rem 1rem;
+  margin: 0 auto 0.9rem;
+  gap: 1rem;
+  color: white;
+  background: rgb(5 31 72 / 80%);
+  border-radius: 1.2rem;
+}
+
+.topbar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.9rem;
+  padding: 0 1rem;
+  gap: 0.4rem;
+  font-weight: 800;
+  text-decoration: none;
+  background: rgb(255 255 255 / 15%);
+  border-radius: 999px;
+}
+
+.topbar > strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.topbar ol {
+  display: flex;
+  padding: 0;
+  margin: 0;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.topbar li {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  background: rgb(255 255 255 / 12%);
+  border-radius: 999px;
+}
+
+.topbar .stepOn {
+  color: #102c50;
+  background: #ffd43d;
+}
+
+.playCard {
+  width: min(100%, 62rem);
+  padding: clamp(1.1rem, 3vw, 2rem);
+  margin: 0 auto;
+  color: #102c50;
+  font-size: 1.15rem;
+  background: #fffdf4;
+  border-radius: 1.8rem;
+}
+
+.stepHeading,
+.playCard > h1 {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.stepHeading:focus {
+  outline: none;
+}
+
+.scene {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  margin-bottom: 1.2rem;
+  gap: 1.2rem;
+}
+
+.sceneText,
+.instruction {
+  margin: 0 0 0.8rem;
+  line-height: 1.5;
+}
+
+.instruction {
+  max-width: 46rem;
+  margin: 0 auto 1rem;
+  text-align: center;
+}
+
+.teacherBubble {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  padding: 0.8rem 1.2rem;
+  column-gap: 1rem;
+  color: white;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: left;
+  background: #174f9d;
+  border: 0;
+  border-radius: 1.3rem 1.3rem 1.3rem 0.2rem;
+}
+
+.teacherBubble small {
+  grid-column: 1 / -1;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.speakButton {
+  display: inline-grid;
+  flex: none;
+  width: 2.9rem;
+  height: 2.9rem;
+  padding: 0;
+  place-items: center;
+  vertical-align: middle;
+  font-size: 1.2rem;
+  background: #dff3fb;
+  border: 0.12rem solid #6bb6d2;
+  border-radius: 50%;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.8rem;
+}
+
+.optionRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.option {
+  flex: 1;
+  min-width: 0;
+  min-height: 4rem;
+  height: 100%;
+  padding: 0.7rem 1rem;
+  color: #153255;
+  font-size: 1.12rem;
+  font-weight: 750;
+  line-height: 1.3;
+  text-align: left;
+  background: white;
+  border: 0.18rem solid #7fb0c6;
+  border-radius: 1.1rem;
+}
+
+.right {
+  background: #dcf5d2;
+  border-color: #3c8527;
+}
+
+.wrong {
+  background: #ffeadd;
+  border-color: #c4602f;
+}
+
+.feedbackRow {
+  min-height: 3.6rem;
+  margin-top: 0.9rem;
+}
+
+.feedbackRow p {
+  padding: 0.75rem 1rem;
+  margin: 0;
+  line-height: 1.4;
+  text-align: center;
+  border-radius: 1rem;
+}
+
+.feedbackGood {
+  background: #dcf5d2;
+}
+
+.feedbackTry {
+  background: #ffeadd;
+}
+
+.mainButton,
+.quietButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 3.5rem;
+  padding: 0.6rem 1.6rem;
+  margin: 0.9rem auto 0;
+  color: #122d58;
+  font-size: 1.15rem;
+  font-weight: 850;
+  text-decoration: none;
+  background: #ffcd35;
+  border: 0;
+  border-radius: 1.1rem;
+  box-shadow: 0 0.3rem 0 #c98806;
+}
+
+.quietButton {
+  background: #dff3fb;
+  box-shadow: 0 0.3rem 0 #6bb6d2;
+}
+
+.streams {
+  width: min(100%, 30rem);
+  margin: 0 auto 0.6rem;
+  text-align: center;
+}
+
+.streams p {
+  position: relative;
+  width: fit-content;
+  padding: 0.4rem 1.2rem;
+  margin: 0 auto -1.6rem;
+  color: white;
+  font-weight: 800;
+  background: #174f9d;
+  border-radius: 999px;
+}
+
+.streams svg {
+  display: block;
+  width: 100%;
+  height: 7rem;
+}
+
+.streams path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.mainRiver {
+  stroke: #2697d8;
+  stroke-width: 34;
+}
+
+.streamDry {
+  stroke: #d9cba9;
+  stroke-width: 14;
+}
+
+.streamFull {
+  stroke: #2697d8;
+  stroke-width: 20;
+}
+
+.cardRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  gap: 1.2rem;
+}
+
+.cardRow .panda {
+  width: 6rem;
+}
+
+.noteCard {
+  display: grid;
+  flex: 0 1 44rem;
+  grid-template-columns: 14rem minmax(0, 1fr) auto;
+  align-items: center;
+  overflow: hidden;
+  padding-right: 1.2rem;
+  column-gap: 1rem;
+  background: #fff3b8;
+  border-radius: 0.4rem;
+  box-shadow: 0 0.4rem 0.9rem rgb(60 50 4 / 25%);
+}
+
+.noteCard > img {
+  display: block;
+  grid-row: 1 / 3;
+  width: 100%;
+  height: auto;
+}
+
+.noteCard small {
+  grid-column: 2 / -1;
+  align-self: end;
+  font-size: 0.95rem;
+}
+
+.noteCard p {
+  align-self: start;
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.buckets {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.8rem;
+}
+
+.bucket {
+  overflow: hidden;
+  background: #e6f5fb;
+  border: 0.18rem solid #2b7fa3;
+  border-radius: 1.2rem;
+}
+
+.bucket button {
+  width: 100%;
+  min-height: 4rem;
+  padding: 0.6rem 0.8rem;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  background: #1c6486;
+  border: 0;
+}
+
+.bucket button:disabled {
+  cursor: default;
+}
+
+.bucket ul {
+  min-height: 3.4rem;
+  padding: 0.6rem 0.8rem;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+  list-style: none;
+}
+
+.bucket li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.6rem;
+  margin-bottom: 0.4rem;
+  background: #fff3b8;
+  border-radius: 0.3rem;
+}
+
+.bucket li img {
+  flex: none;
+  width: 4rem;
+  height: auto;
+  border-radius: 0.3rem;
+}
+
+.scenePicture {
+  position: relative;
+  width: 17rem;
+}
+
+.scenePicture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.2rem;
+}
+
+.scenePicture .panda {
+  position: absolute;
+  right: -0.8rem;
+  bottom: -0.8rem;
+  width: 6rem;
+}
+
+.credits {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  padding: 0;
+  gap: 1.2rem;
+  list-style: none;
+}
+
+.credits li {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.credits img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.6rem;
+}
+
+.creditsLink {
+  justify-self: center;
+  padding: 0.6rem 1.2rem;
+  background: rgb(7 28 75 / 82%);
+  border-radius: 999px;
+}
+
+.sayPart {
+  min-width: 0;
+  padding: 0;
+  margin: 0 0 1.1rem;
+  border: 0;
+}
+
+.sayPart legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.sentence {
+  padding: 1rem;
+  text-align: center;
+  background: #dcf5d2;
+  border-radius: 1.2rem;
+}
+
+.sentence small {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.sentence p {
+  margin: 0.4rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.sentence > div,
+.winLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1rem;
+}
+
+.sentence .mainButton,
+.sentence .quietButton,
+.winLinks a {
+  margin-right: 0;
+  margin-left: 0;
+}
+
+.win {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.win > p {
+  margin: 0 0 0.8rem;
+  line-height: 1.5;
+}
+
+.win .stepHeading {
+  margin-top: 0.8rem;
+}
+
+.win .winMeaning {
+  font-size: 1.4rem;
+  font-weight: 750;
+}
+
+.win .board {
+  width: 100%;
+}
+
+.homeText {
+  display: block;
+  margin-top: 0.15em;
+  font-family: var(--font-body);
+  font-size: max(0.86em, 1rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.homeText:lang(ko) {
+  word-break: keep-all;
+}
+
+.speakGroup {
+  display: inline-flex;
+  flex: none;
+  vertical-align: middle;
+  gap: 0.3rem;
+}
+
+.optionRow .speakGroup,
+.riverGreeting .speakGroup {
+  flex-direction: column;
+}
+
+.speakHome {
+  color: #102c50;
+  font-size: 1rem;
+  font-weight: 800;
+  background: #ffe9a8;
+  border-color: #c98806;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 0.6rem;
+}
+
+.toolbar .speakButton {
+  color: #102c50;
+}
+
+.languagePicker {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 0.4rem;
+}
+
+.languagePicker select {
+  min-height: 2.9rem;
+  padding: 0 0.8rem;
+  color: #102c50;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  background: white;
+  border: 0;
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .happy {
+    animation: hop 450ms ease 2;
+  }
+
+  .thinking {
+    animation: tilt 500ms ease;
+  }
+
+  .noteCard {
+    animation: deal 260ms ease-out;
+  }
+
+  .streams path {
+    transition:
+      stroke 500ms ease,
+      stroke-width 500ms ease;
+  }
+}
+
+@keyframes hop {
+  50% {
+    transform: translateY(-0.7rem);
+  }
+}
+
+@keyframes tilt {
+  35% {
+    transform: rotate(-9deg);
+  }
+
+  70% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem) rotate(-2deg);
+  }
+}
+
+@media (max-width: 48rem) {
+  .stopList,
+  .board ul,
+  .laterStops ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topbar {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .challengeCard {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .challengeCard em {
+    grid-column: 1 / -1;
+  }
+
+  .topbar .toolbar {
+    grid-column: 1 / -1;
+  }
+
+  .topbar ol {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+  }
+
+  .topbar li {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .panda,
+  .cardRow .panda {
+    width: 4.5rem;
+  }
+
+  .cardRow,
+  .riverHeader {
+    gap: 0.7rem;
+  }
+
+  .buckets {
+    grid-auto-flow: row;
+  }
+
+  .bucket ul:empty {
+    display: none;
+  }
+
+  .noteCard {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 0 0 0.8rem;
+  }
+
+  .noteCard > img {
+    grid-row: auto;
+    grid-column: 1 / -1;
+    height: 9rem;
+    object-fit: cover;
+  }
+
+  .noteCard small,
+  .noteCard p {
+    grid-column: 1;
+    margin-left: 1rem;
+  }
+
+  .noteCard .speakGroup {
+    flex-direction: column;
+    margin-right: 0.8rem;
+  }
+
+  .scene {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scenePicture {
+    width: auto;
+  }
+
+  .scenePicture > img {
+    height: 10rem;
+    object-fit: cover;
+  }
+
+  .cardRow > .panda {
+    display: none;
+  }
+
+  .bucket button {
+    min-height: 3.2rem;
+    font-size: 1.05rem;
+  }
+
+  .bucket ul {
+    min-height: 0;
+    padding: 0.4rem;
+    font-size: 0.9rem;
+  }
+}

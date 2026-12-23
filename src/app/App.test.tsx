@@ -2,7 +2,8 @@ import { render, screen, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { MissionGame } from '../features/mission/MissionGame'
-import { App, HomePage, PlaceholderPage } from './App'
+import { App, HomePage } from './App'
+import { PlaceholderPage } from './PlaceholderPage'
 
 function renderApp(initialEntry = '/') {
   const router = createMemoryRouter(
@@ -36,7 +37,13 @@ describe('IB Quest app shell', () => {
       screen.getByRole('heading', { name: /learning regions/i }),
     ).toBeInTheDocument()
     expect(screen.getByText('Learner Profile Peaks')).toBeInTheDocument()
-    expect(screen.getByText('Be Open-Minded')).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: /inquiry river/i }),
+    ).toHaveAttribute('href', '/river')
+    expect(screen.getByRole('link', { name: /continue/i })).toHaveAttribute(
+      'href',
+      '/river/tuning-in',
+    )
 
     const navigation = screen.getByRole('navigation', {
       name: /quest navigation/i,

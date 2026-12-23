@@ -2,12 +2,18 @@ import {
   collectPilotReadinessIssues,
   contentRegistry,
 } from '../src/content/registry'
+import { riverTopics } from '../src/content/river'
 
 const readinessIssues = collectPilotReadinessIssues(contentRegistry)
 
 console.log(
   `Content registry is structurally valid (${contentRegistry.regions.length} regions, ${contentRegistry.missions.length} mission).`,
 )
+
+for (const { review, stops, topic } of riverTopics)
+  console.log(
+    `Inquiry River topic “${topic.name}” is structurally valid (${stops.length} stops, review state: ${review.state}).`,
+  )
 
 if (readinessIssues.length > 0) {
   console.log(
