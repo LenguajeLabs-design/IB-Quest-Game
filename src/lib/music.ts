@@ -9,6 +9,11 @@ const effects = {
   correct: [79, 84],
   tryAgain: [64, 62],
   win: [72, 76, 79, 84, 88],
+  collect: [88],
+  jump: [67, 74],
+  splash: [60, 55, 50],
+  gulp: [50, 62],
+  clear: [72, 79, 84],
 } as const
 
 const listeners = new Set<() => void>()
@@ -102,7 +107,9 @@ export function setMusicQuiet(value: boolean) {
   )
 }
 
-export function playEffect(name: keyof typeof effects) {
+export type EffectName = keyof typeof effects
+
+export function playEffect(name: EffectName) {
   if (!context || !enabled || context.state !== 'running') return
   const output = context.createGain()
   output.gain.value = 0.55

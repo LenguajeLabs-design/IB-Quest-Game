@@ -97,6 +97,18 @@ export const RiverContentSchema = z
     laterStops: z.array(
       z.object({ id: SlugSchema, word: TextSchema, meaning: TextSchema }),
     ),
+    gameNotes: z.array(
+      z
+        .object({
+          id: SlugSchema,
+          photo: PhotoSchema,
+          bucketId: SlugSchema,
+          text: TextSchema,
+          hint: TextSchema,
+        })
+        .strict(),
+    ),
+    cycle: z.array(z.object({ id: SlugSchema }).strict()).min(4),
     challenge: z
       .array(
         z
@@ -120,6 +132,22 @@ export const RiverContentSchema = z
         [...stops, ...laterStops].some((word) => word.id === id),
       ),
     { message: 'Every challenge word must be a stop or a later stop' },
+  )
+  .refine(
+    ({ cycle, laterStops, stops }) =>
+      cycle.every(({ id }) =>
+        [...stops, ...laterStops].some((word) => word.id === id),
+      ),
+    { message: 'Every cycle step must be a stop or a later stop' },
+  )
+  .refine(
+    ({ gameNotes, stops }) =>
+      gameNotes.every(({ bucketId }) =>
+        stops
+          .find(({ id }) => id === 'sorting-out')
+          ?.sort.buckets.some(({ id }) => id === bucketId),
+      ),
+    { message: 'Every game note must use a Sorting out group' },
   )
 
 export type RiverContent = z.infer<typeof RiverContentSchema>

@@ -805,6 +805,51 @@ export const riverContentTranslations: Translations = {
     ko: '“taking action”을 계획해 봅시다.',
     de: 'Planen wir unser „taking action“.',
   },
+  'Wind can blow plastic bags into the sea.': {
+    'zh-Hans': '风会把塑料袋吹进海里。',
+    ko: '바람이 비닐봉지를 바다로 날려 보낼 수 있어요.',
+    de: 'Der Wind kann Plastiktüten ins Meer wehen.',
+  },
+  'The wind moves the bags. So this is how plastic gets in.': {
+    'zh-Hans': '风把袋子吹走了，所以这是塑料进入海洋的方式。',
+    ko: '바람이 봉지를 옮겨요. 그래서 플라스틱이 들어가는 방법이에요.',
+    de: 'Der Wind bewegt die Tüten. So kommt Plastik hinein.',
+  },
+  'Waves can pull litter off the beach.': {
+    'zh-Hans': '海浪会把沙滩上的垃圾卷走。',
+    ko: '파도가 해변의 쓰레기를 끌고 갈 수 있어요.',
+    de: 'Wellen können Müll vom Strand ziehen.',
+  },
+  'The waves move the litter. So this is how plastic gets in.': {
+    'zh-Hans': '海浪把垃圾带走了，所以这是塑料进入海洋的方式。',
+    ko: '파도가 쓰레기를 옮겨요. 그래서 플라스틱이 들어가는 방법이에요.',
+    de: 'Die Wellen bewegen den Müll. So kommt Plastik hinein.',
+  },
+  'To a turtle, a bag can look like a jellyfish.': {
+    'zh-Hans': '在海龟眼里，塑料袋可能很像水母。',
+    ko: '거북이에게는 비닐봉지가 해파리처럼 보일 수 있어요.',
+    de: 'Für eine Schildkröte kann eine Tüte wie eine Qualle aussehen.',
+  },
+  'Some seabirds eat small bits of plastic.': {
+    'zh-Hans': '有些海鸟会吃下小块塑料。',
+    ko: '어떤 바닷새는 작은 플라스틱 조각을 먹어요.',
+    de: 'Manche Seevögel fressen kleine Plastikstücke.',
+  },
+  'What do the birds eat? This is about animals.': {
+    'zh-Hans': '海鸟吃了什么？这是关于动物的。',
+    ko: '새들이 무엇을 먹나요? 이것은 동물에 대한 거예요.',
+    de: 'Was fressen die Vögel? Hier geht es um Tiere.',
+  },
+  'We can put litter in the right bin.': {
+    'zh-Hans': '我们可以把垃圾扔进正确的垃圾桶。',
+    ko: '우리는 쓰레기를 알맞은 통에 버릴 수 있어요.',
+    de: 'Wir können Müll in den richtigen Eimer werfen.',
+  },
+  'We can make posters to teach other people.': {
+    'zh-Hans': '我们可以做海报来告诉别人。',
+    ko: '우리는 포스터를 만들어 다른 사람에게 알릴 수 있어요.',
+    de: 'Wir können Plakate machen, um anderen etwas beizubringen.',
+  },
 }
 
 export const riverUiTranslations = {
@@ -983,5 +1028,140 @@ export const riverUiTranslations = {
     'zh-Hans': '完成三个站点后再玩更好',
     ko: '정거장 세 곳을 끝낸 뒤에 하면 더 좋아요',
     de: 'Am besten nach den drei Stationen',
+  },
+  'Games to help you remember': {
+    'zh-Hans': '帮你记住的游戏',
+    ko: '기억하는 데 도움이 되는 게임',
+    de: 'Spiele, die dir beim Merken helfen',
+  },
+  'Sky Panda': {
+    'zh-Hans': '飞天熊猫',
+    ko: '하늘 판다',
+    de: 'Himmels-Panda',
+  },
+  'River Hop': {
+    'zh-Hans': '跳石过河',
+    ko: '강 건너 폴짝',
+    de: 'Fluss-Hüpfer',
+  },
+  'Note Gulp': {
+    'zh-Hans': '笔记吸吸吸',
+    ko: '노트 꿀꺽',
+    de: 'Notizen-Schlucker',
+  },
+  'Tumbling Notes': {
+    'zh-Hans': '掉落的笔记',
+    ko: '떨어지는 노트',
+    de: 'Purzelnde Notizen',
+  },
+  'Fly to what your teacher means.': {
+    'zh-Hans': '飞向老师话里的意思。',
+    ko: '선생님 말씀의 뜻을 찾아 날아가세요.',
+    de: 'Flieg zu dem, was deine Lehrkraft meint.',
+  },
+  'Hop along the steps of inquiry in the right order.': {
+    'zh-Hans': '按正确的顺序跳过探究的每一步。',
+    ko: '탐구 단계를 순서대로 폴짝 건너가세요.',
+    de: 'Hüpf in der richtigen Reihenfolge über die Schritte.',
+  },
+  'Gulp only the notes that fit the line of inquiry.': {
+    'zh-Hans': '只吸进符合 “line of inquiry” 的笔记。',
+    ko: '“line of inquiry”에 맞는 노트만 꿀꺽 삼키세요.',
+    de: 'Schluck nur die Notizen, die zur „line of inquiry“ passen.',
+  },
+  'Sort each falling note before it lands.': {
+    'zh-Hans': '在笔记落地之前把它分好类。',
+    ko: '노트가 떨어지기 전에 알맞게 나누세요.',
+    de: 'Sortiere jede Notiz, bevor sie landet.',
+  },
+  'Hold to fly up. Let go to float down.': {
+    'zh-Hans': '按住就往上飞，松开就慢慢下降。',
+    ko: '누르고 있으면 올라가고, 놓으면 내려와요.',
+    de: 'Halten: nach oben fliegen. Loslassen: nach unten schweben.',
+  },
+  'Hold to move the leaf. Let go to hop to it.': {
+    'zh-Hans': '按住让叶子移动，松开就跳过去。',
+    ko: '누르고 있으면 나뭇잎이 움직이고, 놓으면 그곳으로 뛰어요.',
+    de: 'Halten bewegt das Blatt. Loslassen: Panda hüpft dorthin.',
+  },
+  'Hold and slide to move Panda. He breathes in while you hold.': {
+    'zh-Hans': '按住并滑动来移动熊猫。按住时他会吸气。',
+    ko: '누른 채 움직이면 판다가 움직여요. 누르는 동안 숨을 들이마셔요.',
+    de: 'Halten und schieben bewegt Panda. Dabei atmet er ein.',
+  },
+  'Tap a column to move the note. Tap it again to drop it.': {
+    'zh-Hans': '点一列来移动笔记，再点一次让它落下。',
+    ko: '칸을 누르면 노트가 움직여요. 다시 누르면 떨어져요.',
+    de: 'Tippe auf eine Spalte, um die Notiz zu bewegen. Tippe noch einmal, um sie fallen zu lassen.',
+  },
+  Start: {
+    'zh-Hans': '开始',
+    ko: '시작',
+    de: 'Los',
+  },
+  Slower: {
+    'zh-Hans': '慢一点',
+    ko: '더 느리게',
+    de: 'Langsamer',
+  },
+  Pause: {
+    'zh-Hans': '暂停',
+    ko: '잠깐 멈춤',
+    de: 'Pause',
+  },
+  'Which step comes first?': {
+    'zh-Hans': '哪一步最先？',
+    ko: '어떤 단계가 가장 먼저일까요?',
+    de: 'Welcher Schritt kommt zuerst?',
+  },
+  'What comes next?': {
+    'zh-Hans': '下一步是什么？',
+    ko: '다음은 무엇일까요?',
+    de: 'Was kommt als Nächstes?',
+  },
+  'Find what this means': {
+    'zh-Hans': '找出它的意思',
+    ko: '이 말의 뜻을 찾으세요',
+    de: 'Finde heraus, was das bedeutet',
+  },
+  'Gulp notes about': {
+    'zh-Hans': '吸进关于这个的笔记',
+    ko: '이것에 대한 노트를 삼키세요',
+    de: 'Schluck Notizen zu diesem Thema',
+  },
+  'Where does this note go?': {
+    'zh-Hans': '这条笔记放在哪里？',
+    ko: '이 노트는 어디로 갈까요?',
+    de: 'Wohin gehört diese Notiz?',
+  },
+  'Splash! Let go when the leaf is on a stone.': {
+    'zh-Hans': '扑通！等叶子到石头上再松开。',
+    ko: '풍덩! 나뭇잎이 돌 위에 있을 때 놓으세요.',
+    de: 'Platsch! Lass los, wenn das Blatt über einem Stein ist.',
+  },
+  'You did it!': {
+    'zh-Hans': '你做到了！',
+    ko: '해냈어요!',
+    de: 'Geschafft!',
+  },
+  'You got everything right!': {
+    'zh-Hans': '你全都答对了！',
+    ko: '모두 맞혔어요!',
+    de: 'Du hattest alles richtig!',
+  },
+  'Remember these:': {
+    'zh-Hans': '记住这些：',
+    ko: '이것을 기억하세요:',
+    de: 'Merk dir das:',
+  },
+  'Play another game': {
+    'zh-Hans': '玩另一个游戏',
+    ko: '다른 게임 하기',
+    de: 'Ein anderes Spiel spielen',
+  },
+  'The inquiry cycle': {
+    'zh-Hans': '探究循环',
+    ko: '탐구 순환',
+    de: 'Der Forschungskreislauf',
   },
 } satisfies Translations

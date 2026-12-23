@@ -2,7 +2,8 @@ import { render, screen, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { MissionGame } from '../features/mission/MissionGame'
-import { App, HomePage, PlaceholderPage } from './App'
+import { App, HomePage } from './App'
+import { PlaceholderPage } from './PlaceholderPage'
 
 function renderApp(initialEntry = '/') {
   const router = createMemoryRouter(

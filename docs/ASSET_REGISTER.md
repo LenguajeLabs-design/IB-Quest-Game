@@ -15,6 +15,10 @@ This register records the provenance and review state of visual assets used by t
 - `public/photos/*.jpg`: 16 real photos from the Open Images dataset, originally posted on Flickr, added 2026-12-23. All are listed there as CC BY 2.0; confirm each source page before public release. They are cropped and resized. Titles, photographers and source links are in `src/content/data/photos.ts` and shown on the in-game Photo credits page.
 - Music and sound effects: original tune written for this project in `src/lib/tune.ts` and played by the browser. No recordings or samples are used.
 
+## Game art
+
+- Sky Panda, River Hop, Note Gulp and Tumbling Notes are original. Panda, the scenery and the blocks are drawn by code in `src/features/games/`. Classic platform and puzzle games inspired how they move, but no characters, art, names, music or levels from those games are used. Keep it that way when adding games.
+
 ## Generated map constraints
 
 The map prompt required original characters, geography, buildings, and composition. It expressly prohibited words, logos, official marks, trademarked symbols, watermarks, and copying the supplied reference characters or layouts. Live interface text and controls are rendered in HTML rather than baked into the image.

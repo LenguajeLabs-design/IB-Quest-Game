@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { riverContent } from '../../content/river'
+import { GameList } from '../games/GameList'
+import { clearStars, loadStars } from '../games/gameStars'
 import { MusicButton } from '../../lib/MusicButton'
 import {
   DisplayBoard,
@@ -22,6 +24,11 @@ export function RiverMap() {
   const nextStop = getNextStop(progress)
   const allDone = progress.completed.length === riverContent.stops.length
   const challengeDone = progress.challengeBest !== null
+  const [stars, setStars] = useState(loadStars)
+  const hasProgress =
+    progress.completed.length > 0 ||
+    challengeDone ||
+    Object.keys(stars).length > 0
   const greeting = allDone
     ? challengeDone
       ? 'You did it! I am ready to talk about my inquiry.'
@@ -132,6 +139,8 @@ export function RiverMap() {
           </em>
         </Link>
 
+        <GameList stars={stars} />
+
         <DisplayBoard completed={progress.completed} />
 
         <section className={styles.laterStops} aria-labelledby="later-title">
@@ -164,7 +173,7 @@ export function RiverMap() {
           </ul>
         </section>
 
-        {progress.completed.length > 0 || challengeDone ? (
+        {hasProgress ? (
           <div className={styles.resetRow}>
             {confirmReset ? (
               <>
@@ -176,6 +185,8 @@ export function RiverMap() {
                   type="button"
                   onClick={() => {
                     reset()
+                    clearStars()
+                    setStars({})
                     setConfirmReset(false)
                   }}
                 >

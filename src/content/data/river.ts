@@ -522,4 +522,58 @@ export const riverData = {
       ],
     },
   ],
+  /** More notes for the games. They use the Sorting out groups. */
+  gameNotes: [
+    {
+      id: 'wind',
+      photo: 'shopping-bags',
+      bucketId: 'causes',
+      text: 'Wind can blow plastic bags into the sea.',
+      hint: 'The wind moves the bags. So this is how plastic gets in.',
+    },
+    {
+      id: 'waves',
+      photo: 'litter-on-shore',
+      bucketId: 'causes',
+      text: 'Waves can pull litter off the beach.',
+      hint: 'The waves move the litter. So this is how plastic gets in.',
+    },
+    {
+      id: 'jellyfish',
+      photo: 'green-turtle',
+      bucketId: 'effects',
+      text: 'To a turtle, a bag can look like a jellyfish.',
+      hint: 'Look for the animal in this note.',
+    },
+    {
+      id: 'seabirds',
+      photo: 'messy-beach',
+      bucketId: 'effects',
+      text: 'Some seabirds eat small bits of plastic.',
+      hint: 'What do the birds eat? This is about animals.',
+    },
+    {
+      id: 'bins',
+      photo: 'recycling-bins',
+      bucketId: 'actions',
+      text: 'We can put litter in the right bin.',
+      hint: '“We can…” tells us something people can do.',
+    },
+    {
+      id: 'teach',
+      photo: 'pencils',
+      bucketId: 'actions',
+      text: 'We can make posters to teach other people.',
+      hint: '“We can…” tells us something people can do.',
+    },
+  ],
+  /** The order of the inquiry cycle in River Hop. Change it to match your school. */
+  cycle: [
+    { id: 'tuning-in' },
+    { id: 'finding-out' },
+    { id: 'sorting-out' },
+    { id: 'going-further' },
+    { id: 'making-conclusions' },
+    { id: 'taking-action' },
+  ],
 } satisfies RiverContent
