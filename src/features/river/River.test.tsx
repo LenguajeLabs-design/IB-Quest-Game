@@ -82,20 +82,6 @@ describe('Inquiry River', () => {
     ).toBeInTheDocument()
   })
 
-  it('shows saved work and clears it for a new player', async () => {
-    window.localStorage.setItem(
-      'ib-quest:river:v1',
-      JSON.stringify({ completed: ['tuning-in'], steps: {} }),
-    )
-    const user = userEvent.setup()
-    renderRiver('/river')
-    expect(screen.getByText('What I know and wonder')).toBeInTheDocument()
-
-    await user.click(screen.getByRole('button', { name: 'New player' }))
-    await user.click(screen.getByRole('button', { name: 'Yes, start again' }))
-    expect(screen.queryByText('What I know and wonder')).toBeNull()
-  })
-
   it('ignores damaged saved data and unknown stops', () => {
     window.localStorage.setItem('ib-quest:river:v1', '{broken')
     const { unmount } = renderRiver('/river')

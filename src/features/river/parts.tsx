@@ -1,10 +1,13 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { homeLanguages } from '../../content/homeLanguages'
 import type { RiverOption } from '../../content/schemas/river'
+import { MusicButton } from '../../lib/MusicButton'
 import { speak } from '../../lib/speech'
 import { PandaPicture } from '../costumes/PandaPicture'
 import { useCostume } from '../costumes/useCostume'
 import { joinHome } from './homeSentence'
+import { artUrl, type Art } from './artUrl'
 import styles from './River.module.css'
 import { useRiver } from './useRiver'
 import { setHomeLanguage, useHomeLanguage } from './useHomeLanguage'
@@ -83,6 +86,101 @@ export function LanguagePicker() {
   )
 }
 
+/** The same background, top bar and card shape for every part of the game. */
+export function Page({
+  art = 'river',
+  children,
+  wide = false,
+}: {
+  art?: Art
+  children: ReactNode
+  /** Pages with the bottom menu are wide. Pages for playing are not. */
+  wide?: boolean
+}) {
+  return (
+    <main
+      className={wide ? styles.riverPage : styles.stopPage}
+      id="main-content"
+      tabIndex={-1}
+    >
+      <div
+        aria-hidden="true"
+        className={styles.backdrop}
+        style={{
+          backgroundImage: `linear-gradient(rgb(8 38 92 / 62%), rgb(7 28 75 / 86%)), url(${artUrl(art)})`,
+        }}
+      />
+      {wide ? <div className={styles.riverInner}>{children}</div> : children}
+    </main>
+  )
+}
+
+export function Toolbar() {
+  return (
+    <div className={styles.toolbar}>
+      <LanguagePicker />
+      <MusicButton className={styles.speakButton} />
+    </div>
+  )
+}
+
+export function TopBar({
+  back,
+  backLabel,
+  children,
+  title,
+}: {
+  back: string
+  backLabel: string
+  children?: ReactNode
+  title: string
+}) {
+  return (
+    <div className={styles.topbar}>
+      <Link to={back} aria-label={`Back to ${backLabel}`}>
+        <span aria-hidden="true">←</span> {backLabel}
+      </Link>
+      <strong>{title}</strong>
+      <Toolbar />
+      {children}
+    </div>
+  )
+}
+
+/** Panda says hello at the top of each page that has the bottom menu. */
+export function PandaHeader({
+  children,
+  happy = false,
+  text,
+  title,
+}: {
+  children?: ReactNode
+  happy?: boolean
+  text: string
+  title: string
+}) {
+  return (
+    <>
+      <Toolbar />
+      <header className={styles.riverHeader}>
+        <Panda mood={happy ? 'happy' : 'calm'} />
+        <div className={styles.riverGreeting}>
+          <h1>
+            {title}
+            <HomeText text={title} />
+          </h1>
+          <p>
+            {text}
+            <HomeText text={text} />
+          </p>
+          {children}
+          <SpeakButton text={text} label="Hear Panda" />
+        </div>
+      </header>
+    </>
+  )
+}
+
 export function Panda({ mood }: { mood: 'calm' | 'happy' | 'thinking' }) {
   const costume = useCostume()
   return (
@@ -90,11 +188,7 @@ export function Panda({ mood }: { mood: 'calm' | 'happy' | 'thinking' }) {
       className={`${styles.panda} ${styles[mood] ?? ''}`}
       aria-hidden="true"
     >
-      {costume === 'explorer' ? (
-        <img alt="" src={`${import.meta.env.BASE_URL}art/panda.jpg`} />
-      ) : (
-        <PandaPicture costume={costume} />
-      )}
+      <PandaPicture alive costume={costume} />
     </span>
   )
 }

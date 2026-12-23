@@ -1,19 +1,12 @@
-import { Link } from 'react-router-dom'
 import { photoLicence, photos, type PhotoId } from '../../content/data/photos'
-import { MusicButton } from '../../lib/MusicButton'
+import { Page, TopBar } from './parts'
 import { Photo } from './Photo'
 import styles from './River.module.css'
 
 export function PhotoCredits() {
   return (
-    <main className={styles.stopPage} id="main-content">
-      <div className={styles.topbar}>
-        <Link to="/river" aria-label="Back to the river">
-          <span aria-hidden="true">←</span> River
-        </Link>
-        <strong>Photo credits</strong>
-        <MusicButton className={styles.speakButton} />
-      </div>
+    <Page>
+      <TopBar back="/journey" backLabel="My Journey" title="Photo credits" />
       <section className={styles.playCard}>
         <h1>Thank you, photographers</h1>
         <p className={styles.instruction}>
@@ -31,6 +24,6 @@ export function PhotoCredits() {
           ))}
         </ul>
       </section>
-    </main>
+    </Page>
   )
 }

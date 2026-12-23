@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { riverContent } from '../../content/river'
 import type { RiverOption } from '../../content/schemas/river'
+import { Confetti } from '../../lib/Confetti'
 import { playEffect } from '../../lib/music'
+import { NextAdventureButton } from '../journey/NextAdventure'
 import { NewCostumes } from '../costumes/NewCostumes'
-import { MusicButton } from '../../lib/MusicButton'
 import { speak, stopSpeaking } from '../../lib/speech'
 import {
   challengeWords,
@@ -16,11 +17,12 @@ import { joinHome } from './homeSentence'
 import {
   Feedback,
   HomeText,
-  LanguagePicker,
   OptionButton,
+  Page,
   Panda,
   SpeakButton,
   StepHeading,
+  TopBar,
 } from './parts'
 import { useRiverProgress } from './progress'
 import styles from './River.module.css'
@@ -156,6 +158,7 @@ function Results({
 
   return (
     <div className={styles.win}>
+      <Confetti />
       <Panda mood="happy" />
       <StepHeading>You are ready for your teacher!</StepHeading>
       <p className={styles.winMeaning}>
@@ -193,7 +196,8 @@ function Results({
         </ul>
       ) : null}
       <div className={styles.winLinks}>
-        <button className={styles.mainButton} type="button" onClick={onReplay}>
+        <NextAdventureButton />
+        <button className={styles.quietButton} type="button" onClick={onReplay}>
           Play again
           <HomeText text="Play again" />
         </button>
@@ -243,17 +247,12 @@ export function Challenge() {
   }
 
   return (
-    <main className={styles.stopPage} id="main-content">
-      <div className={styles.topbar}>
-        <Link to="/river" aria-label="Back to the river">
-          <span aria-hidden="true">←</span> River
-        </Link>
-        <strong>What did my teacher mean?</strong>
-        <div className={styles.toolbar}>
-          <LanguagePicker />
-          <MusicButton className={styles.speakButton} />
-        </div>
-      </div>
+    <Page>
+      <TopBar
+        back="/river"
+        backLabel="River"
+        title="What did my teacher mean?"
+      ></TopBar>
       <section className={styles.playCard}>
         {round ? (
           <>
@@ -282,6 +281,6 @@ export function Challenge() {
           <Results missedIds={missedIds} onReplay={onReplay} />
         )}
       </section>
-    </main>
+    </Page>
   )
 }

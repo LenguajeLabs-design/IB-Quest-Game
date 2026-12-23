@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { riverUiTranslations } from '../../content/data/river-translations'
-import { RiverMap } from '../river/RiverMap'
+import { Arcade } from './Arcade'
 import {
   idleInput,
   levels,
@@ -16,6 +16,7 @@ import { GameScreen } from './GameScreen'
 import { loadStars, saveStars } from './gameStars'
 import { NoteGulp } from './NoteGulp'
 import { riverTopics } from '../../content/river'
+import { wordSets } from '../words/wordSets'
 import { cycle, getNotes } from './notes'
 import { RiverHop } from './RiverHop'
 import { SkyPanda } from './SkyPanda'
@@ -134,7 +135,7 @@ describe.each(everyLevel)('$name, level $level', ({ create, id, level }) => {
       [900, 344].map((width) => ({ river, topic: river.topic.name, width })),
     ),
   )('can be won without mistakes: $topic, $width wide', ({ river, width }) => {
-    const game = playThrough(create(level, river), player(), 0, width)
+    const game = playThrough(create(level, river, 'river'), player(), 0, width)
     expect(game.finished).toBe(true)
     expect(game.done).toBe(1)
     expect(game.mistakes).toBe(0)
@@ -143,7 +144,11 @@ describe.each(everyLevel)('$name, level $level', ({ create, id, level }) => {
   })
 
   it('can still be finished after mistakes', () => {
-    const game = playThrough(create(level, riverTopics[1]!), player(), 2)
+    const game = playThrough(
+      create(level, riverTopics[1]!, 'river'),
+      player(),
+      2,
+    )
     expect(game.finished).toBe(true)
     expect(game.mistakes).toBe(2)
     expect(game.stars).toBe(2)
@@ -216,6 +221,16 @@ describe('game details', () => {
     expect(checked.size).toBe(10)
   })
 
+  it.each(wordSets)('can be flown with $wordsName', ({ id, words }) => {
+    const [sky] = games
+    for (const level of levels) {
+      const game = playThrough(sky!.create(level, riverTopics[0]!, id), flyer)
+      expect(game.finished).toBe(true)
+      expect(game.mistakes).toBe(0)
+    }
+    expect(words.length).toBeGreaterThan(3)
+  })
+
   it('takes leaves, not stars, when Panda hits a storm', () => {
     const game = new SkyPanda(2)
     game.leafCount = 5
@@ -256,8 +271,8 @@ describe('game screen', () => {
       <RouterProvider
         router={createMemoryRouter(
           [
-            { path: '/river', element: <RiverMap /> },
-            { path: '/river/games/:gameId', element: <GameScreen /> },
+            { path: '/games', element: <Arcade /> },
+            { path: '/games/:gameId', element: <GameScreen /> },
           ],
           { initialEntries: [entry] },
         )}
@@ -287,7 +302,7 @@ describe('game screen', () => {
 
   it('plays with the keyboard, pauses and saves stars', async () => {
     const user = userEvent.setup()
-    renderAt('/river/games/tumbling-notes')
+    renderAt('/games/tumbling-notes')
     expect(
       screen.getByText('Sort each falling note before it lands.'),
     ).toBeInTheDocument()
@@ -337,7 +352,7 @@ describe('game screen', () => {
 
   it('follows a finger and stops when it lifts', async () => {
     const user = userEvent.setup()
-    renderAt('/river/games/sky-panda')
+    renderAt('/games/sky-panda')
     await user.click(screen.getByRole('button', { name: /slower/i }))
     await user.click(screen.getByRole('button', { name: 'Start' }))
     const stage = screen.getByRole('img', { name: /hold to fly up/i })
@@ -353,7 +368,7 @@ describe('game screen', () => {
   })
 
   it('shows a helpful page for an unknown game', () => {
-    renderAt('/river/games/nope')
+    renderAt('/games/nope')
     expect(screen.getByText('Trail not found')).toBeInTheDocument()
   })
 })

@@ -1,4 +1,5 @@
 import type { RiverContent } from '../../content/schemas/river'
+import { getSkyWords, type WordSetId } from '../words/wordSets'
 import type { Game, Level } from './Game'
 import { NoteGulp } from './NoteGulp'
 import { RiverHop } from './RiverHop'
@@ -6,7 +7,9 @@ import { SkyPanda } from './SkyPanda'
 import { TumblingNotes } from './TumblingNotes'
 
 type GameInfo = {
-  create: (level: Level, river: RiverContent) => Game
+  /** The child can choose which words to play with. */
+  hasWordSets?: boolean
+  create: (level: Level, river: RiverContent, words: WordSetId) => Game
   goal: string
   how: string
   icon: string
@@ -30,7 +33,8 @@ export const games: GameInfo[] = [
       2: 'Watch out for storm clouds!',
       3: 'Now find the word for each meaning.',
     },
-    create: (level) => new SkyPanda(level),
+    hasWordSets: true,
+    create: (level, _river, words) => new SkyPanda(level, getSkyWords(words)),
   },
   {
     id: 'river-hop',

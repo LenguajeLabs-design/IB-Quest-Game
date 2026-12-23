@@ -3,6 +3,12 @@ import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import { riverContentTranslations } from '../../content/data/river-translations'
+import {
+  placeContentTranslations,
+  placeUiTranslations,
+} from '../../content/data/place-translations'
+import { places } from '../../content/places'
+import { contentRegistry, getContentCopy } from '../../content/registry'
 import { homeLanguages } from '../../content/homeLanguages'
 import { riverTopics } from '../../content/river'
 import { homeSentence } from './homeSentence'
@@ -11,7 +17,9 @@ import { setHomeLanguage } from './useHomeLanguage'
 
 function collectText(value: unknown, key = ''): string[] {
   if (typeof value === 'string') {
-    return ['id', 'bucketId', 'icon', 'photo'].includes(key) ? [] : [value]
+    return ['id', 'bucketId', 'icon', 'marker', 'photo'].includes(key)
+      ? []
+      : [value]
   }
   if (Array.isArray(value)) return value.flatMap((item) => collectText(item))
   if (value && typeof value === 'object') {
@@ -38,6 +46,24 @@ describe('home-language support', () => {
     for (const entry of Object.values(riverContentTranslations)) {
       for (const { id } of homeLanguages) expect(entry[id].trim()).not.toBe('')
     }
+  })
+
+  it('translates every word, story and mission in the other places', () => {
+    const { missions } = contentRegistry
+    const keys = JSON.stringify(missions).match(/missions\.[a-z.-]+/g) ?? []
+    const english = [
+      ...collectText(places),
+      ...keys
+        .filter((key) => !/objective|reward\.title/.test(key))
+        .map((key) => getContentCopy(key)),
+    ].filter((text) => !['draft'].includes(text))
+    const translated = { ...placeContentTranslations, ...placeUiTranslations }
+    expect(english.filter((text) => !Object.hasOwn(translated, text))).toEqual(
+      [],
+    )
+    for (const entry of Object.values(translated))
+      for (const { id } of homeLanguages)
+        expect(entry[id as keyof typeof entry].trim()).not.toBe('')
   })
 
   it('shows the chosen language under the English and remembers it', async () => {

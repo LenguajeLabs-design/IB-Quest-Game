@@ -1624,26 +1624,6 @@ export const riverUiTranslations = {
     ko: '판다가 처음부터 입는 옷이에요.',
     de: 'Damit fängt Panda an.',
   },
-  'Win 3 stars in the games.': {
-    'zh-Hans': '在游戏中赢得 3 颗星。',
-    ko: '게임에서 별 3개를 모으세요.',
-    de: 'Gewinne 3 Sterne in den Spielen.',
-  },
-  'Win 8 stars in the games.': {
-    'zh-Hans': '在游戏中赢得 8 颗星。',
-    ko: '게임에서 별 8개를 모으세요.',
-    de: 'Gewinne 8 Sterne in den Spielen.',
-  },
-  'Win 16 stars in the games.': {
-    'zh-Hans': '在游戏中赢得 16 颗星。',
-    ko: '게임에서 별 16개를 모으세요.',
-    de: 'Gewinne 16 Sterne in den Spielen.',
-  },
-  'Win 28 stars in the games.': {
-    'zh-Hans': '在游戏中赢得 28 颗星。',
-    ko: '게임에서 별 28개를 모으세요.',
-    de: 'Gewinne 28 Sterne in den Spielen.',
-  },
   'Finish the three stops for The ocean.': {
     'zh-Hans': '完成“海洋”主题的三个站点。',
     ko: '“바다” 주제의 정거장 세 곳을 끝내세요.',

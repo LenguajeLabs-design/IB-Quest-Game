@@ -1,23 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { PlaceholderPage } from '../../app/PlaceholderPage'
+import { Confetti } from '../../lib/Confetti'
 import { playEffect } from '../../lib/music'
-import { MusicButton } from '../../lib/MusicButton'
 import { speak, stopSpeaking } from '../../lib/speech'
 import { joinHome } from '../river/homeSentence'
 import {
   Feedback,
   HomeText,
-  LanguagePicker,
+  Page,
   Panda,
   SpeakButton,
   StepHeading,
+  TopBar,
 } from '../river/parts'
 import river from '../river/River.module.css'
 import { useHomeLanguage } from '../river/useHomeLanguage'
 import { NewCostumes } from '../costumes/NewCostumes'
 import { useCostume } from '../costumes/useCostume'
 import { useRiver } from '../river/useRiver'
+import { wordSets } from '../words/wordSets'
 import { levels, type Game, type Level } from './Game'
 import { games } from './gameList'
 import { Stars } from './GameList'
@@ -183,6 +185,7 @@ function Finished({
   const { translate } = useHomeLanguage()
   return (
     <div className={river.win}>
+      <Confetti />
       <Panda mood="happy" />
       <StepHeading>You did it!</StepHeading>
       <p className={styles.bigStars}>
@@ -229,7 +232,7 @@ function Finished({
           Play again
           <HomeText text="Play again" />
         </button>
-        <Link className={river.quietButton} to="/river">
+        <Link className={river.quietButton} to="/games">
           Play another game
           <HomeText text="Play another game" />
         </Link>
@@ -244,6 +247,9 @@ function GameRoom({ info }: { info: (typeof games)[number] }) {
   const [slower, setSlower] = useState(false)
   const [stars, setStars] = useState(loadStars)
   const content = useRiver()
+  const [search, setSearch] = useSearchParams()
+  const wordSet =
+    wordSets.find(({ id }) => id === search.get('words'))?.id ?? 'river'
   const starsFor = (level: Level) => stars[starKey(info.id, level)] ?? 0
   const isOpen = (level: Level) =>
     level === 1 || starsFor(level) > 0 || starsFor((level - 1) as Level) > 0
@@ -255,7 +261,7 @@ function GameRoom({ info }: { info: (typeof games)[number] }) {
 
   function start(chosen = level) {
     setLevel(chosen)
-    setGame(info.create(chosen, content))
+    setGame(info.create(chosen, content, wordSet))
     setFinished(false)
   }
 
@@ -270,20 +276,12 @@ function GameRoom({ info }: { info: (typeof games)[number] }) {
   const playing = game && !finished
 
   return (
-    <main className={river.stopPage} id="main-content">
-      <div className={river.topbar}>
-        <Link to="/river" aria-label="Back to the river">
-          <span aria-hidden="true">←</span> River
-        </Link>
-        <strong>
-          {info.name}
-          {game ? ` · Level ${level}` : ''}
-        </strong>
-        <div className={river.toolbar}>
-          <LanguagePicker />
-          <MusicButton className={river.speakButton} />
-        </div>
-      </div>
+    <Page>
+      <TopBar
+        back="/games"
+        backLabel="Games"
+        title={game ? `${info.name} · Level ${level}` : info.name}
+      ></TopBar>
       <section
         className={`${river.playCard} ${playing ? styles.playingCard : ''}`}
       >
@@ -319,6 +317,32 @@ function GameRoom({ info }: { info: (typeof games)[number] }) {
               <SpeakButton label="Hear how to play" text={info.how} />
             </div>
             <p className={styles.keys}>⌨️ {info.keys}</p>
+            {info.hasWordSets ? (
+              <div
+                aria-label="Choose your words"
+                className={styles.wordSets}
+                role="group"
+              >
+                <strong>
+                  Choose your words
+                  <HomeText text="Choose your words" />
+                </strong>
+                {wordSets.map(({ icon, id, wordsName }) => (
+                  <button
+                    aria-pressed={id === wordSet}
+                    key={id}
+                    type="button"
+                    onClick={() => setSearch({ words: id }, { replace: true })}
+                  >
+                    <span>
+                      <span aria-hidden="true">{icon} </span>
+                      {wordsName}
+                    </span>
+                    <HomeText text={wordsName} />
+                  </button>
+                ))}
+              </div>
+            ) : null}
             <div className={styles.levels}>
               {levels.map((option) => (
                 <button
@@ -367,13 +391,13 @@ function GameRoom({ info }: { info: (typeof games)[number] }) {
           </div>
         )}
       </section>
-    </main>
+    </Page>
   )
 }
 
 export function GameScreen() {
   const { gameId } = useParams()
   const info = games.find(({ id }) => id === gameId)
-  if (!info) return <PlaceholderPage title="Trail not found" />
+  if (!info) return <PlaceholderPage />
   return <GameRoom info={info} key={info.id} />
 }

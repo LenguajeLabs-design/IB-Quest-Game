@@ -19,7 +19,7 @@ export function GameList({ stars }: { stars: Record<string, number> }) {
       <ul>
         {games.map(({ goal, icon, id, name }) => (
           <li key={id}>
-            <Link to={`/river/games/${id}`}>
+            <Link to={`/games/${id}`}>
               <span aria-hidden="true" className={styles.gameIcon}>
                 {icon}
               </span>

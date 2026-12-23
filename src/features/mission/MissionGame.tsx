@@ -1,108 +1,150 @@
 import { useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
+import { PlaceholderPage } from '../../app/PlaceholderPage'
 import { contentRegistry, getContentCopy } from '../../content/registry'
 import type { MissionStep } from '../../content/schemas/mission'
-import styles from './MissionGame.module.css'
+import { Confetti } from '../../lib/Confetti'
+import { playEffect } from '../../lib/music'
+import { NewCostumes } from '../costumes/NewCostumes'
+import { Stars } from '../games/GameList'
+import { saveStars } from '../games/gameStars'
+import { NextAdventureButton } from '../journey/NextAdventure'
+import quest from '../quest/Quest.module.css'
+import {
+  Feedback,
+  HomeText,
+  Page,
+  Panda,
+  SpeakButton,
+  StepHeading,
+  TopBar,
+} from '../river/parts'
+import river from '../river/River.module.css'
 
-type StepContentProps = {
+type StepProps = {
   onReady: () => void
   step: MissionStep
 }
 
-function speak(text: string) {
-  if (!('speechSynthesis' in window)) return
-
-  window.speechSynthesis.cancel()
-  const message = new SpeechSynthesisUtterance(text)
-  message.lang = 'en'
-  message.rate = 0.82
-  window.speechSynthesis.speak(message)
-}
-
-function StoryStep({ onReady, step }: StepContentProps) {
-  if (step.type !== 'story') return null
-
+function NextButton({
+  label,
+  onClick,
+}: {
+  label: string
+  onClick: () => void
+}) {
   return (
-    <div className={styles.storyScene}>
-      <span className={styles.character} aria-hidden="true">
-        🧒🏽
-      </span>
-      <div className={styles.speechBubble}>
-        <p>{getContentCopy(step.bodyKey)}</p>
-        <p>
-          One learner wants a mountain poster. The other wants an ocean poster.
-          They need one project together.
-        </p>
-      </div>
-      <button className={styles.primaryButton} type="button" onClick={onReady}>
-        Let’s help them <span aria-hidden="true">→</span>
-      </button>
-    </div>
+    <button className={river.mainButton} type="button" onClick={onClick}>
+      {label}
+      <HomeText text={label} />
+    </button>
   )
 }
 
-function TermStep({ onReady, step }: StepContentProps) {
+function StoryStep({ onReady, step }: StepProps) {
+  if (step.type !== 'story') return null
+  const story = [
+    getContentCopy(step.bodyKey),
+    'One learner wants a mountain poster. The other wants an ocean poster. They need one project together.',
+  ]
+  return (
+    <>
+      <StepHeading>Be Open-Minded</StepHeading>
+      <div className={quest.posters} aria-hidden="true">
+        <span>🧒🏽 🏔️</span>
+        <span>🐠 👧🏻</span>
+      </div>
+      {story.map((text) => (
+        <div className={quest.clue} key={text}>
+          <p>
+            {text}
+            <HomeText text={text} />
+          </p>
+          <SpeakButton label="Hear the story" text={text} />
+        </div>
+      ))}
+      <NextButton label="Let’s help them" onClick={onReady} />
+    </>
+  )
+}
+
+function TermStep({ onReady, step }: StepProps) {
   const [simple, setSimple] = useState(false)
   if (step.type !== 'term') return null
 
-  const definition = getContentCopy(
+  const term = getContentCopy(step.termKey)
+  const meaning = getContentCopy(
     step.definitionKey,
     simple ? 'simple' : 'standard',
   )
-
+  const toggle = simple ? 'Show full English' : 'Show Simple English'
   return (
-    <div className={styles.centeredStep}>
-      <p className={styles.stepKicker}>Today’s power word</p>
-      <button
-        className={styles.wordButton}
-        type="button"
-        onClick={() => speak(getContentCopy(step.termKey))}
-      >
-        <span>{getContentCopy(step.termKey)}</span>
-        <span aria-hidden="true">🔊</span>
-      </button>
-      <p className={styles.definition}>{definition}</p>
-      <button
-        className={styles.simpleToggle}
-        type="button"
-        aria-pressed={simple}
-        onClick={() => setSimple((value) => !value)}
-      >
-        {simple ? 'Show full English' : 'Show Simple English'}
-      </button>
-      <button className={styles.primaryButton} type="button" onClick={onReady}>
-        I understand <span aria-hidden="true">✓</span>
-      </button>
-    </div>
-  )
-}
-
-function ComparisonStep({ onReady, step }: StepContentProps) {
-  if (step.type !== 'exampleComparison') return null
-
-  return (
-    <div>
-      <p className={styles.stepKicker}>{getContentCopy(step.promptKey)}</p>
-      <div className={styles.comparisonGrid}>
-        <article className={styles.exampleCard}>
-          <span aria-hidden="true">🌟</span>
-          <h2>Open-minded</h2>
-          <p>“{getContentCopy(step.exampleKey)}”</p>
-        </article>
-        <article className={styles.nonExampleCard}>
-          <span aria-hidden="true">🧱</span>
-          <h2>Not yet</h2>
-          <p>“{getContentCopy(step.nonExampleKey)}”</p>
-        </article>
+    <>
+      <div className={quest.meet}>
+        <span aria-hidden="true" className={quest.wordIcon}>
+          🚪
+        </span>
+        <div>
+          <p className={quest.kicker}>
+            Today’s power word
+            <HomeText text="Today’s power word" />
+          </p>
+          <StepHeading>{term}</StepHeading>
+          <p className={quest.meaning}>
+            {meaning}
+            <HomeText text={meaning} />
+          </p>
+          <button
+            aria-pressed={simple}
+            className={river.wordsButton}
+            type="button"
+            onClick={() => setSimple(!simple)}
+          >
+            {toggle}
+            <HomeText text={toggle} />
+          </button>
+        </div>
+        <SpeakButton label={`Hear ${term}`} text={`${term}. ${meaning}`} />
       </div>
-      <button className={styles.primaryButton} type="button" onClick={onReady}>
-        Try a choice <span aria-hidden="true">→</span>
-      </button>
-    </div>
+      <NextButton label="I understand" onClick={onReady} />
+    </>
   )
 }
 
-function ChoiceStep({ onReady, step }: StepContentProps) {
+function ComparisonStep({ onReady, step }: StepProps) {
+  if (step.type !== 'exampleComparison') return null
+  const examples = [
+    { icon: '🌟', name: 'Open-minded', key: step.exampleKey },
+    { icon: '🧱', name: 'Not yet', key: step.nonExampleKey },
+  ]
+  return (
+    <>
+      <StepHeading>{getContentCopy(step.promptKey)}</StepHeading>
+      <div className={quest.examples}>
+        {examples.map(({ icon, key, name }) => (
+          <article key={name}>
+            <span aria-hidden="true">{icon}</span>
+            <h2>
+              {name}
+              <HomeText text={name} />
+            </h2>
+            <p>
+              “{getContentCopy(key)}”
+              <HomeText text={getContentCopy(key)} />
+            </p>
+          </article>
+        ))}
+      </div>
+      <NextButton label="Try a choice" onClick={onReady} />
+    </>
+  )
+}
+
+function ChoiceStep({
+  onMiss,
+  onReady,
+  step,
+}: StepProps & { onMiss: () => void }) {
   const [selected, setSelected] = useState<string | null>(null)
   if (step.type !== 'choice') return null
 
@@ -114,111 +156,97 @@ function ChoiceStep({ onReady, step }: StepContentProps) {
     : null
 
   return (
-    <div>
-      <p className={styles.choicePrompt}>{getContentCopy(step.promptKey)}</p>
-      <div className={styles.choiceGrid}>
-        {step.options.map((option, index) => (
-          <button
-            className={`${styles.choiceButton} ${
-              selected === option.id ? styles.choiceSelected : ''
-            }`}
-            key={option.id}
-            type="button"
-            aria-pressed={selected === option.id}
-            onClick={() => setSelected(option.id)}
-          >
-            <span className={styles.choiceLetter} aria-hidden="true">
-              {String.fromCharCode(65 + index)}
-            </span>
-            <span>{getContentCopy(option.labelKey)}</span>
-          </button>
-        ))}
+    <>
+      <StepHeading>{getContentCopy(step.promptKey)}</StepHeading>
+      <div className={river.options}>
+        {step.options.map(({ id, labelKey }) => {
+          const text = getContentCopy(labelKey)
+          const right = id === step.correctOptionId
+          return (
+            <div className={river.optionRow} key={id}>
+              <button
+                aria-pressed={selected === id}
+                className={`${river.option} ${
+                  selected === id ? (right ? river.right : river.wrong) : ''
+                }`}
+                type="button"
+                onClick={() => {
+                  if (isCorrect) return
+                  setSelected(id)
+                  playEffect(right ? 'correct' : 'tryAgain')
+                  if (!right) onMiss()
+                }}
+              >
+                {text}
+                <HomeText text={text} />
+              </button>
+              <SpeakButton label={`Hear: ${text}`} text={text} />
+            </div>
+          )
+        })}
       </div>
-      <div className={styles.feedback} aria-live="polite">
-        {feedback ? (
-          <p>
-            <span aria-hidden="true">{isCorrect ? '✨' : '💡'}</span> {feedback}
-          </p>
-        ) : (
-          <p>Choose the response you would try first.</p>
-        )}
-      </div>
+      <Feedback good={isCorrect} text={feedback} />
       {isCorrect ? (
-        <button
-          className={styles.primaryButton}
-          type="button"
-          onClick={onReady}
-        >
-          Keep exploring <span aria-hidden="true">→</span>
-        </button>
+        <NextButton label="Keep exploring" onClick={onReady} />
       ) : null}
-    </div>
+    </>
   )
 }
 
-function ReflectionStep({ onReady, step }: StepContentProps) {
+function ReflectionStep({ onReady, step }: StepProps) {
   const [reflection, setReflection] = useState('')
   if (step.type !== 'reflection') return null
-
+  const starter = getContentCopy(step.sentenceStarterKey)
+  const note = 'This practice answer stays on this screen and is not saved.'
   return (
-    <div className={styles.reflectionStep}>
-      <span className={styles.bigIcon} aria-hidden="true">
-        💭
-      </span>
-      <p className={styles.choicePrompt}>{getContentCopy(step.promptKey)}</p>
-      <label className={styles.reflectionLabel}>
-        <span>{getContentCopy(step.sentenceStarterKey)}</span>
+    <>
+      <StepHeading>{getContentCopy(step.promptKey)}</StepHeading>
+      <label className={quest.reflection}>
+        <span>
+          {starter}
+          <HomeText text={starter} />
+        </span>
         <textarea
+          maxLength={180}
           rows={3}
           value={reflection}
-          maxLength={180}
-          placeholder="Type an idea, or continue when you are ready."
           onChange={(event) => setReflection(event.target.value)}
         />
       </label>
-      <p className={styles.privacyNote}>
-        This practice answer stays on this screen and is not saved.
+      <p className={river.instruction}>
+        {note}
+        <HomeText text={note} />
       </p>
-      <button className={styles.primaryButton} type="button" onClick={onReady}>
-        Finish my mission <span aria-hidden="true">→</span>
-      </button>
-    </div>
+      <NextButton label="Finish my mission" onClick={onReady} />
+    </>
   )
 }
 
-function RewardStep({ step }: { step: MissionStep }) {
+function RewardStep({ stars, step }: { stars: number; step: MissionStep }) {
   if (step.type !== 'reward') return null
-
+  const body = getContentCopy(step.bodyKey)
   return (
-    <div className={styles.rewardStep}>
-      <div className={styles.rewardBadge} aria-hidden="true">
-        <span>★</span>
+    <div className={river.win}>
+      <Confetti />
+      <Panda mood="happy" />
+      <StepHeading>Mission complete!</StepHeading>
+      <p className={quest.bigStars}>
+        <Stars count={stars} />
+      </p>
+      <NewCostumes />
+      <h2 className={quest.stampName}>
+        <span aria-hidden="true">🏅 </span>
+        {getContentCopy(step.titleKey)}
+      </h2>
+      <p>
+        {body}
+        <HomeText text={body} />
+      </p>
+      <div className={river.winLinks}>
+        <NextAdventureButton />
       </div>
-      <p className={styles.stepKicker}>Mission complete!</p>
-      <h2>{getContentCopy(step.titleKey)}</h2>
-      <p>{getContentCopy(step.bodyKey)}</p>
-      <Link className={styles.primaryButton} to="/">
-        Return to the world map <span aria-hidden="true">→</span>
-      </Link>
     </div>
   )
-}
-
-function StepContent({ onReady, step }: StepContentProps) {
-  switch (step.type) {
-    case 'story':
-      return <StoryStep step={step} onReady={onReady} />
-    case 'term':
-      return <TermStep step={step} onReady={onReady} />
-    case 'exampleComparison':
-      return <ComparisonStep step={step} onReady={onReady} />
-    case 'choice':
-      return <ChoiceStep step={step} onReady={onReady} />
-    case 'reflection':
-      return <ReflectionStep step={step} onReady={onReady} />
-    case 'reward':
-      return <RewardStep step={step} />
-  }
 }
 
 export function MissionGame() {
@@ -228,67 +256,51 @@ export function MissionGame() {
     [missionId],
   )
   const [stepIndex, setStepIndex] = useState(0)
+  const [missed, setMissed] = useState(false)
+  const step = mission?.steps[stepIndex]
+  if (!mission || !step) return <PlaceholderPage />
 
-  if (!mission) {
-    return (
-      <main className={styles.missionPage} id="main-content">
-        <section className={styles.missionCard}>
-          <h1>That mission is not on the map yet.</h1>
-          <Link className={styles.primaryButton} to="/">
-            Return to the world map
-          </Link>
-        </section>
-      </main>
-    )
+  const { id, steps, titleKey } = mission
+  const stars = missed ? 2 : 3
+
+  function onReady() {
+    const next = Math.min(stepIndex + 1, steps.length - 1)
+    if (steps[next]?.type === 'reward') {
+      saveStars(id, 1, stars)
+      playEffect('win')
+    }
+    setStepIndex(next)
+    window.scrollTo?.({ top: 0 })
   }
 
-  const activeStep = mission.steps[stepIndex]
-  if (!activeStep) return null
-
-  const progress = ((stepIndex + 1) / mission.steps.length) * 100
-
+  const props = { onReady, step }
   return (
-    <main className={styles.missionPage} id="main-content">
-      <div className={styles.missionTopbar}>
-        <Link className={styles.backLink} to="/" aria-label="Leave mission">
-          ← <span>Map</span>
-        </Link>
-        <div className={styles.missionIdentity}>
-          <span className={styles.miniBadge} aria-hidden="true">
-            △
-          </span>
-          <div>
-            <p>Learner Profile Peaks</p>
-            <strong>{getContentCopy(mission.titleKey)}</strong>
-          </div>
+    <Page art="peaks">
+      <TopBar
+        back="/places/peaks"
+        backLabel="Learner Profile Peaks"
+        title={getContentCopy(titleKey)}
+      />
+      <section className={river.playCard}>
+        <div
+          aria-label="Mission progress"
+          aria-valuemax={steps.length}
+          aria-valuemin={0}
+          aria-valuenow={stepIndex + 1}
+          className={quest.progress}
+          role="progressbar"
+        >
+          <span
+            style={{ width: `${((stepIndex + 1) / steps.length) * 100}%` }}
+          />
         </div>
-        <p className={styles.stepCount}>
-          {stepIndex + 1} / {mission.steps.length}
-        </p>
-      </div>
-
-      <div
-        className={styles.progressTrack}
-        role="progressbar"
-        aria-label="Mission progress"
-        aria-valuemin={0}
-        aria-valuemax={mission.steps.length}
-        aria-valuenow={stepIndex + 1}
-      >
-        <span style={{ width: `${progress}%` }} />
-      </div>
-
-      <section className={styles.missionCard} aria-live="polite">
-        <StepContent
-          key={activeStep.id}
-          step={activeStep}
-          onReady={() =>
-            setStepIndex((index) =>
-              Math.min(index + 1, mission.steps.length - 1),
-            )
-          }
-        />
+        <StoryStep {...props} />
+        <TermStep {...props} />
+        <ComparisonStep {...props} />
+        <ChoiceStep {...props} onMiss={() => setMissed(true)} />
+        <ReflectionStep {...props} />
+        <RewardStep stars={stars} step={step} />
       </section>
-    </main>
+    </Page>
   )
 }
