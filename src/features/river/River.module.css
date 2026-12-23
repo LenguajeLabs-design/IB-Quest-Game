@@ -42,7 +42,7 @@
   line-height: 1.4;
 }
 
-.riverGreeting .speakButton {
+.riverGreeting .speakGroup {
   position: absolute;
   top: 50%;
   right: 1rem;
@@ -204,7 +204,7 @@
   line-height: 1.35;
 }
 
-.laterStops .speakButton {
+.laterStops .speakGroup {
   grid-row: 1 / 3;
   grid-column: 2;
 }
@@ -235,7 +235,7 @@
 
 .topbar {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
   width: min(100%, 62rem);
   padding: 0.6rem 1rem;
@@ -427,6 +427,7 @@
 .mainButton,
 .quietButton {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   width: fit-content;
@@ -645,6 +646,62 @@
   width: 100%;
 }
 
+.homeText {
+  display: block;
+  margin-top: 0.15em;
+  font-family: var(--font-body);
+  font-size: max(0.86em, 1rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.homeText:lang(ko) {
+  word-break: keep-all;
+}
+
+.speakGroup {
+  display: inline-flex;
+  flex: none;
+  vertical-align: middle;
+  gap: 0.3rem;
+}
+
+.optionRow .speakGroup,
+.riverGreeting .speakGroup {
+  flex-direction: column;
+}
+
+.speakHome {
+  color: #102c50;
+  font-size: 1rem;
+  font-weight: 800;
+  background: #ffe9a8;
+  border-color: #c98806;
+}
+
+.languagePicker {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 0.4rem;
+}
+
+.languagePicker select {
+  min-height: 2.9rem;
+  padding: 0 0.8rem;
+  color: #102c50;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  background: white;
+  border: 0;
+  border-radius: 999px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .happy {
     animation: hop 450ms ease 2;
@@ -699,6 +756,10 @@
     grid-template-columns: auto minmax(0, 1fr);
   }
 
+  .topbar .languagePicker {
+    grid-column: 1 / -1;
+  }
+
   .topbar ol {
     grid-column: 1 / -1;
     justify-content: space-between;
@@ -719,11 +780,25 @@
     gap: 0.7rem;
   }
 
+  .buckets {
+    grid-auto-flow: row;
+  }
+
+  .bucket ul:empty {
+    display: none;
+  }
+
+  .noteCard .speakGroup {
+    flex-direction: column;
+  }
+
   .bucket button {
+    min-height: 3.2rem;
     font-size: 1.05rem;
   }
 
   .bucket ul {
+    min-height: 0;
     padding: 0.4rem;
     font-size: 0.9rem;
   }

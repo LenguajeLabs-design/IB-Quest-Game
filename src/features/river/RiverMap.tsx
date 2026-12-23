@@ -1,13 +1,22 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { riverContent } from '../../content/river'
-import { DisplayBoard, Panda, SpeakButton } from './parts'
+import {
+  DisplayBoard,
+  HomeText,
+  LanguagePicker,
+  Panda,
+  SpeakButton,
+} from './parts'
 import { getNextStop, useRiverProgress } from './progress'
 import styles from './River.module.css'
+import { joinHome } from './homeSentence'
+import { useHomeLanguage } from './useHomeLanguage'
 
 export function RiverMap() {
   const { progress, reset } = useRiverProgress()
   const [confirmReset, setConfirmReset] = useState(false)
+  const { translate } = useHomeLanguage()
   const nextStop = getNextStop(progress)
   const allDone = progress.completed.length === riverContent.stops.length
   const greeting = allDone
@@ -23,11 +32,15 @@ export function RiverMap() {
       }}
     >
       <div className={styles.riverInner}>
+        <LanguagePicker />
         <header className={styles.riverHeader}>
           <Panda mood={allDone ? 'happy' : 'calm'} />
           <div className={styles.riverGreeting}>
             <h1>Inquiry River</h1>
-            <p>{greeting}</p>
+            <p>
+              {greeting}
+              <HomeText text={greeting} />
+            </p>
             <SpeakButton text={greeting} label="Hear Panda" />
           </div>
         </header>
@@ -36,7 +49,13 @@ export function RiverMap() {
           {riverContent.stops.map((stop) => {
             const done = progress.completed.includes(stop.id)
             const isNext = !allDone && stop.id === nextStop.id
-            const started = (progress.steps[stop.id] ?? 0) > 0
+            const action = done
+              ? 'Play again'
+              : (progress.steps[stop.id] ?? 0) > 0
+                ? 'Keep going'
+                : isNext
+                  ? 'Start here'
+                  : 'Play'
             return (
               <li key={stop.id}>
                 <Link
@@ -46,16 +65,17 @@ export function RiverMap() {
                   <span className={styles.stopIcon} aria-hidden="true">
                     {done ? '⭐' : stop.icon}
                   </span>
-                  <strong>{stop.word}</strong>
-                  <span>{done ? stop.meaning : stop.goal}</span>
+                  <strong>
+                    {stop.word}
+                    {done ? <HomeText text={stop.word} /> : null}
+                  </strong>
+                  <span>
+                    {done ? stop.meaning : stop.goal}
+                    <HomeText text={done ? stop.meaning : stop.goal} />
+                  </span>
                   <em>
-                    {done
-                      ? 'Play again'
-                      : started
-                        ? 'Keep going'
-                        : isNext
-                          ? 'Start here'
-                          : 'Play'}
+                    {action}
+                    <HomeText text={action} />
                   </em>
                 </Link>
               </li>
@@ -66,15 +86,29 @@ export function RiverMap() {
         <DisplayBoard completed={progress.completed} />
 
         <section className={styles.laterStops} aria-labelledby="later-title">
-          <h2 id="later-title">More words you will hear</h2>
+          <h2 id="later-title">
+            More words you will hear
+            <HomeText text="More words you will hear" />
+          </h2>
           <ul>
             {riverContent.laterStops.map((stop) => (
               <li key={stop.id}>
-                <strong>{stop.word}</strong>
-                <span>{stop.meaning}</span>
+                <strong>
+                  {stop.word}
+                  <HomeText text={stop.word} />
+                </strong>
+                <span>
+                  {stop.meaning}
+                  <HomeText text={stop.meaning} />
+                </span>
                 <SpeakButton
                   label={`Hear ${stop.word}`}
                   text={`${stop.word}. ${stop.meaning}`}
+                  home={joinHome(
+                    translate(stop.word),
+                    translate(stop.meaning),
+                    '. ',
+                  )}
                 />
               </li>
             ))}
@@ -85,7 +119,10 @@ export function RiverMap() {
           <div className={styles.resetRow}>
             {confirmReset ? (
               <>
-                <span>Clear all of Panda’s work?</span>
+                <span>
+                  Clear all of Panda’s work?
+                  <HomeText text="Clear all of Panda’s work?" />
+                </span>
                 <button
                   type="button"
                   onClick={() => {
@@ -94,14 +131,17 @@ export function RiverMap() {
                   }}
                 >
                   Yes, start again
+                  <HomeText text="Yes, start again" />
                 </button>
                 <button type="button" onClick={() => setConfirmReset(false)}>
                   No, keep it
+                  <HomeText text="No, keep it" />
                 </button>
               </>
             ) : (
               <button type="button" onClick={() => setConfirmReset(true)}>
                 New player
+                <HomeText text="New player" />
               </button>
             )}
           </div>

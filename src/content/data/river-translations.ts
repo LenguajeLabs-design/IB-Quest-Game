@@ -1,0 +1,787 @@
+import type { HomeLanguage } from '../homeLanguages'
+
+type Translations = Record<string, Record<HomeLanguage, string>>
+
+/**
+ * Home-language support for Inquiry River, listed beside the English it
+ * translates. These are DRAFT translations: ask a fluent speaker to check them.
+ *
+ * Key terms stay in English while a child is still working out what they mean,
+ * so the translation does not give the answer away. If you change an English
+ * sentence in river.ts, change it here too; the tests list any that are missing.
+ */
+export const riverContentTranslations: Translations = {
+  'Our choices affect the ocean.': {
+    'zh-Hans': '我们的选择会影响海洋。',
+    ko: '우리의 선택은 바다에 영향을 줘요.',
+    de: 'Unsere Entscheidungen wirken sich auf das Meer aus.',
+  },
+  'Tuning in': {
+    'zh-Hans': '进入主题',
+    ko: '주제와 연결하기',
+    de: 'Einstimmen',
+  },
+  'Thinking about what I already know and what I wonder.': {
+    'zh-Hans': '想一想我已经知道什么，还想知道什么。',
+    ko: '내가 이미 아는 것과 궁금한 것을 생각해요.',
+    de: 'Ich überlege, was ich schon weiß und was ich mich frage.',
+  },
+  'Help Panda share what he knows and wonders.': {
+    'zh-Hans': '帮熊猫说出他知道的和想知道的事。',
+    ko: '판다가 아는 것과 궁금한 것을 말하도록 도와주세요.',
+    de: 'Hilf Panda zu sagen, was er weiß und was er sich fragt.',
+  },
+  'Panda is starting his PYPx. His topic is plastic in the ocean.': {
+    'zh-Hans': '熊猫开始做他的 PYPx 了。他的主题是海洋里的塑料。',
+    ko: '판다가 PYPx를 시작해요. 주제는 바다의 플라스틱이에요.',
+    de: 'Panda beginnt seine PYPx. Sein Thema ist Plastik im Meer.',
+  },
+  'Today we are tuning in to our topic.': {
+    'zh-Hans': '今天我们要对主题进行 “tuning in”。',
+    ko: '오늘은 우리 주제에 대해 “tuning in”을 해요.',
+    de: 'Heute machen wir „tuning in“ zu unserem Thema.',
+  },
+  'What should Panda do?': {
+    'zh-Hans': '熊猫应该做什么？',
+    ko: '판다는 무엇을 해야 할까요?',
+    de: 'Was soll Panda tun?',
+  },
+  'Make his final poster': {
+    'zh-Hans': '做最后的海报',
+    ko: '마지막 포스터 만들기',
+    de: 'Sein fertiges Plakat machen',
+  },
+  'Not yet! The poster comes later. Tuning in is the start.': {
+    'zh-Hans': '还没到时候！海报以后再做。“Tuning in” 是第一步。',
+    ko: '아직 아니에요! 포스터는 나중에 만들어요. “Tuning in”은 시작 단계예요.',
+    de: 'Noch nicht! Das Plakat kommt später. „Tuning in“ ist der Anfang.',
+  },
+  'Share what he knows and wonders': {
+    'zh-Hans': '说说他知道什么、想知道什么',
+    ko: '아는 것과 궁금한 것 말하기',
+    de: 'Erzählen, was er weiß und was er sich fragt',
+  },
+  'Yes! Tuning in means: What do I know? What do I wonder?': {
+    'zh-Hans': '对！“Tuning in” 就是想：我知道什么？我想知道什么？',
+    ko: '맞아요! “Tuning in”은 이런 뜻이에요. 나는 무엇을 알까? 무엇이 궁금할까?',
+    de: 'Ja! „Tuning in“ heißt: Was weiß ich? Was frage ich mich?',
+  },
+  'Turn on a radio': {
+    'zh-Hans': '打开收音机',
+    ko: '라디오 켜기',
+    de: 'Ein Radio einschalten',
+  },
+  'You can tune in a radio! But in inquiry, you tune in your brain.': {
+    'zh-Hans': '英语里，调收音机也叫 “tune in”！但在探究中，是让大脑进入主题。',
+    ko: '영어로 라디오 채널을 맞추는 것도 “tune in”이라고 해요! 하지만 탐구에서는 생각을 주제에 맞춰요.',
+    de: 'Auf Englisch kann man auch ein Radio „tune in“! Aber beim Forschen stellst du dein Gehirn auf das Thema ein.',
+  },
+  'Tune in with Panda': {
+    'zh-Hans': '和熊猫一起进入主题',
+    ko: '판다와 함께 주제와 연결하기',
+    de: 'Stimm dich mit Panda ein',
+  },
+  'Read each thought. Does Panda know it, or wonder it?': {
+    'zh-Hans': '读一读每个想法。熊猫是已经知道，还是想知道？',
+    ko: '생각을 하나씩 읽어 보세요. 판다가 아는 것일까요, 궁금한 것일까요?',
+    de: 'Lies jeden Gedanken. Weiß Panda es schon oder fragt er es sich?',
+  },
+  'I know': {
+    'zh-Hans': '我知道',
+    ko: '나는 알아요',
+    de: 'Ich weiß es',
+  },
+  'I wonder': {
+    'zh-Hans': '我想知道',
+    ko: '나는 궁금해요',
+    de: 'Ich frage es mich',
+  },
+  'I saw plastic bottles on the beach.': {
+    'zh-Hans': '我在海滩上看到了塑料瓶。',
+    ko: '바닷가에서 플라스틱병을 봤어요.',
+    de: 'Ich habe am Strand Plastikflaschen gesehen.',
+  },
+  'Panda saw it himself. So he already knows it.': {
+    'zh-Hans': '这是熊猫亲眼看到的，所以他已经知道了。',
+    ko: '판다가 직접 봤어요. 그래서 이미 알고 있어요.',
+    de: 'Panda hat es selbst gesehen. Also weiß er es schon.',
+  },
+  'How does plastic get into the ocean?': {
+    'zh-Hans': '塑料是怎么进入海洋的？',
+    ko: '플라스틱은 어떻게 바다로 들어갈까요?',
+    de: 'Wie kommt Plastik ins Meer?',
+  },
+  'This is a question. Panda wants to find out.': {
+    'zh-Hans': '这是一个问题。熊猫想找到答案。',
+    ko: '이것은 질문이에요. 판다는 답을 알고 싶어요.',
+    de: 'Das ist eine Frage. Panda möchte es herausfinden.',
+  },
+  'Maybe sea animals eat plastic. I am not sure.': {
+    'zh-Hans': '也许海洋动物会吃塑料。我不确定。',
+    ko: '바다 동물이 플라스틱을 먹을지도 몰라요. 잘 모르겠어요.',
+    de: 'Vielleicht fressen Meerestiere Plastik. Ich bin nicht sicher.',
+  },
+  '“Maybe” and “I am not sure” tell us he is still wondering.': {
+    'zh-Hans':
+      '“Maybe”（也许）和 “I am not sure”（我不确定）告诉我们，他还在想。',
+    ko: '“Maybe”(어쩌면)와 “I am not sure”(잘 모르겠어요)는 아직 궁금해한다는 뜻이에요.',
+    de: '„Maybe“ (vielleicht) und „I am not sure“ (ich bin nicht sicher) zeigen, dass er es sich noch fragt.',
+  },
+  'Many shopping bags are made of plastic.': {
+    'zh-Hans': '很多购物袋是塑料做的。',
+    ko: '많은 쇼핑백은 플라스틱으로 만들어요.',
+    de: 'Viele Einkaufstüten sind aus Plastik.',
+  },
+  'Panda is sure about this. He already knows it.': {
+    'zh-Hans': '熊猫对这一点很确定。他已经知道了。',
+    ko: '판다는 이것을 확실히 알아요. 이미 아는 것이에요.',
+    de: 'Panda ist sich hier sicher. Er weiß es schon.',
+  },
+  'I want to find out who cleans the ocean.': {
+    'zh-Hans': '我想弄清楚是谁在清理海洋。',
+    ko: '누가 바다를 청소하는지 알아보고 싶어요.',
+    de: 'Ich möchte herausfinden, wer das Meer sauber macht.',
+  },
+  '“I want to find out” means he does not know yet.': {
+    'zh-Hans': '“I want to find out”（我想弄清楚）说明他还不知道。',
+    ko: '“I want to find out”(알아보고 싶어요)은 아직 모른다는 뜻이에요.',
+    de: '„I want to find out“ (ich möchte herausfinden) heißt, dass er es noch nicht weiß.',
+  },
+  'Panda is tuned in! He knows some things and wonders about others.': {
+    'zh-Hans': '熊猫进入主题了！有些事他知道，有些事他还想知道。',
+    ko: '판다가 주제와 연결되었어요! 아는 것도 있고 궁금한 것도 있어요.',
+    de: 'Panda ist eingestimmt! Manches weiß er, anderes fragt er sich noch.',
+  },
+  'Your teacher asks: “What are you thinking about this topic?”': {
+    'zh-Hans': '老师问：“关于这个主题，你在想什么？”',
+    ko: '선생님이 물어요. “이 주제에 대해 어떤 생각을 하고 있나요?”',
+    de: 'Deine Lehrkraft fragt: „Was denkst du über dieses Thema?“',
+  },
+  'I already know that': {
+    'zh-Hans': '我已经知道',
+    ko: '나는 이미 알아요:',
+    de: 'Ich weiß schon, dass',
+  },
+  'some people drop litter': {
+    'zh-Hans': '有些人乱扔垃圾',
+    ko: '어떤 사람들은 쓰레기를 아무 데나 버려요',
+    de: 'manche Leute Müll auf den Boden werfen',
+  },
+  'Good start!': {
+    'zh-Hans': '开头很好！',
+    ko: '좋은 시작이에요!',
+    de: 'Guter Anfang!',
+  },
+  'many animals live in the ocean': {
+    'zh-Hans': '很多动物生活在海洋里',
+    ko: '많은 동물이 바다에 살아요',
+    de: 'viele Tiere im Meer leben',
+  },
+  'many bottles are plastic': {
+    'zh-Hans': '很多瓶子是塑料的',
+    ko: '많은 병이 플라스틱이에요',
+    de: 'viele Flaschen aus Plastik sind',
+  },
+  'and I wonder': {
+    'zh-Hans': '我还想知道',
+    ko: '그리고 궁금해요:',
+    de: 'und ich frage mich,',
+  },
+  'how plastic gets into the ocean': {
+    'zh-Hans': '塑料是怎么进入海洋的',
+    ko: '플라스틱이 어떻게 바다로 들어가는지',
+    de: 'wie Plastik ins Meer kommt',
+  },
+  'Great wondering!': {
+    'zh-Hans': '这个问题问得真好！',
+    ko: '정말 좋은 궁금증이에요!',
+    de: 'Eine tolle Frage!',
+  },
+  'how plastic hurts animals': {
+    'zh-Hans': '塑料是怎么伤害动物的',
+    ko: '플라스틱이 동물을 어떻게 다치게 하는지',
+    de: 'wie Plastik Tieren schadet',
+  },
+  'what we can do to help': {
+    'zh-Hans': '我们能做什么来帮忙',
+    ko: '우리가 도울 수 있는 일이 무엇인지',
+    de: 'was wir tun können, um zu helfen',
+  },
+  'What I know and wonder': {
+    'zh-Hans': '我知道的和想知道的',
+    ko: '내가 아는 것과 궁금한 것',
+    de: 'Was ich weiß und mich frage',
+  },
+  'Panda pins his first ideas and questions on his display.': {
+    'zh-Hans': '熊猫把最初的想法和问题钉在展板上。',
+    ko: '판다가 첫 생각과 질문을 전시판에 붙여요.',
+    de: 'Panda heftet seine ersten Ideen und Fragen an seine Ausstellungswand.',
+  },
+  'Lines of inquiry': {
+    'zh-Hans': '探究线索',
+    ko: '탐구 목록',
+    de: 'Forschungsschwerpunkte',
+  },
+  'The smaller parts of our big idea that we investigate.': {
+    'zh-Hans': '大概念中我们要去探究的几个小部分。',
+    ko: '큰 생각을 작게 나누어 우리가 탐구하는 부분들이에요.',
+    de: 'Die kleineren Teile unserer großen Idee, die wir erforschen.',
+  },
+  'Find the streams that flow from the big idea.': {
+    'zh-Hans': '找出从大概念流出来的小溪。',
+    ko: '큰 생각에서 흘러나오는 물줄기를 찾으세요.',
+    de: 'Finde die Bäche, die aus der großen Idee fließen.',
+  },
+  'Panda has a big idea now. His teacher calls it the central idea: “Our choices affect the ocean.”':
+    {
+      'zh-Hans':
+        '熊猫现在有了一个大概念。老师叫它 “central idea”（中心思想）：“我们的选择会影响海洋。”',
+      ko: '이제 판다에게 큰 생각이 생겼어요. 선생님은 이것을 “central idea”(중심 아이디어)라고 해요. “우리의 선택은 바다에 영향을 줘요.”',
+      de: 'Panda hat jetzt eine große Idee. Seine Lehrkraft nennt sie „central idea“ (zentrale Idee): „Unsere Entscheidungen wirken sich auf das Meer aus.“',
+    },
+  'Let’s look at our lines of inquiry.': {
+    'zh-Hans': '我们来看看我们的 “lines of inquiry”。',
+    ko: '우리의 “lines of inquiry”를 살펴봅시다.',
+    de: 'Schauen wir uns unsere „lines of inquiry“ an.',
+  },
+  'What are lines of inquiry?': {
+    'zh-Hans': '“Lines of inquiry” 是什么？',
+    ko: '“Lines of inquiry”는 무엇일까요?',
+    de: 'Was sind „lines of inquiry“?',
+  },
+  'Students standing in a line': {
+    'zh-Hans': '排队的学生',
+    ko: '줄을 선 학생들',
+    de: 'Kinder, die in einer Reihe stehen',
+  },
+  'That is a line too! But here, a line is a path for our learning.': {
+    'zh-Hans': '英语里，排队也叫 “line”！但在这里，“line” 是我们学习的一条路。',
+    ko: '영어로는 그것도 “line”이에요! 하지만 여기에서 “line”은 배움의 길이에요.',
+    de: 'Auf Englisch ist das auch eine „line“! Aber hier ist eine „line“ ein Weg für unser Lernen.',
+  },
+  'Lines we draw on a poster': {
+    'zh-Hans': '画在海报上的线',
+    ko: '포스터에 그리는 선',
+    de: 'Linien, die wir auf ein Plakat malen',
+  },
+  'The word “line” is tricky! Here, it is a path for our learning.': {
+    'zh-Hans': '“Line” 这个词有点难！在这里，它是我们学习的一条路。',
+    ko: '“Line”은 헷갈리기 쉬운 말이에요! 여기에서는 배움의 길을 뜻해요.',
+    de: 'Das Wort „line“ ist knifflig! Hier ist es ein Weg für unser Lernen.',
+  },
+  'Smaller parts of the big idea to investigate': {
+    'zh-Hans': '大概念中要去探究的小部分',
+    ko: '탐구할 큰 생각의 작은 부분들',
+    de: 'Kleinere Teile der großen Idee, die wir erforschen',
+  },
+  'Yes! The big idea is the river. Lines of inquiry are its streams.': {
+    'zh-Hans': '对！大概念是大河，“lines of inquiry” 是它的小溪。',
+    ko: '맞아요! 큰 생각은 강이고, “lines of inquiry”는 그 강의 물줄기예요.',
+    de: 'Ja! Die große Idee ist der Fluss. „Lines of inquiry“ sind seine Bäche.',
+  },
+  'Find the streams': {
+    'zh-Hans': '找出小溪',
+    ko: '물줄기 찾기',
+    de: 'Finde die Bäche',
+  },
+  'Does it help us understand the big idea: “Our choices affect the ocean”?': {
+    'zh-Hans': '它能帮助我们理解这个大概念吗：“我们的选择会影响海洋”？',
+    ko: '“우리의 선택은 바다에 영향을 줘요”라는 큰 생각을 이해하는 데 도움이 되나요?',
+    de: 'Hilft es uns, die große Idee zu verstehen: „Unsere Entscheidungen wirken sich auf das Meer aus“?',
+  },
+  'Yes, it is a stream': {
+    'zh-Hans': '是，这是一条小溪',
+    ko: '네, 물줄기예요',
+    de: 'Ja, das ist ein Bach',
+  },
+  'No, it does not fit': {
+    'zh-Hans': '不是，它不符合',
+    ko: '아니요, 맞지 않아요',
+    de: 'Nein, das passt nicht',
+  },
+  'How plastic gets into the ocean': {
+    'zh-Hans': '塑料是怎么进入海洋的',
+    ko: '플라스틱이 바다로 들어가는 방법',
+    de: 'Wie Plastik ins Meer kommt',
+  },
+  'People’s choices put plastic there. So it fits the big idea.': {
+    'zh-Hans': '是人们的选择让塑料进入海洋的，所以它符合大概念。',
+    ko: '사람들의 선택 때문에 플라스틱이 바다로 가요. 그래서 큰 생각에 맞아요.',
+    de: 'Durch Entscheidungen von Menschen kommt Plastik dorthin. Also passt es zur großen Idee.',
+  },
+  'My favourite sea animal': {
+    'zh-Hans': '我最喜欢的海洋动物',
+    ko: '내가 가장 좋아하는 바다 동물',
+    de: 'Mein liebstes Meerestier',
+  },
+  'It is fun! But it does not tell us about our choices.': {
+    'zh-Hans': '这很有趣！但它没有告诉我们关于选择的事。',
+    ko: '재미있어요! 하지만 우리의 선택에 대해 알려 주지는 않아요.',
+    de: 'Das macht Spaß! Aber es sagt nichts über unsere Entscheidungen.',
+  },
+  'How plastic affects sea animals': {
+    'zh-Hans': '塑料怎样影响海洋动物',
+    ko: '플라스틱이 바다 동물에게 주는 영향',
+    de: 'Wie sich Plastik auf Meerestiere auswirkt',
+  },
+  'It shows what our choices do to the ocean. So it fits.': {
+    'zh-Hans': '它说明了我们的选择给海洋带来什么，所以符合。',
+    ko: '우리의 선택이 바다에 어떤 영향을 주는지 보여 줘요. 그래서 맞아요.',
+    de: 'Es zeigt, was unsere Entscheidungen im Meer bewirken. Also passt es.',
+  },
+  'How to draw a turtle': {
+    'zh-Hans': '怎样画海龟',
+    ko: '거북이를 그리는 방법',
+    de: 'Wie man eine Schildkröte malt',
+  },
+  'Drawing is a skill. It does not explain the big idea.': {
+    'zh-Hans': '画画是一种技能。它不能解释大概念。',
+    ko: '그리기는 기술이에요. 큰 생각을 설명해 주지는 않아요.',
+    de: 'Malen ist eine Fähigkeit. Es erklärt die große Idee nicht.',
+  },
+  'What people can do to help the ocean': {
+    'zh-Hans': '人们能做什么来帮助海洋',
+    ko: '바다를 돕기 위해 사람들이 할 수 있는 일',
+    de: 'Was Menschen tun können, um dem Meer zu helfen',
+  },
+  'Helping is a choice we can make. So it fits the big idea.': {
+    'zh-Hans': '帮助海洋是我们可以做的选择，所以它符合大概念。',
+    ko: '돕는 것은 우리가 할 수 있는 선택이에요. 그래서 큰 생각에 맞아요.',
+    de: 'Helfen ist eine Entscheidung, die wir treffen können. Also passt es zur großen Idee.',
+  },
+  'Three streams flow from one big idea. Those are Panda’s lines of inquiry!': {
+    'zh-Hans': '三条小溪从一个大概念流出来。这就是熊猫的 “lines of inquiry”！',
+    ko: '큰 생각 하나에서 물줄기 세 개가 흘러나와요. 이것이 판다의 “lines of inquiry”예요!',
+    de: 'Aus einer großen Idee fließen drei Bäche. Das sind Pandas „lines of inquiry“!',
+  },
+  'Panda finds a note: “A turtle ate a plastic bag.” Your teacher asks: “Which line of inquiry does this fit?”':
+    {
+      'zh-Hans':
+        '熊猫找到一条笔记：“一只海龟吃了塑料袋。”老师问：“这符合哪一条 line of inquiry？”',
+      ko: '판다가 노트를 찾았어요. “거북이가 비닐봉지를 먹었어요.” 선생님이 물어요. “이것은 어떤 line of inquiry에 맞을까요?”',
+      de: 'Panda findet eine Notiz: „Eine Schildkröte hat eine Plastiktüte gefressen.“ Deine Lehrkraft fragt: „Zu welcher line of inquiry passt das?“',
+    },
+  'It fits the line of inquiry about': {
+    'zh-Hans': '它符合这条探究线索：',
+    ko: '이 노트에 맞는 탐구 목록:',
+    de: 'Es passt zu dem Forschungsschwerpunkt,',
+  },
+  'The note is about a turtle. Which line is about animals?': {
+    'zh-Hans': '这条笔记讲的是海龟。哪一条是关于动物的？',
+    ko: '이 노트는 거북이 이야기예요. 어떤 것이 동물에 대한 것일까요?',
+    de: 'In der Notiz geht es um eine Schildkröte. Bei welchem Schwerpunkt geht es um Tiere?',
+  },
+  'how plastic affects sea animals': {
+    'zh-Hans': '塑料怎样影响海洋动物',
+    ko: '플라스틱이 바다 동물에게 어떤 영향을 주는지',
+    de: 'wie sich Plastik auf Meerestiere auswirkt',
+  },
+  'Yes, a turtle is a sea animal.': {
+    'zh-Hans': '对，海龟是海洋动物。',
+    ko: '맞아요, 바다거북은 바다 동물이에요.',
+    de: 'Ja, eine Meeresschildkröte ist ein Meerestier.',
+  },
+  'what people can do to help': {
+    'zh-Hans': '人们能做什么来帮忙',
+    ko: '사람들이 도울 수 있는 일이 무엇인지',
+    de: 'was Menschen tun können, um zu helfen',
+  },
+  'Nobody is helping in this note. Which line is about animals?': {
+    'zh-Hans': '这条笔记里没有人在帮忙。哪一条是关于动物的？',
+    ko: '이 노트에는 돕는 사람이 없어요. 어떤 것이 동물에 대한 것일까요?',
+    de: 'In dieser Notiz hilft niemand. Bei welchem Schwerpunkt geht es um Tiere?',
+  },
+  because: {
+    'zh-Hans': '因为',
+    ko: '왜냐하면',
+    de: 'weil',
+  },
+  'it shows what happened to a turtle': {
+    'zh-Hans': '它说明了一只海龟遇到了什么事',
+    ko: '거북이에게 일어난 일을 보여 주기 때문이에요',
+    de: 'es zeigt, was einer Schildkröte passiert ist',
+  },
+  'Great reason!': {
+    'zh-Hans': '这个理由很好！',
+    ko: '아주 좋은 이유예요!',
+    de: 'Ein super Grund!',
+  },
+  'I like turtles': {
+    'zh-Hans': '我喜欢海龟',
+    ko: '내가 거북이를 좋아하기 때문이에요',
+    de: 'ich Schildkröten mag',
+  },
+  'Turtles are great! But say how the note fits the line.': {
+    'zh-Hans': '海龟很可爱！但请说说这条笔记为什么符合。',
+    ko: '거북이는 멋져요! 하지만 노트가 왜 맞는지 말해 보세요.',
+    de: 'Schildkröten sind toll! Aber sag, warum die Notiz dazu passt.',
+  },
+  'My three lines of inquiry': {
+    'zh-Hans': '我的三条探究线索',
+    ko: '나의 세 가지 탐구 목록',
+    de: 'Meine drei Forschungsschwerpunkte',
+  },
+  'Panda adds his big idea and its three streams to his display.': {
+    'zh-Hans': '熊猫把大概念和三条小溪放到展板上。',
+    ko: '판다가 큰 생각과 물줄기 세 개를 전시판에 붙여요.',
+    de: 'Panda hängt seine große Idee und ihre drei Bäche an seine Ausstellungswand.',
+  },
+  'Sorting out': {
+    'zh-Hans': '整理信息',
+    ko: '정보 정리하기',
+    de: 'Ordnen',
+  },
+  'Grouping my information to see what it tells me.': {
+    'zh-Hans': '把信息分组，看看它们告诉我什么。',
+    ko: '정보를 묶어서 무엇을 알려 주는지 살펴봐요.',
+    de: 'Ich ordne meine Informationen in Gruppen, um zu sehen, was sie mir sagen.',
+  },
+  'Help Panda group his messy notes.': {
+    'zh-Hans': '帮熊猫把乱糟糟的笔记分组。',
+    ko: '판다의 뒤죽박죽 노트를 묶도록 도와주세요.',
+    de: 'Hilf Panda, seine unordentlichen Notizen in Gruppen zu ordnen.',
+  },
+  'Panda has read books and asked people questions. Now he has lots of messy notes!':
+    {
+      'zh-Hans': '熊猫读了书，也问了别人问题。现在他有很多乱糟糟的笔记！',
+      ko: '판다는 책을 읽고 사람들에게 질문도 했어요. 이제 뒤죽박죽인 노트가 아주 많아요!',
+      de: 'Panda hat Bücher gelesen und Leuten Fragen gestellt. Jetzt hat er ganz viele unordentliche Notizen!',
+    },
+  'You have lots of information. It is time for sorting out.': {
+    'zh-Hans': '你们有了很多信息。现在该 “sorting out” 了。',
+    ko: '정보가 많이 모였어요. 이제 “sorting out”을 할 시간이에요.',
+    de: 'Ihr habt viele Informationen. Jetzt ist es Zeit für „sorting out“.',
+  },
+  'Group his notes and look for patterns': {
+    'zh-Hans': '把笔记分组，找出规律',
+    ko: '노트를 묶고 규칙 찾기',
+    de: 'Seine Notizen gruppieren und Muster suchen',
+  },
+  'Yes! Sorting out helps us see what our information means.': {
+    'zh-Hans': '对！“Sorting out” 帮助我们看懂信息的意思。',
+    ko: '맞아요! “Sorting out”을 하면 정보가 무엇을 뜻하는지 알 수 있어요.',
+    de: 'Ja! „Sorting out“ hilft uns zu sehen, was unsere Informationen bedeuten.',
+  },
+  'Tidy up the classroom': {
+    'zh-Hans': '收拾教室',
+    ko: '교실 정리하기',
+    de: 'Das Klassenzimmer aufräumen',
+  },
+  'We can sort out a messy room too! In inquiry, we sort information.': {
+    'zh-Hans':
+      '英语里，收拾房间也可以叫 “sort out”！但在探究中，我们整理的是信息。',
+    ko: '영어로 어질러진 방을 치우는 것도 “sort out”이라고 해요! 탐구에서는 정보를 정리해요.',
+    de: 'Auf Englisch kann man auch ein Zimmer „sort out“! Beim Forschen ordnen wir Informationen.',
+  },
+  'Look for more books': {
+    'zh-Hans': '找更多的书',
+    ko: '책 더 찾아보기',
+    de: 'Mehr Bücher suchen',
+  },
+  'That is finding out. Panda already has lots of information.': {
+    'zh-Hans': '那是 “finding out”（寻找信息）。熊猫已经有很多信息了。',
+    ko: '그것은 “finding out”(알아보기)이에요. 판다는 이미 정보가 많아요.',
+    de: 'Das ist „finding out“ (herausfinden). Panda hat schon viele Informationen.',
+  },
+  'Sort Panda’s notes': {
+    'zh-Hans': '整理熊猫的笔记',
+    ko: '판다의 노트 정리하기',
+    de: 'Ordne Pandas Notizen',
+  },
+  'Which line of inquiry does each note belong to?': {
+    'zh-Hans': '每条笔记属于哪一条 line of inquiry？',
+    ko: '각 노트는 어떤 line of inquiry에 속할까요?',
+    de: 'Zu welcher line of inquiry gehört jede Notiz?',
+  },
+  'How plastic gets in': {
+    'zh-Hans': '塑料怎么进入海洋',
+    ko: '플라스틱이 들어가는 방법',
+    de: 'Wie Plastik hineinkommt',
+  },
+  'How it affects animals': {
+    'zh-Hans': '怎样影响动物',
+    ko: '동물에게 주는 영향',
+    de: 'Wie es Tiere betrifft',
+  },
+  'What people can do': {
+    'zh-Hans': '人们能做什么',
+    ko: '사람들이 할 수 있는 일',
+    de: 'Was Menschen tun können',
+  },
+  'Rain can wash litter into rivers.': {
+    'zh-Hans': '雨水会把垃圾冲进河里。',
+    ko: '비가 쓰레기를 강으로 쓸어 갈 수 있어요.',
+    de: 'Regen kann Müll in Flüsse spülen.',
+  },
+  'Rivers go to the ocean. So this is about how plastic gets in.': {
+    'zh-Hans': '河水流向海洋，所以这是关于塑料怎么进入海洋的。',
+    ko: '강은 바다로 흘러가요. 그래서 플라스틱이 들어가는 방법에 대한 노트예요.',
+    de: 'Flüsse fließen ins Meer. Also geht es darum, wie Plastik hineinkommt.',
+  },
+  'Some turtles eat plastic bags.': {
+    'zh-Hans': '有些海龟会吃塑料袋。',
+    ko: '어떤 거북이는 비닐봉지를 먹어요.',
+    de: 'Manche Schildkröten fressen Plastiktüten.',
+  },
+  'Look for the animal in this note.': {
+    'zh-Hans': '找一找这条笔记里的动物。',
+    ko: '이 노트에서 동물을 찾아보세요.',
+    de: 'Such das Tier in dieser Notiz.',
+  },
+  'We can use a bottle again and again.': {
+    'zh-Hans': '我们可以反复使用一个瓶子。',
+    ko: '병 하나를 여러 번 다시 쓸 수 있어요.',
+    de: 'Wir können eine Flasche immer wieder benutzen.',
+  },
+  '“We can…” tells us something people can do.': {
+    'zh-Hans': '“We can…”（我们可以……）告诉我们人们能做的事。',
+    ko: '“We can…”(우리는 …할 수 있어요)은 사람들이 할 수 있는 일을 알려 줘요.',
+    de: '„We can …“ (wir können …) sagt uns, was Menschen tun können.',
+  },
+  'Fish can get stuck in old plastic nets.': {
+    'zh-Hans': '鱼可能会被旧塑料渔网缠住。',
+    ko: '물고기가 버려진 플라스틱 그물에 걸릴 수 있어요.',
+    de: 'Fische können in alten Plastiknetzen hängen bleiben.',
+  },
+  'What happens to the fish? Look for the animal.': {
+    'zh-Hans': '鱼怎么了？找一找动物。',
+    ko: '물고기에게 무슨 일이 생기나요? 동물을 찾아보세요.',
+    de: 'Was passiert mit den Fischen? Such das Tier.',
+  },
+  'Rivers can carry plastic to the ocean.': {
+    'zh-Hans': '河流会把塑料带到海洋。',
+    ko: '강은 플라스틱을 바다로 옮길 수 있어요.',
+    de: 'Flüsse können Plastik ins Meer tragen.',
+  },
+  'This tells us how plastic travels to the ocean.': {
+    'zh-Hans': '这告诉我们塑料是怎么到海洋的。',
+    ko: '플라스틱이 어떻게 바다로 가는지 알려 줘요.',
+    de: 'Das sagt uns, wie Plastik ins Meer gelangt.',
+  },
+  'Families can join a beach clean-up.': {
+    'zh-Hans': '家人们可以一起参加海滩清洁活动。',
+    ko: '가족이 함께 바닷가 청소에 참여할 수 있어요.',
+    de: 'Familien können bei einer Strandreinigung mitmachen.',
+  },
+  'A clean-up is something people can do.': {
+    'zh-Hans': '清洁活动是人们能做的事。',
+    ko: '청소는 사람들이 할 수 있는 일이에요.',
+    de: 'Eine Reinigungsaktion ist etwas, das Menschen tun können.',
+  },
+  'The messy notes make sense now. That is sorting out!': {
+    'zh-Hans': '乱糟糟的笔记现在清楚了。这就是 “sorting out”！',
+    ko: '뒤죽박죽이던 노트가 이제 이해돼요. 이것이 “sorting out”이에요!',
+    de: 'Die unordentlichen Notizen ergeben jetzt Sinn. Das ist „sorting out“!',
+  },
+  'Look at two notes: “Rain can wash litter into rivers” and “Rivers can carry plastic to the ocean.” Your teacher asks: “Why did you group these?”':
+    {
+      'zh-Hans':
+        '看这两条笔记：“雨水会把垃圾冲进河里”和“河流会把塑料带到海洋”。老师问：“你为什么把它们放在一组？”',
+      ko: '노트 두 개를 보세요. “비가 쓰레기를 강으로 쓸어 갈 수 있어요.” “강은 플라스틱을 바다로 옮길 수 있어요.” 선생님이 물어요. “왜 이것들을 함께 묶었나요?”',
+      de: 'Schau dir zwei Notizen an: „Regen kann Müll in Flüsse spülen“ und „Flüsse können Plastik ins Meer tragen“. Deine Lehrkraft fragt: „Warum hast du diese zusammengelegt?“',
+    },
+  'I put these together because they both show': {
+    'zh-Hans': '我把它们放在一起，因为它们都说明了',
+    ko: '이것들을 함께 묶었어요. 둘 다 보여 주는 것:',
+    de: 'Ich habe diese zusammengelegt, weil beide zeigen,',
+  },
+  'what people can do': {
+    'zh-Hans': '人们能做什么',
+    ko: '사람들이 할 수 있는 일이 무엇인지',
+    de: 'was Menschen tun können',
+  },
+  'Look again. Are people helping in these notes?': {
+    'zh-Hans': '再看一看。这些笔记里有人在帮忙吗？',
+    ko: '다시 보세요. 이 노트에서 사람들이 돕고 있나요?',
+    de: 'Schau noch einmal. Helfen in diesen Notizen Menschen?',
+  },
+  'Yes, that is what the notes share.': {
+    'zh-Hans': '对，这就是两条笔记的共同点。',
+    ko: '맞아요, 그것이 두 노트의 공통점이에요.',
+    de: 'Ja, das haben die Notizen gemeinsam.',
+  },
+  'I notice that': {
+    'zh-Hans': '我发现',
+    ko: '내가 알아차린 것:',
+    de: 'Mir fällt auf, dass',
+  },
+  'moving water carries plastic': {
+    'zh-Hans': '流动的水会带走塑料',
+    ko: '흐르는 물이 플라스틱을 옮겨요',
+    de: 'fließendes Wasser Plastik mitnimmt',
+  },
+  'You found a pattern!': {
+    'zh-Hans': '你找到规律了！',
+    ko: '규칙을 찾았어요!',
+    de: 'Du hast ein Muster gefunden!',
+  },
+  'the ocean is blue': {
+    'zh-Hans': '海洋是蓝色的',
+    ko: '바다는 파란색이에요',
+    de: 'das Meer blau ist',
+  },
+  'That is true, but these notes do not tell us that.': {
+    'zh-Hans': '没错，但这两条笔记没有告诉我们这一点。',
+    ko: '맞는 말이지만, 이 노트들이 알려 주는 내용은 아니에요.',
+    de: 'Das stimmt, aber das sagen uns diese Notizen nicht.',
+  },
+  'My sorted notes': {
+    'zh-Hans': '我整理好的笔记',
+    ko: '내가 정리한 노트',
+    de: 'Meine geordneten Notizen',
+  },
+  'Panda puts his notes in three clear groups on his display.': {
+    'zh-Hans': '熊猫把笔记清楚地分成三组，放到展板上。',
+    ko: '판다가 노트를 세 묶음으로 나누어 전시판에 붙여요.',
+    de: 'Panda hängt seine Notizen in drei klaren Gruppen an seine Ausstellungswand.',
+  },
+  'Finding out': {
+    'zh-Hans': '寻找信息',
+    ko: '알아보기',
+    de: 'Herausfinden',
+  },
+  'Getting information: reading, asking, watching.': {
+    'zh-Hans': '获取信息：阅读、提问、观察。',
+    ko: '정보 모으기: 읽기, 묻기, 관찰하기.',
+    de: 'Informationen sammeln: lesen, fragen, beobachten.',
+  },
+  'Going further': {
+    'zh-Hans': '深入探究',
+    ko: '더 깊이 탐구하기',
+    de: 'Weiterforschen',
+  },
+  'Following a new question more deeply.': {
+    'zh-Hans': '更深入地探究一个新问题。',
+    ko: '새로운 질문을 더 깊이 탐구해요.',
+    de: 'Einer neuen Frage genauer nachgehen.',
+  },
+  'Making conclusions': {
+    'zh-Hans': '得出结论',
+    ko: '결론 내리기',
+    de: 'Schlüsse ziehen',
+  },
+  'Saying what I think now, and why.': {
+    'zh-Hans': '说说我现在怎么想，为什么。',
+    ko: '지금 내 생각과 그 이유를 말해요.',
+    de: 'Sagen, was ich jetzt denke und warum.',
+  },
+  'Taking action': {
+    'zh-Hans': '采取行动',
+    ko: '행동하기',
+    de: 'Handeln',
+  },
+  'Doing something with what I learned.': {
+    'zh-Hans': '用学到的东西去做一件事。',
+    ko: '배운 것으로 무언가를 해요.',
+    de: 'Mit dem, was ich gelernt habe, etwas tun.',
+  },
+}
+
+export const riverUiTranslations = {
+  'Help me get ready for my PYPx! I need to learn what my teacher’s words mean.':
+    {
+      'zh-Hans': '帮我准备 PYPx 吧！我要弄懂老师说的词是什么意思。',
+      ko: 'PYPx 준비를 도와주세요! 선생님 말씀이 무슨 뜻인지 배워야 해요.',
+      de: 'Hilf mir, mich auf meine PYPx vorzubereiten! Ich muss lernen, was die Wörter meiner Lehrkraft bedeuten.',
+    },
+  'You did it! I am ready to talk about my inquiry.': {
+    'zh-Hans': '你做到了！我准备好介绍我的探究了。',
+    ko: '해냈어요! 이제 내 탐구에 대해 말할 준비가 됐어요.',
+    de: 'Du hast es geschafft! Ich bin bereit, über meine Forschung zu sprechen.',
+  },
+  'Start here': {
+    'zh-Hans': '从这里开始',
+    ko: '여기서 시작',
+    de: 'Hier starten',
+  },
+  Play: {
+    'zh-Hans': '开始玩',
+    ko: '시작하기',
+    de: 'Spielen',
+  },
+  'Play again': {
+    'zh-Hans': '再玩一次',
+    ko: '다시 하기',
+    de: 'Noch einmal spielen',
+  },
+  'Keep going': {
+    'zh-Hans': '继续',
+    ko: '계속하기',
+    de: 'Weitermachen',
+  },
+  'Panda’s PYPx display': {
+    'zh-Hans': '熊猫的 PYPx 展板',
+    ko: '판다의 PYPx 전시판',
+    de: 'Pandas PYPx-Ausstellungswand',
+  },
+  'More words you will hear': {
+    'zh-Hans': '你还会听到的词',
+    ko: '앞으로 듣게 될 다른 말',
+    de: 'Weitere Wörter, die du hören wirst',
+  },
+  'Your teacher says': {
+    'zh-Hans': '老师说',
+    ko: '선생님 말씀',
+    de: 'Deine Lehrkraft sagt',
+  },
+  'Try again.': {
+    'zh-Hans': '再试一次。',
+    ko: '다시 해 보세요.',
+    de: 'Versuch es noch einmal.',
+  },
+  'Now help Panda do it': {
+    'zh-Hans': '现在来帮熊猫做一做',
+    ko: '이제 판다를 도와주세요',
+    de: 'Jetzt hilf Panda dabei',
+  },
+  'Now you say it': {
+    'zh-Hans': '现在你来说一说',
+    ko: '이제 직접 말해 보세요',
+    de: 'Jetzt sagst du es',
+  },
+  'Build your answer': {
+    'zh-Hans': '组成你的回答',
+    ko: '대답 만들기',
+    de: 'Bau deine Antwort',
+  },
+  'Say it out loud to someone near you': {
+    'zh-Hans': '用英语大声说给身边的人听',
+    ko: '옆에 있는 사람에게 영어로 크게 말해 보세요',
+    de: 'Sag es jemandem in deiner Nähe laut auf Englisch',
+  },
+  'I said it!': {
+    'zh-Hans': '我说了！',
+    ko: '말했어요!',
+    de: 'Ich habe es gesagt!',
+  },
+  'Hear it first': {
+    'zh-Hans': '先听一听',
+    ko: '먼저 들어 보기',
+    de: 'Erst anhören',
+  },
+  'Back to the river': {
+    'zh-Hans': '回到河流',
+    ko: '강으로 돌아가기',
+    de: 'Zurück zum Fluss',
+  },
+  'New player': {
+    'zh-Hans': '新玩家',
+    ko: '새 친구',
+    de: 'Neues Spiel',
+  },
+  'Clear all of Panda’s work?': {
+    'zh-Hans': '要清除熊猫的所有作品吗？',
+    ko: '판다가 한 것을 모두 지울까요?',
+    de: 'Alles von Panda löschen?',
+  },
+  'Yes, start again': {
+    'zh-Hans': '是，重新开始',
+    ko: '네, 다시 시작할래요',
+    de: 'Ja, neu anfangen',
+  },
+  'No, keep it': {
+    'zh-Hans': '不，保留',
+    ko: '아니요, 그대로 둘래요',
+    de: 'Nein, behalten',
+  },
+} satisfies Translations

@@ -3,31 +3,68 @@ import { Link, useParams } from 'react-router-dom'
 import { riverContent } from '../../content/river'
 import type { RiverOption, RiverStopContent } from '../../content/schemas/river'
 import { speak, stopSpeaking } from '../../lib/speech'
-import { DisplayBoard, Panda, SpeakButton, StreamPicture } from './parts'
+import {
+  DisplayBoard,
+  HomeText,
+  LanguagePicker,
+  Panda,
+  SpeakButton,
+  StreamPicture,
+} from './parts'
+import { homeSentence, joinHome } from './homeSentence'
 import { getNextStop, useRiverProgress } from './progress'
 import styles from './River.module.css'
+import { useHomeLanguage } from './useHomeLanguage'
 
 type StepProps = { onNext: () => void; stop: RiverStopContent }
 
 const stepNames = ['Hear it', 'Do it', 'Say it', 'Win it'] as const
 
-function StepHeading({ children }: { children: string }) {
+function StepHeading({
+  children,
+  homeOf = children,
+}: {
+  children: string
+  homeOf?: string
+}) {
   const ref = useRef<HTMLHeadingElement>(null)
   useEffect(() => ref.current?.focus(), [])
   return (
     <h1 className={styles.stepHeading} ref={ref} tabIndex={-1}>
       {children}
+      <HomeText text={homeOf} />
     </h1>
   )
 }
 
-function Feedback({ good, text }: { good: boolean; text: string | null }) {
+function Feedback({
+  good,
+  home,
+  text,
+}: {
+  good: boolean
+  home?: string | undefined
+  text: string | null
+}) {
+  const { translate } = useHomeLanguage()
+  const homeLine = home ?? (text ? translate(text) : undefined)
+
   return (
     <div className={styles.feedbackRow} aria-live="polite">
       {text ? (
         <p className={good ? styles.feedbackGood : styles.feedbackTry}>
           <strong>{good ? 'Yes!' : 'Try again.'}</strong>{' '}
           {text.replace(/^Yes!\s*/, '')}
+          {homeLine ? (
+            <HomeText
+              text={text}
+              home={
+                good
+                  ? homeLine
+                  : (joinHome(translate('Try again.'), homeLine) ?? homeLine)
+              }
+            />
+          ) : null}
         </p>
       ) : null}
     </div>
@@ -53,6 +90,7 @@ function OptionButton({
         onClick={onPick}
       >
         {option.text}
+        <HomeText text={option.text} />
       </button>
       <SpeakButton label={`Hear: ${option.text}`} text={option.text} />
     </div>
@@ -73,14 +111,21 @@ function HearStep({ onNext, stop }: StepProps) {
           <p className={styles.sceneText}>
             {hear.scene}{' '}
             <SpeakButton label="Hear the story" text={hear.scene} />
+            <HomeText text={hear.scene} />
           </p>
           <button
             className={styles.teacherBubble}
             type="button"
             onClick={() => speak(hear.teacherSays)}
           >
-            <small>Your teacher says</small>
-            <span>“{hear.teacherSays}”</span>
+            <small>
+              Your teacher says
+              <HomeText text="Your teacher says" />
+            </small>
+            <span>
+              “{hear.teacherSays}”
+              <HomeText text={hear.teacherSays} />
+            </span>
             <span aria-hidden="true">🔊</span>
           </button>
         </div>
@@ -99,6 +144,7 @@ function HearStep({ onNext, stop }: StepProps) {
       {solved ? (
         <button className={styles.mainButton} type="button" onClick={onNext}>
           Now help Panda do it
+          <HomeText text="Now help Panda do it" />
         </button>
       ) : null}
     </>
@@ -107,7 +153,12 @@ function HearStep({ onNext, stop }: StepProps) {
 
 function SortStep({ onNext, stop }: StepProps) {
   const [placed, setPlaced] = useState(0)
-  const [message, setMessage] = useState<{ good: boolean; text: string }>()
+  const [message, setMessage] = useState<{
+    good: boolean
+    home?: string | undefined
+    text: string
+  }>()
+  const { translate } = useHomeLanguage()
   const { sort } = stop
   const card = sort.cards[placed]
   const placedCards = sort.cards.slice(0, placed)
@@ -116,7 +167,11 @@ function SortStep({ onNext, stop }: StepProps) {
     if (!card) return
     if (card.bucketId === bucketId) {
       // Name the card, because the next one is already on screen.
-      setMessage({ good: true, text: `“${card.text}” → ${label}` })
+      setMessage({
+        good: true,
+        text: `“${card.text}” → ${label}`,
+        home: joinHome(translate(card.text), translate(label), ' → '),
+      })
       setPlaced((count) => count + 1)
     } else {
       setMessage({ good: false, text: card.hint })
@@ -129,6 +184,7 @@ function SortStep({ onNext, stop }: StepProps) {
       <p className={styles.instruction}>
         {sort.instruction}{' '}
         <SpeakButton label="Hear what to do" text={sort.instruction} />
+        <HomeText text={sort.instruction} />
       </p>
       {stop.id === 'lines-of-inquiry' ? (
         <StreamPicture
@@ -147,7 +203,10 @@ function SortStep({ onNext, stop }: StepProps) {
             <small>
               Card {placed + 1} of {sort.cards.length}
             </small>
-            <p aria-live="polite">{card.text}</p>
+            <p aria-live="polite">
+              {card.text}
+              <HomeText text={card.text} />
+            </p>
             <SpeakButton label="Hear this card" text={card.text} />
           </div>
         </div>
@@ -162,12 +221,16 @@ function SortStep({ onNext, stop }: StepProps) {
               onClick={() => choose(bucket.id, bucket.label)}
             >
               {bucket.label}
+              <HomeText text={bucket.label} />
             </button>
             <ul aria-label={`Cards in ${bucket.label}`}>
               {placedCards
                 .filter(({ bucketId }) => bucketId === bucket.id)
                 .map(({ id, text }) => (
-                  <li key={id}>{text}</li>
+                  <li key={id}>
+                    {text}
+                    <HomeText text={text} />
+                  </li>
                 ))}
             </ul>
           </div>
@@ -177,10 +240,12 @@ function SortStep({ onNext, stop }: StepProps) {
       <Feedback
         good={!card || (message?.good ?? false)}
         text={card ? (message?.text ?? null) : sort.done}
+        home={card ? message?.home : undefined}
       />
       {card ? null : (
         <button className={styles.mainButton} type="button" onClick={onNext}>
           Now you say it
+          <HomeText text="Now you say it" />
         </button>
       )}
     </>
@@ -191,22 +256,37 @@ function SayStep({ onNext, stop }: StepProps) {
   const [choices, setChoices] = useState<Record<string, RiverOption>>({})
   const [latest, setLatest] = useState<RiverOption | null>(null)
   const { say } = stop
+  const { language, translate } = useHomeLanguage()
   const ready = say.parts.every(({ id }) => choices[id]?.correct)
   const sentence = say.parts
     .map(({ id, starter }) => `${starter} ${choices[id]?.text ?? '…'}`)
     .join(' ')
     .replace(/ I notice/, '. I notice')
     .concat('.')
+  const home = language
+    ? homeSentence(
+        language.id,
+        say.parts.map(({ id, starter }) => ({
+          newSentence: id === 'notice',
+          starter: translate(starter),
+          ending: translate(choices[id]?.text ?? ''),
+        })),
+      )
+    : undefined
 
   return (
     <>
       <StepHeading>Build your answer</StepHeading>
       <p className={styles.instruction}>
         {say.prompt} <SpeakButton label="Hear the question" text={say.prompt} />
+        <HomeText text={say.prompt} />
       </p>
       {say.parts.map((part) => (
         <fieldset className={styles.sayPart} key={part.id}>
-          <legend>{part.starter}…</legend>
+          <legend>
+            {part.starter}…
+            <HomeText text={part.starter} />
+          </legend>
           <div className={styles.options}>
             {part.options.map((option) => (
               <OptionButton
@@ -224,15 +304,23 @@ function SayStep({ onNext, stop }: StepProps) {
       ))}
       {ready ? (
         <div className={styles.sentence} aria-live="polite">
-          <small>Say it out loud to someone near you</small>
-          <p>“{sentence}”</p>
+          <small>
+            Say it out loud to someone near you
+            <HomeText text="Say it out loud to someone near you" />
+          </small>
+          <p>
+            “{sentence}”{home ? <HomeText text={sentence} home={home} /> : null}
+          </p>
           <div>
             <button
               className={styles.quietButton}
               type="button"
               onClick={() => speak(sentence)}
             >
-              <span aria-hidden="true">🔊 </span>Hear it first
+              <span>
+                <span aria-hidden="true">🔊 </span>Hear it first
+                <HomeText text="Hear it first" />
+              </span>
             </button>
             <button
               className={styles.mainButton}
@@ -240,6 +328,7 @@ function SayStep({ onNext, stop }: StepProps) {
               onClick={onNext}
             >
               I said it!
+              <HomeText text="I said it!" />
             </button>
           </div>
         </div>
@@ -260,21 +349,27 @@ function WinStep({
   completed: string[]
   stop: RiverStopContent
 }) {
+  const { translate } = useHomeLanguage()
   const allDone = completed.length === riverContent.stops.length
   const next = getNextStop({ completed, steps: {} })
 
   return (
     <div className={styles.win}>
       <Panda mood="happy" />
-      <StepHeading>{`You know “${stop.word}”!`}</StepHeading>
+      <StepHeading homeOf={stop.word}>{`You know “${stop.word}”!`}</StepHeading>
       <p className={styles.winMeaning}>
         {stop.meaning}{' '}
         <SpeakButton
           label="Hear the meaning"
           text={`${stop.word}. ${stop.meaning}`}
+          home={joinHome(translate(stop.word), translate(stop.meaning), '. ')}
         />
+        <HomeText text={stop.meaning} />
       </p>
-      <p>{stop.display.body}</p>
+      <p>
+        {stop.display.body}
+        <HomeText text={stop.display.body} />
+      </p>
       <DisplayBoard completed={completed} />
       <div className={styles.winLinks}>
         {allDone ? null : (
@@ -287,6 +382,7 @@ function WinStep({
           to="/river"
         >
           Back to the river
+          <HomeText text="Back to the river" />
         </Link>
       </div>
     </div>
@@ -312,6 +408,7 @@ function StopPlayer({ stop }: { stop: RiverStopContent }) {
           <span aria-hidden="true">←</span> River
         </Link>
         <strong>{stop.word}</strong>
+        <LanguagePicker />
         <ol aria-label="Steps">
           {stepNames.map((name, index) => (
             <li

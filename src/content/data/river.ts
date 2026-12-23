@@ -3,6 +3,7 @@ import type { RiverContent } from '../schemas/river'
 /**
  * All Inquiry River wording lives here. To match your school's inquiry cycle,
  * change `word` and `meaning`; the screens update by themselves.
+ * Home-language versions are in river-translations.ts.
  */
 export const riverData = {
   review: {

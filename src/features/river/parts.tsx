@@ -1,17 +1,80 @@
+import { homeLanguages } from '../../content/homeLanguages'
 import { riverContent } from '../../content/river'
 import { speak } from '../../lib/speech'
 import styles from './River.module.css'
+import { setHomeLanguage, useHomeLanguage } from './useHomeLanguage'
 
-export function SpeakButton({ label, text }: { label: string; text: string }) {
+/** The home-language line under some English. Renders nothing when it is off. */
+export function HomeText({
+  home,
+  text,
+}: {
+  home?: string | undefined
+  text: string
+}) {
+  const { language, translate } = useHomeLanguage()
+  const line = home ?? translate(text)
+  if (!language || !line) return null
   return (
-    <button
-      aria-label={label}
-      className={styles.speakButton}
-      type="button"
-      onClick={() => speak(text)}
-    >
-      <span aria-hidden="true">🔊</span>
-    </button>
+    <span className={styles.homeText} lang={language.id}>
+      {line}
+    </span>
+  )
+}
+
+export function SpeakButton({
+  home,
+  label,
+  text,
+}: {
+  home?: string | undefined
+  label: string
+  text: string
+}) {
+  const { language, translate } = useHomeLanguage()
+  const line = home ?? translate(text)
+  return (
+    <span className={styles.speakGroup}>
+      <button
+        aria-label={label}
+        className={styles.speakButton}
+        type="button"
+        onClick={() => speak(text)}
+      >
+        <span aria-hidden="true">🔊</span>
+      </button>
+      {language && line ? (
+        <button
+          aria-label={`${label} (${language.name})`}
+          className={`${styles.speakButton} ${styles.speakHome}`}
+          type="button"
+          onClick={() => speak(line, language.voice)}
+        >
+          <span aria-hidden="true">{language.short}</span>
+        </button>
+      ) : null}
+    </span>
+  )
+}
+
+export function LanguagePicker() {
+  const { language } = useHomeLanguage()
+  return (
+    <label className={styles.languagePicker}>
+      <span aria-hidden="true">🌐</span>
+      <select
+        aria-label="Home language"
+        value={language?.id ?? ''}
+        onChange={(event) => setHomeLanguage(event.target.value)}
+      >
+        <option value="">English only</option>
+        {homeLanguages.map(({ id, name }) => (
+          <option key={id} lang={id} value={id}>
+            English + {name}
+          </option>
+        ))}
+      </select>
+    </label>
   )
 }
 
@@ -29,7 +92,10 @@ export function Panda({ mood }: { mood: 'calm' | 'happy' | 'thinking' }) {
 export function DisplayBoard({ completed }: { completed: string[] }) {
   return (
     <section className={styles.board} aria-labelledby="board-title">
-      <h2 id="board-title">Panda’s PYPx display</h2>
+      <h2 id="board-title">
+        Panda’s PYPx display
+        <HomeText text="Panda’s PYPx display" />
+      </h2>
       <ul>
         {riverContent.stops.map((stop) => {
           const done = completed.includes(stop.id)
@@ -39,7 +105,10 @@ export function DisplayBoard({ completed }: { completed: string[] }) {
               key={stop.id}
             >
               <span aria-hidden="true">{done ? stop.icon : '?'}</span>
-              {done ? stop.display.title : `Finish “${stop.word}”`}
+              <div>
+                {done ? stop.display.title : `Finish “${stop.word}”`}
+                {done ? <HomeText text={stop.display.title} /> : null}
+              </div>
             </li>
           )
         })}
@@ -57,7 +126,10 @@ const streams = [
 export function StreamPicture({ found }: { found: number }) {
   return (
     <div className={styles.streams}>
-      <p>{riverContent.centralIdea}</p>
+      <p>
+        {riverContent.centralIdea}
+        <HomeText text={riverContent.centralIdea} />
+      </p>
       <svg viewBox="0 0 500 160" aria-hidden="true">
         <path className={styles.mainRiver} d="M250 0 V80" />
         {streams.map((path, index) => (
