@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { contentRegistry } from '../content/registry'
 import { riverContent } from '../content/river'
 import { getNextStop, useRiverProgress } from '../features/river/progress'
+import { setMusicAllowed, unlockMusic } from '../lib/music'
+import { MusicButton } from '../lib/MusicButton'
 import { speak } from '../lib/speech'
 import styles from './App.module.css'
 
@@ -40,6 +42,15 @@ export function App() {
   const isMission =
     location.pathname.startsWith('/mission/') ||
     location.pathname.startsWith('/river/')
+
+  const hasMusic = !location.pathname.startsWith('/mission/')
+
+  useEffect(() => setMusicAllowed(hasMusic), [hasMusic])
+
+  useEffect(() => {
+    document.addEventListener('click', unlockMusic)
+    return () => document.removeEventListener('click', unlockMusic)
+  }, [])
 
   return (
     <div className={styles.shell}>
@@ -114,6 +125,7 @@ export function HomePage() {
             </div>
 
             <div className={styles.headerControls}>
+              <MusicButton className={styles.roundButton} />
               <button
                 className={styles.languageButton}
                 type="button"

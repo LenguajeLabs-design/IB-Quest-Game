@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { riverContent } from '../../content/river'
+import { MusicButton } from '../../lib/MusicButton'
 import {
   DisplayBoard,
   HomeText,
@@ -10,6 +11,7 @@ import {
 } from './parts'
 import { getNextStop, useRiverProgress } from './progress'
 import styles from './River.module.css'
+import { Photo } from './Photo'
 import { joinHome } from './homeSentence'
 import { useHomeLanguage } from './useHomeLanguage'
 
@@ -32,7 +34,10 @@ export function RiverMap() {
       }}
     >
       <div className={styles.riverInner}>
-        <LanguagePicker />
+        <div className={styles.toolbar}>
+          <LanguagePicker />
+          <MusicButton className={styles.speakButton} />
+        </div>
         <header className={styles.riverHeader}>
           <Panda mood={allDone ? 'happy' : 'calm'} />
           <div className={styles.riverGreeting}>
@@ -62,6 +67,11 @@ export function RiverMap() {
                   className={`${styles.stopCard} ${isNext ? styles.stopNext : ''}`}
                   to={`/river/${stop.id}`}
                 >
+                  <Photo
+                    className={styles.stopPhoto}
+                    decorative
+                    id={stop.photo}
+                  />
                   <span className={styles.stopIcon} aria-hidden="true">
                     {done ? '⭐' : stop.icon}
                   </span>
@@ -146,6 +156,9 @@ export function RiverMap() {
             )}
           </div>
         ) : null}
+        <Link className={styles.creditsLink} to="/river/photo-credits">
+          Photo credits
+        </Link>
       </div>
     </main>
   )

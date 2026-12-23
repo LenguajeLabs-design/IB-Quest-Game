@@ -11,7 +11,7 @@ import { setHomeLanguage } from './useHomeLanguage'
 
 function collectText(value: unknown, key = ''): string[] {
   if (typeof value === 'string') {
-    return ['id', 'bucketId', 'icon'].includes(key) ? [] : [value]
+    return ['id', 'bucketId', 'icon', 'photo'].includes(key) ? [] : [value]
   }
   if (Array.isArray(value)) return value.flatMap((item) => collectText(item))
   if (value && typeof value === 'object') {

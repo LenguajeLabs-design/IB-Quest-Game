@@ -10,6 +10,11 @@ This register records the provenance and review state of visual assets used by t
 | `public/art/river.jpg`            | Inquiry River background     | Cropped derivative of `quest-world.jpg`                                                                                                                           | 2026-12-23 | Draft; follows source asset                  |
 | `public/favicon.svg`              | Browser icon                 | Original project-local SVG                                                                                                                                        | 2026-09-30 | Draft                                        |
 
+## Photos and music
+
+- `public/photos/*.jpg`: 16 real photos from the Open Images dataset, originally posted on Flickr, added 2026-12-23. All are listed there as CC BY 2.0; confirm each source page before public release. They are cropped and resized. Titles, photographers and source links are in `src/content/data/photos.ts` and shown on the in-game Photo credits page.
+- Music and sound effects: original tune written for this project in `src/lib/tune.ts` and played by the browser. No recordings or samples are used.
+
 ## Generated map constraints
 
 The map prompt required original characters, geography, buildings, and composition. It expressly prohibited words, logos, official marks, trademarked symbols, watermarks, and copying the supplied reference characters or layouts. Live interface text and controls are rendered in HTML rather than baked into the image.

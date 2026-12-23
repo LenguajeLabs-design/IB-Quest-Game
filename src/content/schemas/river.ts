@@ -1,8 +1,10 @@
 import { z } from 'zod'
+import { photos, type PhotoId } from '../data/photos'
 import { SlugSchema } from './common'
 import { ReviewMetadataSchema } from './review'
 
 const TextSchema = z.string().min(1)
+const PhotoSchema = z.enum(Object.keys(photos) as PhotoId[])
 
 const RiverOptionSchema = z
   .object({
@@ -34,6 +36,7 @@ const RiverSortSchema = z
           .object({
             id: SlugSchema,
             text: TextSchema,
+            photo: PhotoSchema,
             bucketId: SlugSchema,
             hint: TextSchema,
           })
@@ -56,6 +59,7 @@ const RiverStopSchema = z
     meaning: TextSchema,
     goal: TextSchema,
     icon: TextSchema,
+    photo: PhotoSchema,
     hear: z
       .object({
         scene: TextSchema,

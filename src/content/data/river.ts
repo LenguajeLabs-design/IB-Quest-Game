@@ -18,6 +18,7 @@ export const riverData = {
       meaning: 'Thinking about what I already know and what I wonder.',
       goal: 'Help Panda share what he knows and wonders.',
       icon: '📻',
+      photo: 'reef-fish',
       hear: {
         scene: 'Panda is starting his PYPx. His topic is plastic in the ocean.',
         teacherSays: 'Today we are tuning in to our topic.',
@@ -54,30 +55,35 @@ export const riverData = {
         ],
         cards: [
           {
+            photo: 'bottles-on-beach',
             id: 'beach',
             text: 'I saw plastic bottles on the beach.',
             bucketId: 'know',
             hint: 'Panda saw it himself. So he already knows it.',
           },
           {
+            photo: 'litter-on-shore',
             id: 'how-enter',
             text: 'How does plastic get into the ocean?',
             bucketId: 'wonder',
             hint: 'This is a question. Panda wants to find out.',
           },
           {
+            photo: 'green-turtle',
             id: 'animals-eat',
             text: 'Maybe sea animals eat plastic. I am not sure.',
             bucketId: 'wonder',
             hint: '“Maybe” and “I am not sure” tell us he is still wondering.',
           },
           {
+            photo: 'shopping-bags',
             id: 'bags',
             text: 'Many shopping bags are made of plastic.',
             bucketId: 'know',
             hint: 'Panda is sure about this. He already knows it.',
           },
           {
+            photo: 'messy-beach',
             id: 'clean',
             text: 'I want to find out who cleans the ocean.',
             bucketId: 'wonder',
@@ -150,6 +156,7 @@ export const riverData = {
       meaning: 'The smaller parts of our big idea that we investigate.',
       goal: 'Find the streams that flow from the big idea.',
       icon: '🌊',
+      photo: 'river-bottles',
       hear: {
         scene:
           'Panda has a big idea now. His teacher calls it the central idea: “Our choices affect the ocean.”',
@@ -191,10 +198,12 @@ export const riverData = {
           {
             id: 'causes',
             text: 'How plastic gets into the ocean',
+            photo: 'litter-on-shore',
             bucketId: 'fits',
             hint: 'People’s choices put plastic there. So it fits the big idea.',
           },
           {
+            photo: 'clownfish',
             id: 'favourite',
             text: 'My favourite sea animal',
             bucketId: 'does-not-fit',
@@ -203,10 +212,12 @@ export const riverData = {
           {
             id: 'effects',
             text: 'How plastic affects sea animals',
+            photo: 'hawksbill-turtle',
             bucketId: 'fits',
             hint: 'It shows what our choices do to the ocean. So it fits.',
           },
           {
+            photo: 'pencils',
             id: 'draw-turtle',
             text: 'How to draw a turtle',
             bucketId: 'does-not-fit',
@@ -215,6 +226,7 @@ export const riverData = {
           {
             id: 'actions',
             text: 'What people can do to help the ocean',
+            photo: 'recycling-bins',
             bucketId: 'fits',
             hint: 'Helping is a choice we can make. So it fits the big idea.',
           },
@@ -283,6 +295,7 @@ export const riverData = {
       meaning: 'Grouping my information to see what it tells me.',
       goal: 'Help Panda group his messy notes.',
       icon: '🗂️',
+      photo: 'bottles-on-beach',
       hear: {
         scene:
           'Panda has read books and asked people questions. Now he has lots of messy notes!',
@@ -323,36 +336,42 @@ export const riverData = {
         ],
         cards: [
           {
+            photo: 'wet-street',
             id: 'rain',
             text: 'Rain can wash litter into rivers.',
             bucketId: 'causes',
             hint: 'Rivers go to the ocean. So this is about how plastic gets in.',
           },
           {
+            photo: 'turtle-face',
             id: 'turtles',
             text: 'Some turtles eat plastic bags.',
             bucketId: 'effects',
             hint: 'Look for the animal in this note.',
           },
           {
+            photo: 'reusable-bottles',
             id: 'bottle',
             text: 'We can use a bottle again and again.',
             bucketId: 'actions',
             hint: '“We can…” tells us something people can do.',
           },
           {
+            photo: 'fishing-nets',
             id: 'nets',
             text: 'Fish can get stuck in old plastic nets.',
             bucketId: 'effects',
             hint: 'What happens to the fish? Look for the animal.',
           },
           {
+            photo: 'river-bottles',
             id: 'rivers',
             text: 'Rivers can carry plastic to the ocean.',
             bucketId: 'causes',
             hint: 'This tells us how plastic travels to the ocean.',
           },
           {
+            photo: 'beach-clean-up',
             id: 'clean-up',
             text: 'Families can join a beach clean-up.',
             bucketId: 'actions',

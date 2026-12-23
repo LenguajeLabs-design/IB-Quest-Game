@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { riverContent } from '../../content/river'
 import type { RiverOption, RiverStopContent } from '../../content/schemas/river'
+import { playEffect } from '../../lib/music'
+import { MusicButton } from '../../lib/MusicButton'
 import { speak, stopSpeaking } from '../../lib/speech'
 import {
   DisplayBoard,
@@ -11,6 +13,7 @@ import {
   SpeakButton,
   StreamPicture,
 } from './parts'
+import { Photo } from './Photo'
 import { homeSentence, joinHome } from './homeSentence'
 import { getNextStop, useRiverProgress } from './progress'
 import styles from './River.module.css'
@@ -106,7 +109,10 @@ function HearStep({ onNext, stop }: StepProps) {
     <>
       <StepHeading>{hear.question}</StepHeading>
       <div className={styles.scene}>
-        <Panda mood={picked ? (solved ? 'happy' : 'thinking') : 'calm'} />
+        <div className={styles.scenePicture}>
+          <Photo id={stop.photo} />
+          <Panda mood={picked ? (solved ? 'happy' : 'thinking') : 'calm'} />
+        </div>
         <div>
           <p className={styles.sceneText}>
             {hear.scene}{' '}
@@ -136,7 +142,10 @@ function HearStep({ onNext, stop }: StepProps) {
             key={option.id}
             option={option}
             picked={picked?.id === option.id}
-            onPick={() => setPicked(option)}
+            onPick={() => {
+              setPicked(option)
+              playEffect(option.correct ? 'correct' : 'tryAgain')
+            }}
           />
         ))}
       </div>
@@ -165,6 +174,7 @@ function SortStep({ onNext, stop }: StepProps) {
 
   function choose(bucketId: string, label: string) {
     if (!card) return
+    playEffect(card.bucketId === bucketId ? 'correct' : 'tryAgain')
     if (card.bucketId === bucketId) {
       // Name the card, because the next one is already on screen.
       setMessage({
@@ -200,6 +210,7 @@ function SortStep({ onNext, stop }: StepProps) {
             mood={message ? (message.good ? 'happy' : 'thinking') : 'calm'}
           />
           <div className={styles.noteCard} key={card.id}>
+            <Photo id={card.photo} />
             <small>
               Card {placed + 1} of {sort.cards.length}
             </small>
@@ -226,10 +237,13 @@ function SortStep({ onNext, stop }: StepProps) {
             <ul aria-label={`Cards in ${bucket.label}`}>
               {placedCards
                 .filter(({ bucketId }) => bucketId === bucket.id)
-                .map(({ id, text }) => (
+                .map(({ id, photo, text }) => (
                   <li key={id}>
-                    {text}
-                    <HomeText text={text} />
+                    <Photo decorative id={photo} />
+                    <div>
+                      {text}
+                      <HomeText text={text} />
+                    </div>
                   </li>
                 ))}
             </ul>
@@ -296,6 +310,7 @@ function SayStep({ onNext, stop }: StepProps) {
                 onPick={() => {
                   setChoices((current) => ({ ...current, [part.id]: option }))
                   setLatest(option)
+                  playEffect(option.correct ? 'correct' : 'tryAgain')
                 }}
               />
             ))}
@@ -398,6 +413,7 @@ function StopPlayer({ stop }: { stop: RiverStopContent }) {
   function onNext() {
     goToStep(stop.id, step + 1)
     setStep(step + 1)
+    if (step + 1 === stepNames.length - 1) playEffect('win')
     window.scrollTo?.({ top: 0 })
   }
 
@@ -408,7 +424,10 @@ function StopPlayer({ stop }: { stop: RiverStopContent }) {
           <span aria-hidden="true">←</span> River
         </Link>
         <strong>{stop.word}</strong>
-        <LanguagePicker />
+        <div className={styles.toolbar}>
+          <LanguagePicker />
+          <MusicButton className={styles.speakButton} />
+        </div>
         <ol aria-label="Steps">
           {stepNames.map((name, index) => (
             <li
