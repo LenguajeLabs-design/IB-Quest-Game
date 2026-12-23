@@ -36,7 +36,13 @@ describe('IB Quest app shell', () => {
       screen.getByRole('heading', { name: /learning regions/i }),
     ).toBeInTheDocument()
     expect(screen.getByText('Learner Profile Peaks')).toBeInTheDocument()
-    expect(screen.getByText('Be Open-Minded')).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: /inquiry river/i }),
+    ).toHaveAttribute('href', '/river')
+    expect(screen.getByRole('link', { name: /continue/i })).toHaveAttribute(
+      'href',
+      '/river/tuning-in',
+    )
 
     const navigation = screen.getByRole('navigation', {
       name: /quest navigation/i,

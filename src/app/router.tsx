@@ -1,5 +1,7 @@
 import { createHashRouter } from 'react-router-dom'
 import { MissionGame } from '../features/mission/MissionGame'
+import { RiverMap } from '../features/river/RiverMap'
+import { RiverStop } from '../features/river/RiverStop'
 import { App, HomePage, PlaceholderPage } from './App'
 
 export const router = createHashRouter([
@@ -8,6 +10,8 @@ export const router = createHashRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: 'mission/:missionId', element: <MissionGame /> },
+      { path: 'river', element: <RiverMap /> },
+      { path: 'river/:stopId', element: <RiverStop /> },
       {
         path: 'words',
         element: <PlaceholderPage icon="💬" title="My Words" />,

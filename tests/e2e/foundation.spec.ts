@@ -52,7 +52,7 @@ test('supports hash navigation and a visible keyboard focus indicator', async ({
 
 test('completes the Be Open-Minded mission', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('link', { name: /continue/i }).click()
+  await page.getByRole('link', { name: /learner profile peaks/i }).click()
 
   await page.getByRole('button', { name: /let’s help them/i }).click()
   await page.getByRole('button', { name: /i understand/i }).click()

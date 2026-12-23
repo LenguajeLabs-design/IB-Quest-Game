@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { contentRegistry, getContentCopy } from '../content/registry'
+import { contentRegistry } from '../content/registry'
+import { riverContent } from '../content/river'
+import { getNextStop, useRiverProgress } from '../features/river/progress'
+import { speak } from '../lib/speech'
 import styles from './App.module.css'
 
 const navigationItems = [
@@ -34,7 +37,9 @@ function BottomNavigation() {
 
 export function App() {
   const location = useLocation()
-  const isMission = location.pathname.startsWith('/mission/')
+  const isMission =
+    location.pathname.startsWith('/mission/') ||
+    location.pathname.startsWith('/river/')
 
   return (
     <div className={styles.shell}>
@@ -47,22 +52,14 @@ export function App() {
   )
 }
 
-function speakWelcome() {
-  if (!('speechSynthesis' in window)) return
-
-  window.speechSynthesis.cancel()
-  const message = new SpeechSynthesisUtterance(
-    'Welcome, Explorer. Your next mission is Be Open-Minded.',
-  )
-  message.lang = 'en'
-  message.rate = 0.82
-  window.speechSynthesis.speak(message)
-}
-
 export function HomePage() {
   const [simpleEnglish, setSimpleEnglish] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
   const mission = contentRegistry.missions[0]
+  const { progress } = useRiverProgress()
+  const nextStop = getNextStop(progress)
+  const doneCount = progress.completed.length
+  const stopCount = riverContent.stops.length
 
   if (!mission) {
     throw new Error('The content registry does not contain a starting mission.')
@@ -98,12 +95,14 @@ export function HomePage() {
                   <div
                     className={styles.levelTrack}
                     role="progressbar"
-                    aria-label="Explorer level progress"
+                    aria-label="Inquiry River stops finished"
                     aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={28}
+                    aria-valuemax={stopCount}
+                    aria-valuenow={doneCount}
                   >
-                    <span />
+                    <span
+                      style={{ width: `${(doneCount / stopCount) * 100}%` }}
+                    />
                   </div>
                 </div>
               </div>
@@ -128,7 +127,11 @@ export function HomePage() {
                 className={styles.roundButton}
                 type="button"
                 aria-label="Hear welcome message"
-                onClick={speakWelcome}
+                onClick={() =>
+                  speak(
+                    `Welcome, Explorer. Your next stop is ${nextStop.word}, on Inquiry River.`,
+                  )
+                }
               >
                 🔊
               </button>
@@ -154,7 +157,7 @@ export function HomePage() {
           >
             <span aria-hidden="true">⛰️</span>
             Learner Profile Peaks
-            <small>Start here</small>
+            <small>Play</small>
           </Link>
           <button
             className={`${styles.destination} ${styles.labDestination}`}
@@ -165,15 +168,16 @@ export function HomePage() {
             ATL Skills Lab
             <small>Coming soon</small>
           </button>
-          <button
+          <Link
             className={`${styles.destination} ${styles.riverDestination}`}
-            type="button"
-            disabled
+            to="/river"
           >
             <span aria-hidden="true">❓</span>
             Inquiry River
-            <small>Coming soon</small>
-          </button>
+            <small>
+              {doneCount === 0 ? 'Start here' : `${doneCount} of ${stopCount}`}
+            </small>
+          </Link>
           <button
             className={`${styles.destination} ${styles.compassDestination}`}
             type="button"
@@ -196,15 +200,10 @@ export function HomePage() {
               <span>★</span>
             </div>
             <div className={styles.missionCopy}>
-              <p>Your next mission</p>
-              <h2>{getContentCopy(mission.titleKey)}</h2>
-              <span>
-                {getContentCopy(
-                  mission.objectiveKey,
-                  simpleEnglish ? 'simple' : 'standard',
-                )}
-              </span>
-              <Link to={`/mission/${mission.id}`}>
+              <p>{doneCount === stopCount ? 'Play again' : 'Your next stop'}</p>
+              <h2>{nextStop.word}</h2>
+              <span>{simpleEnglish ? nextStop.meaning : nextStop.goal}</span>
+              <Link to={`/river/${nextStop.id}`}>
                 Continue <span aria-hidden="true">›</span>
               </Link>
             </div>

@@ -1,0 +1,105 @@
+import { z } from 'zod'
+import { SlugSchema } from './common'
+import { ReviewMetadataSchema } from './review'
+
+const TextSchema = z.string().min(1)
+
+const RiverOptionSchema = z
+  .object({
+    id: SlugSchema,
+    text: TextSchema,
+    correct: z.boolean(),
+    feedback: TextSchema,
+  })
+  .strict()
+
+const RiverOptionsSchema = z
+  .array(RiverOptionSchema)
+  .min(2)
+  .refine((options) => options.some(({ correct }) => correct), {
+    message: 'At least one option must be correct',
+  })
+
+const RiverSortSchema = z
+  .object({
+    title: TextSchema,
+    instruction: TextSchema,
+    buckets: z
+      .array(z.object({ id: SlugSchema, label: TextSchema }).strict())
+      .min(2)
+      .max(3),
+    cards: z
+      .array(
+        z
+          .object({
+            id: SlugSchema,
+            text: TextSchema,
+            bucketId: SlugSchema,
+            hint: TextSchema,
+          })
+          .strict(),
+      )
+      .min(4),
+    done: TextSchema,
+  })
+  .strict()
+  .refine(
+    ({ buckets, cards }) =>
+      cards.every(({ bucketId }) => buckets.some(({ id }) => id === bucketId)),
+    { message: 'Every card must belong to an existing bucket' },
+  )
+
+const RiverStopSchema = z
+  .object({
+    id: SlugSchema,
+    word: TextSchema,
+    meaning: TextSchema,
+    goal: TextSchema,
+    icon: TextSchema,
+    hear: z
+      .object({
+        scene: TextSchema,
+        teacherSays: TextSchema,
+        question: TextSchema,
+        options: RiverOptionsSchema,
+      })
+      .strict(),
+    sort: RiverSortSchema,
+    say: z
+      .object({
+        prompt: TextSchema,
+        parts: z
+          .array(
+            z
+              .object({
+                id: SlugSchema,
+                starter: TextSchema,
+                options: RiverOptionsSchema,
+              })
+              .strict(),
+          )
+          .min(1),
+      })
+      .strict(),
+    display: z.object({ title: TextSchema, body: TextSchema }).strict(),
+  })
+  .strict()
+
+export const RiverContentSchema = z
+  .object({
+    review: ReviewMetadataSchema,
+    centralIdea: TextSchema,
+    stops: z.array(RiverStopSchema).min(1),
+    laterStops: z.array(
+      z.object({ id: SlugSchema, word: TextSchema, meaning: TextSchema }),
+    ),
+  })
+  .strict()
+  .refine(
+    ({ stops }) => new Set(stops.map(({ id }) => id)).size === stops.length,
+    { message: 'River stop IDs must be unique' },
+  )
+
+export type RiverContent = z.infer<typeof RiverContentSchema>
+export type RiverStopContent = RiverContent['stops'][number]
+export type RiverOption = z.infer<typeof RiverOptionSchema>
