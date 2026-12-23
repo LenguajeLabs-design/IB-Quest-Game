@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react'
 import { homeLanguages } from '../../content/homeLanguages'
-import { riverContent } from '../../content/river'
 import type { RiverOption } from '../../content/schemas/river'
 import { speak } from '../../lib/speech'
+import { PandaPicture } from '../costumes/PandaPicture'
+import { useCostume } from '../costumes/useCostume'
 import { joinHome } from './homeSentence'
 import styles from './River.module.css'
+import { useRiver } from './useRiver'
 import { setHomeLanguage, useHomeLanguage } from './useHomeLanguage'
 
 /** The home-language line under some English. Renders nothing when it is off. */
@@ -82,17 +84,23 @@ export function LanguagePicker() {
 }
 
 export function Panda({ mood }: { mood: 'calm' | 'happy' | 'thinking' }) {
+  const costume = useCostume()
   return (
     <span
       className={`${styles.panda} ${styles[mood] ?? ''}`}
       aria-hidden="true"
     >
-      <img alt="" src={`${import.meta.env.BASE_URL}art/panda.jpg`} />
+      {costume === 'explorer' ? (
+        <img alt="" src={`${import.meta.env.BASE_URL}art/panda.jpg`} />
+      ) : (
+        <PandaPicture costume={costume} />
+      )}
     </span>
   )
 }
 
 export function DisplayBoard({ completed }: { completed: string[] }) {
+  const { stops } = useRiver()
   return (
     <section className={styles.board} aria-labelledby="board-title">
       <h2 id="board-title">
@@ -100,7 +108,7 @@ export function DisplayBoard({ completed }: { completed: string[] }) {
         <HomeText text="Panda’s PYPx display" />
       </h2>
       <ul>
-        {riverContent.stops.map((stop) => {
+        {stops.map((stop) => {
           const done = completed.includes(stop.id)
           return (
             <li
@@ -127,11 +135,12 @@ const streams = [
 ]
 
 export function StreamPicture({ found }: { found: number }) {
+  const { centralIdea } = useRiver()
   return (
     <div className={styles.streams}>
       <p>
-        {riverContent.centralIdea}
-        <HomeText text={riverContent.centralIdea} />
+        {centralIdea}
+        <HomeText text={centralIdea} />
       </p>
       <svg viewBox="0 0 500 160" aria-hidden="true">
         <path className={styles.mainRiver} d="M250 0 V80" />

@@ -12,7 +12,7 @@ This register records the provenance and review state of visual assets used by t
 
 ## Photos and music
 
-- `public/photos/*.jpg`: 16 real photos from the Open Images dataset, originally posted on Flickr, added 2026-12-23. All are listed there as CC BY 2.0; confirm each source page before public release. They are cropped and resized. Titles, photographers and source links are in `src/content/data/photos.ts` and shown on the in-game Photo credits page.
+- `public/photos/*.jpg`: 34 real photos (16 for the ocean topic, 18 for the stray animals topic) from the Open Images dataset, originally posted on Flickr, added 2026-12-23. All are listed there as CC BY 2.0; confirm each source page before public release. They are cropped and resized. Titles, photographers and source links are in `src/content/data/photos.ts` and shown on the in-game Photo credits page.
 - Music and sound effects: original tune written for this project in `src/lib/tune.ts` and played by the browser. No recordings or samples are used.
 
 ## Game art
@@ -24,3 +24,5 @@ This register records the provenance and review state of visual assets used by t
 The map prompt required original characters, geography, buildings, and composition. It expressly prohibited words, logos, official marks, trademarked symbols, watermarks, and copying the supplied reference characters or layouts. Live interface text and controls are rendered in HTML rather than baked into the image.
 
 Before public release, the accountable product or legal owner must record the approved use, owner, retention policy for source files, and any required attribution.
+
+- Panda's costumes are drawn by code in `src/features/costumes/costumeArt.ts`. They are everyday jobs and made-up outfits, not copies of any character's costume. Keep it that way when adding costumes.

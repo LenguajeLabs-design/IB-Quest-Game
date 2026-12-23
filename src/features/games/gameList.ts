@@ -1,17 +1,20 @@
-import type { Game } from './Game'
+import type { RiverContent } from '../../content/schemas/river'
+import type { Game, Level } from './Game'
 import { NoteGulp } from './NoteGulp'
 import { RiverHop } from './RiverHop'
 import { SkyPanda } from './SkyPanda'
 import { TumblingNotes } from './TumblingNotes'
 
 type GameInfo = {
-  create: () => Game
+  create: (level: Level, river: RiverContent) => Game
   goal: string
   how: string
   icon: string
   id: string
   keys: string
   name: string
+  /** What is new in each level. */
+  twists: Record<Level, string>
 }
 
 export const games: GameInfo[] = [
@@ -22,7 +25,12 @@ export const games: GameInfo[] = [
     goal: 'Fly to what your teacher means.',
     how: 'Hold to fly up. Let go to float down.',
     keys: 'Space',
-    create: () => new SkyPanda(),
+    twists: {
+      1: 'Catch the meaning.',
+      2: 'Watch out for storm clouds!',
+      3: 'Now find the word for each meaning.',
+    },
+    create: (level) => new SkyPanda(level),
   },
   {
     id: 'river-hop',
@@ -31,7 +39,12 @@ export const games: GameInfo[] = [
     goal: 'Hop along the steps of inquiry in the right order.',
     how: 'Hold to move the leaf. Let go to hop to it.',
     keys: 'Space',
-    create: () => new RiverHop(),
+    twists: {
+      1: 'Put the steps in order.',
+      2: 'The stones move! Read what each step means.',
+      3: 'What comes before? What comes after?',
+    },
+    create: (level) => new RiverHop(level),
   },
   {
     id: 'note-gulp',
@@ -40,7 +53,12 @@ export const games: GameInfo[] = [
     goal: 'Gulp only the notes that fit the line of inquiry.',
     how: 'Hold and slide to move Panda. He breathes in while you hold.',
     keys: '↑ ↓ + Space',
-    create: () => new NoteGulp(),
+    twists: {
+      1: 'Gulp three notes for each line.',
+      2: 'The notes are faster. Gulp four each time.',
+      3: 'Surprise! Gulp every note except one kind.',
+    },
+    create: (level, river) => new NoteGulp(level, river),
   },
   {
     id: 'tumbling-notes',
@@ -49,6 +67,11 @@ export const games: GameInfo[] = [
     goal: 'Sort each falling note before it lands.',
     how: 'Tap a column to move the note. Tap it again to drop it.',
     keys: '← → ↓',
-    create: () => new TumblingNotes(),
+    twists: {
+      1: 'Fill the rows.',
+      2: 'It starts with stones, and notes fall faster.',
+      3: 'The columns swap places!',
+    },
+    create: (level, river) => new TumblingNotes(level, river),
   },
 ]

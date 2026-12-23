@@ -61,6 +61,82 @@
   line-height: 1.1;
 }
 
+.gameTotal {
+  padding-top: 0.4rem;
+  margin-top: auto;
+  color: #7a4d00;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.games .costumeLink {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  height: auto;
+  padding: 0.5rem 1.2rem 0.5rem 0.7rem;
+  margin-top: 0.9rem;
+  gap: 1rem;
+  background: #efe3ff;
+}
+
+.costumeLink canvas {
+  width: 5rem;
+  height: 5rem;
+}
+
+.costumeLink strong {
+  display: block;
+}
+
+.costumeLink em {
+  padding: 0.4rem 1rem;
+  font-style: normal;
+  font-weight: 800;
+  text-align: center;
+  background: #ffd43d;
+  border-radius: 1.2rem;
+}
+
+.levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  width: min(100%, 52rem);
+  margin-top: 0.4rem;
+  gap: 0.8rem;
+}
+
+.levels button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.8rem;
+  gap: 0.2rem;
+  color: #102c50;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  background: #e6f4fa;
+  border: 0.25rem solid #a9d3e4;
+  border-radius: 1.2rem;
+}
+
+.levels button[aria-pressed='true'] {
+  background: #fff3b8;
+  border-color: #f2a900;
+}
+
+.levels button:disabled {
+  color: #46566b;
+  background: #e3e6ea;
+  border-color: #c9ced5;
+  cursor: default;
+}
+
+.levels strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
 .gameStars {
   padding-top: 0.4rem;
   margin-top: auto;
@@ -75,7 +151,7 @@
 }
 
 .introIcon {
-  font-size: 4.5rem;
+  font-size: 3.4rem;
   line-height: 1.2;
 }
 
@@ -211,5 +287,16 @@
   .promptButtons {
     float: right;
     margin: 0 0 0.2rem 0.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .games .costumeLink {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 0.8rem;
+  }
+
+  .costumeLink em {
+    grid-column: 1 / -1;
   }
 }

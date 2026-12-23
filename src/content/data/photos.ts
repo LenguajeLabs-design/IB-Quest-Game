@@ -99,6 +99,115 @@ export const photos = {
     author: 'Ilse Reijs and Jan-Noud Hutten',
     source: 'https://www.flickr.com/photos/39891373@N07/3666267194',
   },
+  'street-cat': {
+    alt: 'A ginger cat walking beside a fence',
+    title: 'Stray Cat (2)',
+    author: 'Xin Mei',
+    source: 'https://www.flickr.com/photos/metaxin/4852315940',
+  },
+  'resting-stray': {
+    alt: 'A brown dog lying on the ground outside',
+    title: 'Stray dog. Kiev, Ukraine',
+    author: 'Andrey',
+    source: 'https://www.flickr.com/photos/akras/2260484786',
+  },
+  'bin-cat': {
+    alt: 'A cat looking for food in a pile of rubbish',
+    title: 'Cat eating garbage',
+    author: 'Katjusa Cisar',
+    source: 'https://www.flickr.com/photos/katjusac/5327556069',
+  },
+  'dog-and-bowl': {
+    alt: 'A black dog standing beside a metal bowl',
+    title: 'stray dogs that came for a visit',
+    author: 'Kate Fries',
+    source: 'https://www.flickr.com/photos/saiberiac/15821343127',
+  },
+  'dog-collar': {
+    alt: 'A dog collar with a buckle',
+    title: 'Scotty Dog Collar',
+    author: 'nxfiore',
+    source: 'https://www.flickr.com/photos/23104028@N07/2234597993',
+  },
+  'cat-carrier': {
+    alt: 'An orange cat sitting in a carrier',
+    title: 'Moving Day',
+    author: 'K. Kendall',
+    source: 'https://www.flickr.com/photos/kkendall/4838538337',
+  },
+  'street-kittens': {
+    alt: 'A family of cats resting on dry ground',
+    title: 'feral cats, tarifa',
+    author: 'firegrind',
+    source: 'https://www.flickr.com/photos/firegrind/6141622052',
+  },
+  'brown-stray': {
+    alt: 'A brown dog looking at the camera',
+    title: 'Stray Dog. Emari, Estonia',
+    author: 'Kirill Sokur',
+    source: 'https://www.flickr.com/photos/sokur/4015361232',
+  },
+  'wet-dog': {
+    alt: 'A wet dog sitting outside',
+    title: 'Sad, Wet Dog',
+    author: 'Indi Samarajiva',
+    source: 'https://www.flickr.com/photos/indi/8220055402',
+  },
+  'busy-traffic': {
+    alt: 'A road full of cars',
+    title: 'Driving through Mumbai 05 - Traffic jam',
+    author: 'Scott McLeod',
+    source: 'https://www.flickr.com/photos/mcleod/4385441603',
+  },
+  'shy-kitten': {
+    alt: 'A small grey kitten beside a wooden wall',
+    title: 'Stray cats of Istanbul',
+    author: 'Alexander Cahlenstein',
+    source: 'https://www.flickr.com/photos/tusken91/20183620012',
+  },
+  'adopted-dog': {
+    alt: 'A happy dog resting at home',
+    title: 'We adopted Kuma 5 years ago yesterday…',
+    author: 'gina pina',
+    source: 'https://www.flickr.com/photos/ginapina/16466842820',
+  },
+  'cat-at-vet': {
+    alt: 'A cat in a basket on a vet’s table',
+    title: 'Kuma and I went to the vet.',
+    author: 'Eric',
+    source: 'https://www.flickr.com/photos/deadling/61710338',
+  },
+  'pet-food': {
+    alt: 'Shelves full of cans of cat food',
+    title: 'Colorful Cat Food Cans',
+    author: 'Don DeBold',
+    source: 'https://www.flickr.com/photos/ddebold/8638617066',
+  },
+  'shaggy-stray': {
+    alt: 'A dog with messy fur sitting on a road',
+    title: 'street dog two',
+    author: 'kathia shieh',
+    source: 'https://www.flickr.com/photos/janela_da_alma/331041037',
+  },
+  'husky-puppy': {
+    alt: 'A black and white husky puppy',
+    title:
+      'Shadow #siberianhusky #dog #dogs #cute #blueeyes #husky #wolfpack #wolfdog #shadow #puppy #puppies',
+    author: 'dolbex',
+    source: 'https://www.flickr.com/photos/dolbex/21707999428',
+  },
+  'stray-cats': {
+    alt: 'Cats standing in the street',
+    title: 'stray cats 2',
+    author: 'Jimmy B',
+    source: 'https://www.flickr.com/photos/96828128@N02/12009775244',
+  },
+  'dog-hugs': {
+    alt: 'A person hugging two dogs',
+    title: 'DUKE AND DAISY - Adopted',
+    author: 'Nora Morgan',
+    source: 'https://www.flickr.com/photos/noramorgan/6971435468',
+  },
 } as const
 
 export type PhotoId = keyof typeof photos

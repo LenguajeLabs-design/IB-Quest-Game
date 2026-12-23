@@ -11,7 +11,7 @@ import styles from './App.module.css'
 const navigationItems = [
   { label: 'Home', icon: '🏠', to: '/' },
   { label: 'My Words', icon: '💬', to: '/words' },
-  { label: 'Badges', icon: '⭐', to: '/badges' },
+  { label: 'Costumes', icon: '👒', to: '/costumes' },
   { label: 'My Journey', icon: '🗺️', to: '/journey' },
 ] as const
 

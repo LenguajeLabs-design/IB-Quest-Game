@@ -92,6 +92,14 @@ const RiverStopSchema = z
 export const RiverContentSchema = z
   .object({
     review: ReviewMetadataSchema,
+    topic: z
+      .object({
+        id: z.enum(['ocean', 'strays']),
+        name: TextSchema,
+        icon: TextSchema,
+        photo: PhotoSchema,
+      })
+      .strict(),
     centralIdea: TextSchema,
     stops: z.array(RiverStopSchema).min(1),
     laterStops: z.array(
@@ -153,3 +161,4 @@ export const RiverContentSchema = z
 export type RiverContent = z.infer<typeof RiverContentSchema>
 export type RiverStopContent = RiverContent['stops'][number]
 export type RiverOption = z.infer<typeof RiverOptionSchema>
+export type TopicId = RiverContent['topic']['id']

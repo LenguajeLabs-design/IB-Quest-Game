@@ -1,10 +1,11 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { riverContent } from '../../content/river'
+import { riverTopics } from '../../content/river'
 import { RiverMap } from './RiverMap'
 import { RiverStop } from './RiverStop'
+import { setTopic } from './useRiver'
 
 function renderRiver(entry: string) {
   return render(
@@ -21,10 +22,18 @@ function renderRiver(entry: string) {
 }
 
 describe('Inquiry River', () => {
-  beforeEach(() => window.localStorage.clear())
+  beforeEach(() => {
+    window.localStorage.clear()
+    act(() => setTopic('ocean'))
+  })
 
-  it.each(riverContent.stops)('plays $word from start to win', async (stop) => {
+  it.each(
+    riverTopics.flatMap(({ stops, topic }) =>
+      stops.map((stop) => ({ ...stop, topic })),
+    ),
+  )('plays $word from start to win: $topic.name', async (stop) => {
     const user = userEvent.setup()
+    act(() => setTopic(stop.topic.id))
     renderRiver(`/river/${stop.id}`)
 
     for (const option of stop.hear.options.filter(({ correct }) => !correct)) {

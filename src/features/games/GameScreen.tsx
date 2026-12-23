@@ -15,11 +15,14 @@ import {
 } from '../river/parts'
 import river from '../river/River.module.css'
 import { useHomeLanguage } from '../river/useHomeLanguage'
-import type { Game } from './Game'
+import { NewCostumes } from '../costumes/NewCostumes'
+import { useCostume } from '../costumes/useCostume'
+import { useRiver } from '../river/useRiver'
+import { levels, type Game, type Level } from './Game'
 import { games } from './gameList'
 import { Stars } from './GameList'
 import styles from './Games.module.css'
-import { saveStars } from './gameStars'
+import { loadStars, saveStars, starKey } from './gameStars'
 import { GameStage } from './GameStage'
 
 const NORMAL_SPEED = 1
@@ -48,6 +51,7 @@ function Playing({
   const [paused, setPaused] = useState(false)
   const { translate } = useHomeLanguage()
   const { feedback, prompt } = view
+  const costume = useCostume()
   const topRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
@@ -123,6 +127,7 @@ function Playing({
       </div>
       <div className={styles.stageFrame}>
         <GameStage
+          costume={costume}
           game={game}
           home={translate}
           label={`${info.name}. ${info.goal} ${info.how}`}
@@ -162,7 +167,16 @@ function Playing({
   )
 }
 
-function Finished({ game, onReplay }: { game: Game; onReplay: () => void }) {
+function Finished({
+  game,
+  onNext,
+  onReplay,
+}: {
+  game: Game
+  /** Missing after the last level. */
+  onNext: (() => void) | undefined
+  onReplay: () => void
+}) {
   const message = game.toPractise.length
     ? 'Remember these:'
     : 'You got everything right!'
@@ -174,6 +188,7 @@ function Finished({ game, onReplay }: { game: Game; onReplay: () => void }) {
       <p className={styles.bigStars}>
         <Stars count={game.stars} />
       </p>
+      <NewCostumes />
       <p>
         {message}
         <HomeText text={message} />
@@ -200,7 +215,17 @@ function Finished({ game, onReplay }: { game: Game; onReplay: () => void }) {
         </ul>
       ) : null}
       <div className={river.winLinks}>
-        <button className={river.mainButton} type="button" onClick={onReplay}>
+        {onNext ? (
+          <button className={river.mainButton} type="button" onClick={onNext}>
+            Next level
+            <HomeText text="Next level" />
+          </button>
+        ) : null}
+        <button
+          className={onNext ? river.quietButton : river.mainButton}
+          type="button"
+          onClick={onReplay}
+        >
           Play again
           <HomeText text="Play again" />
         </button>
@@ -217,9 +242,20 @@ function GameRoom({ info }: { info: (typeof games)[number] }) {
   const [game, setGame] = useState<Game | null>(null)
   const [finished, setFinished] = useState(false)
   const [slower, setSlower] = useState(false)
+  const [stars, setStars] = useState(loadStars)
+  const content = useRiver()
+  const starsFor = (level: Level) => stars[starKey(info.id, level)] ?? 0
+  const isOpen = (level: Level) =>
+    level === 1 || starsFor(level) > 0 || starsFor((level - 1) as Level) > 0
+  // Begin at the newest level that is open.
+  const [level, setLevel] = useState<Level>(
+    () => [...levels].reverse().find(isOpen) ?? 1,
+  )
+  const nextLevel = levels.find((option) => option === level + 1)
 
-  function start() {
-    setGame(info.create())
+  function start(chosen = level) {
+    setLevel(chosen)
+    setGame(info.create(chosen, content))
     setFinished(false)
   }
 
@@ -227,7 +263,8 @@ function GameRoom({ info }: { info: (typeof games)[number] }) {
     if (!game || finished) return
     setFinished(true)
     playEffect('win')
-    saveStars(info.id, game.stars)
+    saveStars(info.id, game.level, game.stars)
+    setStars(loadStars())
   }
 
   const playing = game && !finished
@@ -238,7 +275,10 @@ function GameRoom({ info }: { info: (typeof games)[number] }) {
         <Link to="/river" aria-label="Back to the river">
           <span aria-hidden="true">←</span> River
         </Link>
-        <strong>{info.name}</strong>
+        <strong>
+          {info.name}
+          {game ? ` · Level ${level}` : ''}
+        </strong>
         <div className={river.toolbar}>
           <LanguagePicker />
           <MusicButton className={river.speakButton} />
@@ -255,7 +295,11 @@ function GameRoom({ info }: { info: (typeof games)[number] }) {
             onFinish={finish}
           />
         ) : game ? (
-          <Finished game={game} onReplay={start} />
+          <Finished
+            game={game}
+            onNext={nextLevel ? () => start(nextLevel) : undefined}
+            onReplay={() => start()}
+          />
         ) : (
           <div className={river.win}>
             <span aria-hidden="true" className={styles.introIcon}>
@@ -275,11 +319,34 @@ function GameRoom({ info }: { info: (typeof games)[number] }) {
               <SpeakButton label="Hear how to play" text={info.how} />
             </div>
             <p className={styles.keys}>⌨️ {info.keys}</p>
+            <div className={styles.levels}>
+              {levels.map((option) => (
+                <button
+                  aria-pressed={option === level}
+                  disabled={!isOpen(option)}
+                  key={option}
+                  type="button"
+                  onClick={() => setLevel(option)}
+                >
+                  <strong>
+                    <span aria-hidden="true">
+                      {isOpen(option) ? '' : '🔒 '}
+                    </span>
+                    Level {option}
+                  </strong>
+                  <span>
+                    {info.twists[option]}
+                    <HomeText text={info.twists[option]} />
+                  </span>
+                  <Stars count={starsFor(option)} />
+                </button>
+              ))}
+            </div>
             <div className={river.winLinks}>
               <button
                 className={river.mainButton}
                 type="button"
-                onClick={start}
+                onClick={() => start()}
               >
                 Start
                 <HomeText text="Start" />

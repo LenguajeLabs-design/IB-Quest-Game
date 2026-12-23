@@ -10,6 +10,7 @@ export const riverData = {
     state: 'draft',
     note: 'Inquiry-cycle labels need checking against the wording used at school.',
   },
+  topic: { id: 'ocean', name: 'The ocean', icon: '🌊', photo: 'reef-fish' },
   centralIdea: 'Our choices affect the ocean.',
   stops: [
     {

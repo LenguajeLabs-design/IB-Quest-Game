@@ -1,8 +1,14 @@
 import { drawPanda, drawPhoto, drawSparks, roundBox, sky, textBox } from './art'
-import { clamp, Game, type GameInput, type Paint } from './Game'
-import { lines, notes, shuffle, type Note } from './notes'
+import { riverContent } from '../../content/river'
+import { clamp, Game, type GameInput, type Level, type Paint } from './Game'
+import { getNotes, shuffle, type Line, type Note } from './notes'
 
-const NEEDED = 3
+/** Notes to swallow, seconds to cross the stage and seconds between notes. */
+const settings = {
+  1: { needed: 3, cross: 9.5, gap: 2.7 },
+  2: { needed: 4, cross: 7.6, gap: 2.2 },
+  3: { needed: 4, cross: 7.2, gap: 2.1 },
+}
 const LANES = 3
 
 type FloatingNote = {
@@ -21,7 +27,9 @@ export class NoteGulp extends Game {
   floating: FloatingNote[] = []
   prompt = { label: 'Gulp notes about', text: '' }
   breathing = false
-  private order = shuffle(lines)
+  private readonly lines: Line[]
+  private readonly notes: Note[]
+  private readonly order: Line[]
   private round = 0
   private eaten: string[] = []
   private nextNote = 0.6
@@ -30,8 +38,15 @@ export class NoteGulp extends Game {
   private full = 0
   private oops = 0
 
-  constructor() {
-    super()
+  constructor(
+    level?: Level,
+    private readonly river = riverContent,
+  ) {
+    super(level)
+    const { lines, notes } = getNotes(river)
+    this.lines = lines
+    this.notes = notes
+    this.order = shuffle(lines)
     this.startRound()
   }
 
@@ -39,9 +54,19 @@ export class NoteGulp extends Game {
     return this.order[this.round]
   }
 
+  /** Level 3 asks for every note except one kind. */
+  fits({ bucketId }: Note) {
+    return (bucketId === this.line?.id) === this.level < 3
+  }
+
+  private get needed() {
+    return settings[this.level].needed
+  }
+
   get done() {
     return (
-      (this.round * NEEDED + this.eaten.length) / (this.order.length * NEEDED)
+      (this.round * this.needed + this.eaten.length) /
+      (this.order.length * this.needed)
     )
   }
 
@@ -59,23 +84,24 @@ export class NoteGulp extends Game {
     this.nextNote = 0.6
     this.sinceGood = 1
     this.prompt = {
-      label: 'Gulp notes about',
+      label: this.level < 3 ? 'Gulp notes about' : 'Gulp every note except',
       text: this.line?.label ?? '',
     }
   }
 
   private addNote() {
     const shown = new Set(this.floating.map(({ note }) => note.id))
-    const free = notes.filter(
+    const free = this.notes.filter(
       ({ id }) => !shown.has(id) && !this.eaten.includes(id),
     )
-    const good = free.filter(({ bucketId }) => bucketId === this.line?.id)
-    const other = free.filter(({ bucketId }) => bucketId !== this.line?.id)
+    const good = free.filter((note) => this.fits(note))
+    const other = free.filter((note) => !this.fits(note))
     // At least every third note is one that fits.
     const wantGood = this.sinceGood >= 2 || Math.random() < 0.5
-    const note = shuffle(wantGood && good.length ? good : other)[0]
+    const [first, second] = wantGood ? [good, other] : [other, good]
+    const note = shuffle(first)[0] ?? shuffle(second)[0]
     if (!note) return
-    this.sinceGood = note.bucketId === this.line?.id ? 0 : this.sinceGood + 1
+    this.sinceGood = this.fits(note) ? 0 : this.sinceGood + 1
     const lane =
       shuffle([0, 1, 2].filter((option) => option !== this.lastLane))[0] ?? 0
     this.lastLane = lane
@@ -101,7 +127,7 @@ export class NoteGulp extends Game {
     this.nextNote -= seconds
     if (this.nextNote <= 0) {
       this.addNote()
-      this.nextNote = 2.7
+      this.nextNote = settings[this.level].gap
     }
 
     const mouthX = this.pandaX + 30
@@ -118,7 +144,7 @@ export class NoteGulp extends Game {
           .sort((a, b) => a.x - b.x)[0]
       : undefined
 
-    const drift = (this.width + this.cardWidth) / 9.5
+    const drift = (this.width + this.cardWidth) / settings[this.level].cross
     for (const item of this.floating) {
       if (item.spat) {
         item.x += 620 * seconds
@@ -147,10 +173,10 @@ export class NoteGulp extends Game {
 
   private swallow(item: FloatingNote) {
     const { note } = item
-    if (note.bucketId !== this.line?.id) {
+    if (!this.fits(note)) {
       item.spat = true
       this.oops = 0.8
-      const line = lines.find(({ id }) => id === note.bucketId)
+      const line = this.lines.find(({ id }) => id === note.bucketId)
       this.wrong(
         { text: note.hint },
         { title: note.text, detail: line?.label ?? '' },
@@ -163,7 +189,7 @@ export class NoteGulp extends Game {
     this.burst(this.pandaX + 30, this.y, '#ffd43d')
     this.play('gulp')
     this.right({ text: note.text })
-    if (this.eaten.length < NEEDED) return
+    if (this.eaten.length < this.needed) return
     this.round += 1
     this.eaten = []
     if (this.line) {
@@ -175,9 +201,11 @@ export class NoteGulp extends Game {
   draw(paint: Paint) {
     const { calm, ctx } = paint
     const { height, width } = this
-    sky(ctx, width, height, '#1c86b8', '#0b3f73')
+    if (this.river.topic.id === 'ocean')
+      sky(ctx, width, height, '#1c86b8', '#0b3f73')
+    else sky(ctx, width, height, '#7a86c9', '#2e3f7d')
     ctx.globalAlpha = 0.42
-    drawPhoto(ctx, paint.photo('reef-fish'), 0, 0, width, height)
+    drawPhoto(ctx, paint.photo(this.river.topic.photo), 0, 0, width, height)
     ctx.globalAlpha = 1
     ctx.strokeStyle = 'rgb(255 255 255 / 45%)'
     ctx.lineWidth = 2
@@ -249,6 +277,7 @@ export class NoteGulp extends Game {
       size: round,
       squash: this.full > 0 ? 1.12 : 1,
       tail: this.time * 4,
+      costume: paint.costume,
       mood: this.oops > 0 ? 'oops' : 'happy',
       mouth: this.breathing ? 1 : this.oops > 0 ? 0.7 : 0,
     })
@@ -260,8 +289,8 @@ export class NoteGulp extends Game {
     ctx.fill()
     ctx.stroke()
 
-    roundBox(ctx, 12, 12, 30 + NEEDED * 26, 36, 18, 'rgb(7 28 75 / 72%)')
-    for (let index = 0; index < NEEDED; index += 1) {
+    roundBox(ctx, 12, 12, 30 + this.needed * 26, 36, 18, 'rgb(7 28 75 / 72%)')
+    for (let index = 0; index < this.needed; index += 1) {
       ctx.fillStyle =
         index < this.eaten.length ? '#ffd43d' : 'rgb(255 255 255 / 35%)'
       ctx.beginPath()

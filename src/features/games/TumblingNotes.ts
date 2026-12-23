@@ -1,30 +1,54 @@
 import { drawPanda, drawPhoto, drawSparks, roundBox, sky, textBox } from './art'
-import { clamp, Game, type GameInput, type Paint } from './Game'
-import { lines, notes, shuffle, type Note } from './notes'
+import { riverContent } from '../../content/river'
+import {
+  clamp,
+  ease,
+  Game,
+  type GameInput,
+  type Level,
+  type Paint,
+} from './Game'
+import { getNotes, shuffle, type Line, type Note } from './notes'
 
 const LABEL_HEIGHT = 74
 const BLOCK_HEIGHT = 58
 const NOTE_HEIGHT = 104
 const MOST_BLOCKS = 5
+const SWAP_SECONDS = 0.7
+const FALL_SPEED = { 1: 34, 2: 48, 3: 42 }
 
 /** A settled note, or a stone left by a note in the wrong place. */
 type Block = { note: Note | null }
 
 /** Move each falling note to its line of inquiry. A full row disappears. */
 export class TumblingNotes extends Game {
-  columns: Block[][] = lines.map(() => [])
+  lines: Line[]
+  columns: Block[][]
   column = 1
   y = 0
   prompt = { label: 'Where does this note go?', text: '' }
   private drawnX = 0
   private dropping = false
-  private queue = shuffle(notes)
+  private queue: Note[]
+  private readonly total: number
+  private swap = 0
   private placed = 0
   private flash = 0
   private wait = 0
 
-  constructor() {
-    super()
+  constructor(level?: Level, river = riverContent) {
+    super(level)
+    const { lines, notes } = getNotes(river)
+    this.lines = lines
+    this.queue = shuffle(notes)
+    this.total = notes.length
+    // Level 2 begins with stones in two of the three columns.
+    const stones = shuffle([0, 2, 2])
+    this.columns = lines.map((_, index) =>
+      Array.from({ length: level === 2 ? (stones[index] ?? 0) : 0 }, () => ({
+        note: null,
+      })),
+    )
     this.nextNote()
   }
 
@@ -33,7 +57,7 @@ export class TumblingNotes extends Game {
   }
 
   get done() {
-    return this.placed / notes.length
+    return this.placed / this.total
   }
 
   private get floor() {
@@ -41,7 +65,7 @@ export class TumblingNotes extends Game {
   }
 
   private get columnWidth() {
-    return this.width / lines.length
+    return this.width / this.lines.length
   }
 
   private nextNote() {
@@ -57,17 +81,22 @@ export class TumblingNotes extends Game {
 
   protected update(seconds: number, input: GameInput) {
     this.flash = Math.max(0, this.flash - seconds)
+    this.swap = Math.max(0, this.swap - seconds)
     this.wait = Math.max(0, this.wait - seconds)
     if (this.wait > 0) return
 
     if (input.tapX)
-      this.column = clamp(this.column + input.tapX, 0, lines.length - 1)
+      this.column = clamp(this.column + input.tapX, 0, this.lines.length - 1)
     if (input.tapDown) this.dropping = true
     if (input.pressed) {
       const tapped =
         input.x === null
           ? this.column
-          : clamp(Math.floor(input.x / this.columnWidth), 0, lines.length - 1)
+          : clamp(
+              Math.floor(input.x / this.columnWidth),
+              0,
+              this.lines.length - 1,
+            )
       if (tapped === this.column) this.dropping = true
       else this.column = tapped
     }
@@ -75,7 +104,9 @@ export class TumblingNotes extends Game {
       ((this.column - 1) * this.columnWidth - this.drawnX) *
       Math.min(1, seconds * 16)
 
-    this.y += (this.dropping ? 900 : 34 + this.placed * 2.6) * seconds
+    this.y +=
+      (this.dropping ? 900 : FALL_SPEED[this.level] + this.placed * 2.6) *
+      seconds
     const stack = this.columns[this.column]
     if (!stack) return
     const landing = this.floor - stack.length * BLOCK_HEIGHT - NOTE_HEIGHT
@@ -89,7 +120,7 @@ export class TumblingNotes extends Game {
     this.wait = 0.35
     const x = (this.column + 0.5) * this.columnWidth
     const y = this.floor - stack.length * BLOCK_HEIGHT - 30
-    if (lines[this.column]?.id === note.bucketId) {
+    if (this.lines[this.column]?.id === note.bucketId) {
       stack.push({ note })
       this.placed += 1
       this.burst(x, y, '#ffd43d', 12)
@@ -98,7 +129,7 @@ export class TumblingNotes extends Game {
       stack.push({ note: null })
       // The note comes back, but not straight away.
       this.queue.splice(3, 0, note)
-      const line = lines.find(({ id }) => id === note.bucketId)
+      const line = this.lines.find(({ id }) => id === note.bucketId)
       this.wrong(
         { text: note.hint },
         { title: note.text, detail: line?.label ?? '' },
@@ -110,7 +141,8 @@ export class TumblingNotes extends Game {
       this.flash = 0.6
       this.wait = 0.6
       this.play('clear')
-      lines.forEach((_, index) =>
+      if (this.level === 3 && this.queue.length > 0) this.swapColumns()
+      this.lines.forEach((_, index) =>
         this.burst(
           (index + 0.5) * this.columnWidth,
           this.floor - 30,
@@ -130,12 +162,27 @@ export class TumblingNotes extends Game {
     else this.nextNote()
   }
 
+  /** Every column moves one place to the left. The first one goes to the end. */
+  private swapColumns() {
+    const turn = <T>(items: T[]) => [...items.slice(1), ...items.slice(0, 1)]
+    this.lines = turn(this.lines)
+    this.columns = turn(this.columns)
+    this.swap = SWAP_SECONDS
+    this.wait = SWAP_SECONDS
+  }
+
+  private columnX(index: number) {
+    const from = (index + 1) % this.lines.length
+    const left = ease(1 - this.swap / SWAP_SECONDS)
+    return (from + (index - from) * left) * this.columnWidth
+  }
+
   draw(paint: Paint) {
     const { ctx } = paint
     const { columnWidth, floor, height, width } = this
     sky(ctx, width, height, '#12386e', '#1b6f95')
-    lines.forEach((line, index) => {
-      const x = index * columnWidth
+    this.lines.forEach((line, index) => {
+      const x = this.columnX(index)
       roundBox(
         ctx,
         x + 5,
@@ -154,7 +201,7 @@ export class TumblingNotes extends Game {
         columnWidth - 10,
         LABEL_HEIGHT - 6,
         14,
-        ['#ffd43d', '#8fe3d6', '#ffb59e'][index % 3],
+        { causes: '#ffd43d', effects: '#8fe3d6' }[line.id] ?? '#ffb59e',
       )
       textBox(paint, line.label, {
         x: x + 11,
@@ -167,7 +214,7 @@ export class TumblingNotes extends Game {
 
     this.columns.forEach((column, index) =>
       column.forEach((block, row) => {
-        const x = index * columnWidth + 10
+        const x = this.columnX(index) + 10
         const y = floor - (row + 1) * BLOCK_HEIGHT + 3
         if (block.note) {
           roundBox(ctx, x, y, columnWidth - 20, 52, 10, '#fffdf4')
@@ -243,6 +290,7 @@ export class TumblingNotes extends Game {
         })
       // Panda rides down on the note.
       drawPanda(ctx, {
+        costume: paint.costume,
         x: x + noteWidth - 32,
         y: this.y - 27,
         size: 0.72,

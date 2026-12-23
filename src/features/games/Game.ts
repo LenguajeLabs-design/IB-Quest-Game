@@ -1,4 +1,5 @@
 import type { PhotoId } from '../../content/data/photos'
+import type { CostumeId } from '../costumes/costumes'
 import type { EffectName } from '../../lib/music'
 
 /** Games are drawn on a stage that is always this tall. Its width changes. */
@@ -33,12 +34,16 @@ export type Prompt = { label: string; text: string }
 export type GameFeedback = { good: boolean; text: string; word?: string }
 export type Practice = { detail: string; title: string }
 
+export const levels = [1, 2, 3] as const
+export type Level = (typeof levels)[number]
+
 export type Paint = {
   /** True when the player prefers less movement. */
   calm: boolean
   ctx: CanvasRenderingContext2D
   font: string
   home: (text: string) => string | undefined
+  costume: CostumeId
   photo: (id: PhotoId) => HTMLImageElement | undefined
 }
 
@@ -64,6 +69,8 @@ export abstract class Game {
   sparks: Spark[] = []
   private effects: EffectName[] = []
   private practice = new Map<string, Practice>()
+
+  constructor(readonly level: Level = 1) {}
 
   step(seconds: number, input: GameInput) {
     if (this.finished) return

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { riverContent } from '../../content/river'
 import type { RiverOption, RiverStopContent } from '../../content/schemas/river'
 import { playEffect } from '../../lib/music'
 import { MusicButton } from '../../lib/MusicButton'
 import { speak, stopSpeaking } from '../../lib/speech'
+import { NewCostumes } from '../costumes/NewCostumes'
 import {
   DisplayBoard,
   Feedback,
@@ -20,6 +20,7 @@ import { Photo } from './Photo'
 import { homeSentence, joinHome } from './homeSentence'
 import { getNextStop, useRiverProgress } from './progress'
 import styles from './River.module.css'
+import { useRiver } from './useRiver'
 import { useHomeLanguage } from './useHomeLanguage'
 
 type StepProps = { onNext: () => void; stop: RiverStopContent }
@@ -291,7 +292,7 @@ function WinStep({
   stop: RiverStopContent
 }) {
   const { translate } = useHomeLanguage()
-  const allDone = completed.length === riverContent.stops.length
+  const allDone = completed.length === useRiver().stops.length
   const next = getNextStop({ completed })
 
   return (
@@ -311,6 +312,7 @@ function WinStep({
         {stop.display.body}
         <HomeText text={stop.display.body} />
       </p>
+      <NewCostumes />
       <DisplayBoard completed={completed} />
       <div className={styles.winLinks}>
         {allDone ? (
@@ -382,7 +384,8 @@ function StopPlayer({ stop }: { stop: RiverStopContent }) {
 
 export function RiverStop() {
   const { stopId } = useParams()
-  const stop = riverContent.stops.find(({ id }) => id === stopId)
+  const { stops, topic } = useRiver()
+  const stop = stops.find(({ id }) => id === stopId)
 
   if (!stop) {
     return (
@@ -398,5 +401,5 @@ export function RiverStop() {
   }
 
   // The key gives each stop a fresh start when moving straight to the next one.
-  return <StopPlayer key={stop.id} stop={stop} />
+  return <StopPlayer key={`${topic.id} ${stop.id}`} stop={stop} />
 }

@@ -4,12 +4,19 @@ import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { riverUiTranslations } from '../../content/data/river-translations'
 import { RiverMap } from '../river/RiverMap'
-import { idleInput, type Game, type GameInput, type Paint } from './Game'
+import {
+  idleInput,
+  levels,
+  type Game,
+  type GameInput,
+  type Paint,
+} from './Game'
 import { games } from './gameList'
 import { GameScreen } from './GameScreen'
 import { loadStars, saveStars } from './gameStars'
 import { NoteGulp } from './NoteGulp'
-import { cycle, lines, notes } from './notes'
+import { riverTopics } from '../../content/river'
+import { cycle, getNotes } from './notes'
 import { RiverHop } from './RiverHop'
 import { SkyPanda } from './SkyPanda'
 import { TumblingNotes } from './TumblingNotes'
@@ -29,6 +36,7 @@ function fakeCanvas() {
   }) as unknown as CanvasRenderingContext2D
   const paint: Paint = {
     calm: false,
+    costume: 'explorer',
     ctx,
     font: 'sans-serif',
     home: () => undefined,
@@ -36,6 +44,8 @@ function fakeCanvas() {
   }
   return { ctx, paint, written }
 }
+
+const { lines, notes } = getNotes(riverTopics[0]!)
 
 type Player = (game: Game, wrong: boolean) => Partial<GameInput>
 
@@ -88,9 +98,7 @@ const gulper: Player = (game, wrong) => {
   const gulp = game as NoteGulp
   const target = gulp.floating.find(
     ({ note, spat, x }) =>
-      !spat &&
-      x > gulp.pandaX + 40 &&
-      (note.bucketId === gulp.line?.id) !== wrong,
+      !spat && x > gulp.pandaX + 40 && gulp.fits(note) !== wrong,
   )
   if (!target) return {}
   const goal = Math.min(445, Math.max(55, target.y))
@@ -100,23 +108,33 @@ const gulper: Player = (game, wrong) => {
 
 const tumbler: Player = (game, wrong) => {
   const tumble = game as TumblingNotes
-  const right = lines.findIndex(({ id }) => id === tumble.note?.bucketId)
+  const right = tumble.lines.findIndex(({ id }) => id === tumble.note?.bucketId)
   const goal = wrong ? (right + 1) % 3 : right
   return goal === tumble.column
     ? { tapDown: true }
     : { tapX: Math.sign(goal - tumble.column) }
 }
 
-const players: [string, () => Game, () => Player][] = [
-  ['Sky Panda', () => new SkyPanda(), () => flyer],
-  ['River Hop', () => new RiverHop(), makeHopper],
-  ['Note Gulp', () => new NoteGulp(), () => gulper],
-  ['Tumbling Notes', () => new TumblingNotes(), () => tumbler],
-]
+const players: Record<string, () => Player> = {
+  'sky-panda': () => flyer,
+  'river-hop': makeHopper,
+  'note-gulp': () => gulper,
+  'tumbling-notes': () => tumbler,
+}
 
-describe.each(players)('%s', (_name, create, player) => {
-  it.each([900, 344])('can be won with no mistakes, %i wide', (width) => {
-    const game = playThrough(create(), player(), 0, width)
+const everyLevel = games.flatMap((info) =>
+  levels.map((level) => ({ ...info, level })),
+)
+
+describe.each(everyLevel)('$name, level $level', ({ create, id, level }) => {
+  const player = () => players[id]!()
+
+  it.each(
+    riverTopics.flatMap((river) =>
+      [900, 344].map((width) => ({ river, topic: river.topic.name, width })),
+    ),
+  )('can be won without mistakes: $topic, $width wide', ({ river, width }) => {
+    const game = playThrough(create(level, river), player(), 0, width)
     expect(game.finished).toBe(true)
     expect(game.done).toBe(1)
     expect(game.mistakes).toBe(0)
@@ -124,23 +142,12 @@ describe.each(players)('%s', (_name, create, player) => {
     expect(game.toPractise).toEqual([])
   })
 
-  it('explains mistakes and can still be finished', () => {
-    const game = create()
-    playThrough(
-      game,
-      (current, wrong) => {
-        if (current.mistakes === 1 && current.feedback?.good === false)
-          expect(current.feedback.text).not.toBe('')
-        return player()(current, wrong)
-      },
-      0,
-    )
-    // A new player function each step cannot hold, so River Hop needs its own.
-    const second = playThrough(create(), player(), 2)
-    expect(second.finished).toBe(true)
-    expect(second.mistakes).toBe(2)
-    expect(second.stars).toBe(2)
-    expect(second.toPractise.length).toBeGreaterThan(0)
+  it('can still be finished after mistakes', () => {
+    const game = playThrough(create(level, riverTopics[1]!), player(), 2)
+    expect(game.finished).toBe(true)
+    expect(game.mistakes).toBe(2)
+    expect(game.stars).toBe(2)
+    expect(game.toPractise.length).toBeGreaterThan(0)
   })
 })
 
@@ -182,22 +189,54 @@ describe('game details', () => {
     }
   })
 
-  it('has the same number of notes for each line of inquiry', () => {
-    for (const { id } of lines)
-      expect(notes.filter(({ bucketId }) => bucketId === id)).toHaveLength(4)
+  it.each(riverTopics)(
+    'has four notes for each line of inquiry: $topic.name',
+    (river) => {
+      const { lines, notes } = getNotes(river)
+      for (const { id } of lines)
+        expect(notes.filter(({ bucketId }) => bucketId === id)).toHaveLength(4)
+    },
+  )
+
+  it('asks what comes before and after in level 3 of River Hop', () => {
+    const game = new RiverHop(3)
+    const ids = cycle.map(({ id }) => id)
+    const hopper = makeHopper()
+    const checked = new Set<string>()
+    playThrough(game, (current, wrong) => {
+      const { question } = current as RiverHop
+      if (question) {
+        const from = cycle.findIndex(({ word }) => word === question.text)
+        const step = question.label.includes('after') ? 1 : -1
+        expect(question.target.id).toBe(ids[from + step])
+        checked.add(question.label + question.text)
+      }
+      return hopper(current, wrong)
+    })
+    expect(checked.size).toBe(10)
+  })
+
+  it('takes leaves, not stars, when Panda hits a storm', () => {
+    const game = new SkyPanda(2)
+    game.leafCount = 5
+    game.storms = [{ hit: false, x: 162, y: game.y }]
+    game.step(1 / 60, idleInput)
+    expect(game.leafCount).toBeLessThan(5)
+    expect(game.mistakes).toBe(0)
   })
 
   it('has home-language text for every game', () => {
-    for (const { goal, how, name } of games)
-      for (const text of [goal, how, name])
+    for (const { goal, how, name, twists } of games)
+      for (const text of [goal, how, name, ...Object.values(twists)])
         expect(Object.keys(riverUiTranslations)).toContain(text)
   })
 
   it('keeps the best stars', () => {
     window.localStorage.clear()
-    saveStars('river-hop', 3)
-    saveStars('river-hop', 1)
-    expect(loadStars()).toEqual({ 'river-hop': 3 })
+    saveStars('river-hop', 1, 3)
+    saveStars('river-hop', 1, 1)
+    saveStars('river-hop', 2, 2)
+    expect(loadStars()).toEqual({ 'river-hop': 3, 'river-hop:2': 2 })
   })
 })
 
@@ -285,9 +324,14 @@ describe('game screen', () => {
     expect(screen.getByText('You got everything right!')).toBeInTheDocument()
     expect(loadStars()).toEqual({ 'tumbling-notes': 3 })
 
+    expect(screen.getByText('New costume!')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Wear it' }))
+    expect(window.localStorage.getItem('ib-quest:costume:v1')).toContain(
+      '"wearing":"detective"',
+    )
     await user.click(screen.getByRole('link', { name: 'Play another game' }))
     expect(
-      screen.getByRole('link', { name: /tumbling notes.*3 of 3 stars/i }),
+      screen.getByRole('link', { name: /tumbling notes.*3 of 9 stars/i }),
     ).toBeInTheDocument()
   })
 

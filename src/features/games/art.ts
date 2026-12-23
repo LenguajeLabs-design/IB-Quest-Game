@@ -1,3 +1,5 @@
+import { costumeArt } from '../costumes/costumeArt'
+import type { CostumeId } from '../costumes/costumes'
 import type { Paint, Spark } from './Game'
 
 type Lines = {
@@ -209,6 +211,7 @@ export function cloud(
   x: number,
   y: number,
   size: number,
+  color = 'rgb(255 255 255 / 80%)',
 ) {
   for (const [dx, dy, r] of [
     [-34, 6, 20],
@@ -216,14 +219,7 @@ export function cloud(
     [18, 0, 24],
     [40, 8, 16],
   ] as const)
-    ellipse(
-      ctx,
-      x + dx * size,
-      y + dy * size,
-      r * size,
-      r * size * 0.82,
-      'rgb(255 255 255 / 80%)',
-    )
+    ellipse(ctx, x + dx * size, y + dy * size, r * size, r * size * 0.82, color)
 }
 
 export function leaf(
@@ -280,6 +276,7 @@ export function drawPanda(
   ctx: CanvasRenderingContext2D,
   pose: {
     angle?: number
+    costume?: CostumeId
     legs?: number
     mood?: 'happy' | 'oops'
     /** 0 is closed and 1 is wide open. */
@@ -294,6 +291,7 @@ export function drawPanda(
 ) {
   const {
     angle = 0,
+    costume = 'explorer',
     legs = 0,
     mood = 'happy',
     mouth = 0,
@@ -303,6 +301,7 @@ export function drawPanda(
     x,
     y,
   } = pose
+  const outfit = costumeArt[costume]
   const rust = '#d2602a'
   const dark = '#4a2417'
   const cream = '#fff1dc'
@@ -325,22 +324,14 @@ export function drawPanda(
     )
   }
 
+  outfit.back?.(ctx, tail)
   ellipse(ctx, -9, 29 - legs * 4, 7, 9, dark, -legs * 0.8)
   ellipse(ctx, 10, 29 + legs * 2, 7, 9, dark, -legs * 0.8)
   ellipse(ctx, 0, 14, 20, 19, rust)
   ellipse(ctx, 6, 17, 12, 13, dark)
   ellipse(ctx, 18, 12 - legs * 6, 6, 10, dark, -0.9 - legs * 0.4)
 
-  // Scarf
-  ctx.fillStyle = '#1aa39a'
-  ctx.beginPath()
-  ctx.roundRect(-15, -4, 32, 9, 4)
-  ctx.fill()
-  ctx.beginPath()
-  ctx.moveTo(-13, 0)
-  ctx.lineTo(-31, 3 + Math.sin(tail * 2) * 4)
-  ctx.lineTo(-14, 8)
-  ctx.fill()
+  outfit.body?.(ctx, tail)
 
   // Ears and head
   ellipse(ctx, -17, -37, 10, 11, dark, -0.4)
@@ -353,6 +344,8 @@ export function drawPanda(
   ellipse(ctx, -8, -30, 5, 3.5, cream, -0.4)
   ellipse(ctx, 14, -30, 5, 3.5, cream, 0.4)
   ellipse(ctx, 4, -10, 13, 9.5, cream)
+
+  outfit.mask?.(ctx, tail)
 
   if (mood === 'oops') {
     ctx.strokeStyle = '#21100a'
@@ -383,5 +376,6 @@ export function drawPanda(
     ctx.stroke()
   }
   ellipse(ctx, 5, -14 - mouth * 4, 4.2, 3, '#21100a')
+  outfit.top?.(ctx, tail)
   ctx.restore()
 }

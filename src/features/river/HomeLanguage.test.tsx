@@ -4,7 +4,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import { riverContentTranslations } from '../../content/data/river-translations'
 import { homeLanguages } from '../../content/homeLanguages'
-import { riverContent } from '../../content/river'
+import { riverTopics } from '../../content/river'
 import { homeSentence } from './homeSentence'
 import { RiverStop } from './RiverStop'
 import { setHomeLanguage } from './useHomeLanguage'
@@ -29,7 +29,7 @@ describe('home-language support', () => {
   })
 
   it('translates every sentence and keeps no unused ones', () => {
-    const english = new Set(collectText(riverContent))
+    const english = new Set(collectText(riverTopics))
     const translated = Object.keys(riverContentTranslations)
     expect([...english].filter((text) => !translated.includes(text))).toEqual(
       [],

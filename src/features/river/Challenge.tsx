@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { riverContent } from '../../content/river'
 import type { RiverOption } from '../../content/schemas/river'
 import { playEffect } from '../../lib/music'
+import { NewCostumes } from '../costumes/NewCostumes'
 import { MusicButton } from '../../lib/MusicButton'
 import { speak, stopSpeaking } from '../../lib/speech'
 import {
@@ -165,6 +166,7 @@ function Results({
         {message}
         <HomeText text={message} />
       </p>
+      <NewCostumes />
       {practise.length ? (
         <ul className={styles.practiseList}>
           {practise.map(({ id, meaning, word }) => (

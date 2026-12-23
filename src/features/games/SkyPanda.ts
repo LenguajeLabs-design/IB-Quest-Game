@@ -8,11 +8,19 @@ import {
   sky,
   textBox,
 } from './art'
-import { clamp, ease, Game, mix, type GameInput, type Paint } from './Game'
+import {
+  clamp,
+  ease,
+  Game,
+  mix,
+  type GameInput,
+  type Level,
+  type Paint,
+} from './Game'
 import { challengeWords, shuffle, type ChallengeWord } from './notes'
 
 const CRUISE_SECONDS = 3
-const READ_SECONDS = 5
+const READ_SECONDS = { 1: 5, 2: 4.4, 3: 4 }
 const LANES = 3
 
 /** Hold to fly up, then steer into the cloud that says what the teacher means. */
@@ -20,6 +28,7 @@ export class SkyPanda extends Game {
   y = 240
   leaves: { x: number; y: number }[] = []
   leafCount = 0
+  storms: { hit: boolean; x: number; y: number }[] = []
   phase: 'cruise' | 'choose' = 'cruise'
   gates: ChallengeWord[] = []
   gateX = 0
@@ -32,8 +41,8 @@ export class SkyPanda extends Game {
   private queue = shuffle(challengeWords)
   private solved = 0
 
-  constructor() {
-    super()
+  constructor(level?: Level) {
+    super(level)
     this.cruise()
   }
 
@@ -62,9 +71,20 @@ export class SkyPanda extends Game {
     if (!word) return
     this.phase = 'cruise'
     this.clock = 0
-    this.prompt = {
-      label: 'Your teacher says',
-      text: shuffle(word.teacherSays)[0] ?? word.word,
+    // Level 3 turns the question around: from the meaning to the word.
+    this.prompt =
+      this.level === 3
+        ? { label: 'What do we call this?', text: word.meaning }
+        : {
+            label: 'Your teacher says',
+            text: shuffle(word.teacherSays)[0] ?? word.word,
+          }
+    if (this.level > 1) {
+      const high = Math.random() < 0.5
+      this.storms.push(
+        { hit: false, x: this.width + 160, y: high ? 110 : 390 },
+        { hit: false, x: this.width + 470, y: high ? 390 : 110 },
+      )
     }
     const start = Math.random() * 6
     for (let index = 0; index < 9; index += 1)
@@ -103,12 +123,28 @@ export class SkyPanda extends Game {
       return item.x > -40
     })
 
+    for (const storm of this.storms) {
+      storm.x -= 270 * rush * seconds
+      if (
+        !storm.hit &&
+        Math.hypot(storm.x - this.pandaX, storm.y - this.y) < 72
+      ) {
+        // A storm costs leaves, not stars.
+        storm.hit = true
+        this.oops = 0.8
+        this.leafCount = Math.max(0, this.leafCount - 3)
+        this.burst(this.pandaX, this.y, '#a9e34b', 10)
+        this.play('splash')
+      }
+    }
+    this.storms = this.storms.filter(({ x }) => x > -90)
+
     if (this.phase === 'cruise') {
       if (this.clock > CRUISE_SECONDS) this.showGates()
       return
     }
     const parked = this.width - this.gateWidth / 2 - 14
-    if (this.clock < READ_SECONDS)
+    if (this.clock < READ_SECONDS[this.level])
       this.gateX = mix(
         this.width + this.gateWidth,
         parked,
@@ -169,6 +205,21 @@ export class SkyPanda extends Game {
       leaf(ctx, x, y, 17, Math.sin(this.time * 4 + x / 60) * 0.5),
     )
 
+    for (const { hit, x, y } of this.storms) {
+      ctx.globalAlpha = hit ? 0.4 : 1
+      cloud(ctx, x, y, 1.25, '#59637d')
+      ctx.fillStyle = '#ffd43d'
+      ctx.beginPath()
+      ctx.moveTo(x + 6, y + 14)
+      ctx.lineTo(x - 14, y + 46)
+      ctx.lineTo(x + 1, y + 44)
+      ctx.lineTo(x - 6, y + 72)
+      ctx.lineTo(x + 20, y + 36)
+      ctx.lineTo(x + 6, y + 37)
+      ctx.fill()
+      ctx.globalAlpha = 1
+    }
+
     const laneHeight = height / LANES
     const left = this.gateX - this.gateWidth / 2
     this.gates.forEach((gate, lane) => {
@@ -185,7 +236,7 @@ export class SkyPanda extends Game {
         near ? '#f2a900' : '#8cc7e8',
         near ? 7 : 4,
       )
-      textBox(paint, gate.action, {
+      textBox(paint, this.level === 3 ? gate.word : gate.action, {
         x: left + 18,
         y: y + 8,
         width: this.gateWidth - 36,
@@ -234,6 +285,7 @@ export class SkyPanda extends Game {
       ctx.fill()
     })
     drawPanda(ctx, {
+      costume: paint.costume,
       x: 0,
       y: 0,
       legs: 1,

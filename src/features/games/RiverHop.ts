@@ -8,7 +8,7 @@ import {
   sky,
   textBox,
 } from './art'
-import { ease, Game, mix, type GameInput, type Paint } from './Game'
+import { ease, Game, mix, type GameInput, type Level, type Paint } from './Game'
 import { cycle, shuffle, type ChallengeWord } from './notes'
 
 const TOP = 262
@@ -16,10 +16,56 @@ const HOP_SECONDS = 0.62
 
 type Stone = { hidden: boolean; step: ChallengeWord }
 
-/**
- * Hold to move the leaf, let go to hop. The first trip puts the steps in order.
- * The second trip matches each step to its meaning.
- */
+type Question = {
+  label: string
+  /** A step that would be confusing to see on a stone. */
+  notShown?: string
+  show: 'action' | 'meaning' | 'word'
+  target: ChallengeWord
+  text: string
+}
+
+function makeQuestions(level: Level): Question[] {
+  if (level === 3) {
+    return shuffle(
+      cycle.slice(1).flatMap((after, index): Question[] => {
+        const before = cycle[index]
+        if (!before) return []
+        return [
+          {
+            label: 'What comes after this?',
+            text: before.word,
+            notShown: before.id,
+            show: 'word',
+            target: after,
+          },
+          {
+            label: 'What comes before this?',
+            text: after.word,
+            notShown: after.id,
+            show: 'word',
+            target: before,
+          },
+        ]
+      }),
+    )
+  }
+  const inOrder = cycle.map((target, index): Question => ({
+    label: 'The inquiry cycle',
+    text: index === 0 ? 'Which step comes first?' : 'What comes next?',
+    show: level === 1 ? 'word' : 'meaning',
+    target,
+  }))
+  const meanings = cycle.map((target): Question => ({
+    label: 'Find what this means',
+    text: target.word,
+    show: level === 1 ? 'meaning' : 'action',
+    target,
+  }))
+  return [...inOrder, ...meanings]
+}
+
+/** Hold to move the leaf, let go to hop to the stone with the answer. */
 export class RiverHop extends Game {
   stones: Stone[] = []
   phase: 'aim' | 'hop' | 'splash' | 'scroll' = 'aim'
@@ -32,24 +78,33 @@ export class RiverHop extends Game {
   private hopTo = 0
   private landed = -1
   private hops = 0
+  private shownAs: Question['show'] = 'word'
   private travelled = 0
   private sized = false
+  private sway = 0
+  private readonly questions: Question[]
 
-  constructor() {
-    super()
+  constructor(level?: Level) {
+    super(level)
+    this.questions = makeQuestions(this.level)
     this.nextStep()
   }
 
   get done() {
-    return this.hops / (cycle.length * 2)
+    return this.hops / this.questions.length
+  }
+
+  get question() {
+    return this.questions[this.hops]
   }
 
   get target() {
-    return cycle[this.hops % cycle.length]
+    return this.question?.target
   }
 
-  get secondTrip() {
-    return this.hops >= cycle.length
+  /** How far the stones move to each side after level 1. */
+  private get drift() {
+    return this.level === 1 ? 0 : this.width < 620 ? 11 : 34
   }
 
   private get startX() {
@@ -57,26 +112,27 @@ export class RiverHop extends Game {
   }
 
   private get field() {
-    const left = this.startX + (this.width < 620 ? 32 : 76)
-    return { left, right: this.width - 4 }
+    const left = this.startX + (this.width < 620 ? 32 : 76) + this.drift
+    return { left, right: this.width - 4 - this.drift }
   }
 
   stoneBox(index: number) {
     const { left, right } = this.field
     const space = (right - left) / this.stones.length
     const width = Math.min(230, space - (this.width < 620 ? 9 : 12))
-    return { middle: left + space * (index + 0.5), width }
+    return { middle: left + space * (index + 0.5) + this.sway, width }
   }
 
   get aimX() {
     const { left, right } = this.field
-    return mix(left - 16, right - 6, this.aim)
+    return mix(left - this.drift - 16, right + this.drift - 6, this.aim)
   }
 
   private nextStep() {
-    const { target } = this
-    if (!target) return
-    const others = cycle.filter(({ id }) => id !== target.id)
+    const { question } = this
+    if (!question) return
+    const { label, notShown, show, target, text } = question
+    const others = cycle.filter(({ id }) => id !== target.id && id !== notShown)
     const count = this.width < 620 ? 1 : 2
     this.stones = shuffle([target, ...shuffle(others).slice(0, count)]).map(
       (step) => ({ step, hidden: false }),
@@ -85,13 +141,8 @@ export class RiverHop extends Game {
     this.aim = 0
     this.direction = 1
     this.aiming = false
-    this.prompt = this.secondTrip
-      ? { label: 'Find what this means', text: target.word }
-      : {
-          label: 'The inquiry cycle',
-          text:
-            this.hops === 0 ? 'Which step comes first?' : 'What comes next?',
-        }
+    this.shownAs = show
+    this.prompt = { label, text }
   }
 
   protected update(seconds: number, input: GameInput) {
@@ -101,6 +152,8 @@ export class RiverHop extends Game {
       this.sized = true
       this.nextStep()
     }
+    if (this.phase === 'aim' || this.phase === 'hop')
+      this.sway = Math.sin(this.time * 1.2) * this.drift
     if (this.phase === 'aim') {
       if (input.pressed) {
         this.aiming = true
@@ -108,7 +161,10 @@ export class RiverHop extends Game {
         this.direction = 1
       }
       if (this.aiming && input.held) {
-        this.aim += this.direction * (seconds / (this.width < 620 ? 1.7 : 2.1))
+        this.aim +=
+          this.direction *
+          (seconds /
+            ((this.width < 620 ? 1.7 : 2.1) - this.level * 0.15 + 0.15))
         if (this.aim > 1 || this.aim < 0) {
           this.direction = this.aim > 1 ? -1 : 1
           this.aim = this.aim > 1 ? 1 : 0
@@ -144,7 +200,7 @@ export class RiverHop extends Game {
       this.burst(this.hopTo, TOP - 20, '#ffd43d')
       this.right({ word: stone.step.word, text: stone.step.meaning })
       this.hops += 1
-      if (this.done >= 1) this.finished = true
+      if (this.hops >= this.questions.length) this.finished = true
       else this.phase = 'scroll'
       return
     }
@@ -206,6 +262,7 @@ export class RiverHop extends Game {
     const startX = this.startX - slide
     this.drawRock(ctx, startX, width < 620 ? 54 : 74, height - TOP, '#8b9aa5')
 
+    const show = this.shownAs
     this.stones.forEach(({ hidden, step }, index) => {
       const { middle, width: stoneWidth } = this.stoneBox(index)
       const sinking =
@@ -229,12 +286,12 @@ export class RiverHop extends Game {
         12,
         '#fffdf4',
       )
-      textBox(paint, this.secondTrip ? step.meaning : step.word, {
+      textBox(paint, step[show], {
         x: x - stoneWidth / 2 + 10,
         y: TOP + 28,
         width: stoneWidth - 20,
         height: height - TOP - 42,
-        size: this.secondTrip ? 23 : 28,
+        size: show === 'word' ? 28 : 23,
       })
       ctx.restore()
       ctx.globalAlpha = 1
@@ -283,6 +340,7 @@ export class RiverHop extends Game {
       legs,
       squash,
       tail: this.time * 3,
+      costume: paint.costume,
       mood: this.phase === 'splash' ? 'oops' : 'happy',
     })
     ctx.restore()

@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useRef } from 'react'
 import { photos, type PhotoId } from '../../content/data/photos'
+import type { CostumeId } from '../costumes/costumes'
 import {
   idleInput,
   STAGE_HEIGHT,
@@ -14,6 +15,7 @@ const keys = [' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']
 
 /** Runs one game: draws it, moves it forward and reads fingers and keys. */
 export function GameStage({
+  costume,
   game,
   home,
   label,
@@ -21,6 +23,7 @@ export function GameStage({
   paused,
   speed,
 }: {
+  costume: CostumeId
   game: Game
   home: (text: string) => string | undefined
   label: string
@@ -54,6 +57,7 @@ export function GameStage({
     let waiting = 0
 
     const paint: Paint = {
+      costume,
       calm:
         window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ??
         false,
@@ -173,7 +177,7 @@ export function GameStage({
       window.removeEventListener('keydown', onKeyDown)
       window.removeEventListener('keyup', onKeyUp)
     }
-  }, [game, paused, speed])
+  }, [costume, game, paused, speed])
 
   return (
     <canvas

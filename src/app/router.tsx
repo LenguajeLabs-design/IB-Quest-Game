@@ -1,4 +1,5 @@
 import { createHashRouter } from 'react-router-dom'
+import { Wardrobe } from '../features/costumes/Wardrobe'
 import { GameScreen } from '../features/games/GameScreen'
 import { MissionGame } from '../features/mission/MissionGame'
 import { Challenge } from '../features/river/Challenge'
@@ -23,7 +24,7 @@ export const router = createHashRouter([
         path: 'words',
         element: <PlaceholderPage icon="💬" title="My Words" />,
       },
-      { path: 'badges', element: <PlaceholderPage icon="⭐" title="Badges" /> },
+      { path: 'costumes', element: <Wardrobe /> },
       {
         path: 'journey',
         element: <PlaceholderPage icon="🗺️" title="My Journey" />,

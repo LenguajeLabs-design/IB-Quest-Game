@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { riverContent } from '../../content/river'
+import { resetCostumes } from '../costumes/useCostume'
 import { GameList } from '../games/GameList'
 import { clearStars, loadStars } from '../games/gameStars'
 import { MusicButton } from '../../lib/MusicButton'
@@ -13,16 +13,19 @@ import {
 } from './parts'
 import { getNextStop, useRiverProgress } from './progress'
 import styles from './River.module.css'
+import { TopicPicker } from './TopicPicker'
+import { useRiver } from './useRiver'
 import { Photo } from './Photo'
 import { joinHome } from './homeSentence'
 import { useHomeLanguage } from './useHomeLanguage'
 
 export function RiverMap() {
+  const river = useRiver()
   const { progress, reset } = useRiverProgress()
   const [confirmReset, setConfirmReset] = useState(false)
   const { translate } = useHomeLanguage()
   const nextStop = getNextStop(progress)
-  const allDone = progress.completed.length === riverContent.stops.length
+  const allDone = progress.completed.length === river.stops.length
   const challengeDone = progress.challengeBest !== null
   const [stars, setStars] = useState(loadStars)
   const hasProgress =
@@ -60,8 +63,10 @@ export function RiverMap() {
           </div>
         </header>
 
+        <TopicPicker />
+
         <ol className={styles.stopList}>
-          {riverContent.stops.map((stop) => {
+          {river.stops.map((stop) => {
             const done = progress.completed.includes(stop.id)
             const isNext = !allDone && stop.id === nextStop.id
             const action = done
@@ -123,10 +128,10 @@ export function RiverMap() {
           <em>
             {challengeDone ? (
               <span
-                aria-label={`Best score: ${progress.challengeBest} of ${riverContent.challenge.length}`}
+                aria-label={`Best score: ${progress.challengeBest} of ${river.challenge.length}`}
                 role="img"
               >
-                ★ {progress.challengeBest} / {riverContent.challenge.length}
+                ★ {progress.challengeBest} / {river.challenge.length}
               </span>
             ) : (
               <>
@@ -149,7 +154,7 @@ export function RiverMap() {
             <HomeText text="More words you will hear" />
           </h2>
           <ul>
-            {riverContent.laterStops.map((stop) => (
+            {river.laterStops.map((stop) => (
               <li key={stop.id}>
                 <strong>
                   {stop.word}
@@ -186,6 +191,7 @@ export function RiverMap() {
                   onClick={() => {
                     reset()
                     clearStars()
+                    resetCostumes()
                     setStars({})
                     setConfirmReset(false)
                   }}

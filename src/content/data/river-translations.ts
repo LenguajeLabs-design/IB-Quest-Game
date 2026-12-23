@@ -850,6 +850,296 @@ export const riverContentTranslations: Translations = {
     ko: '우리는 포스터를 만들어 다른 사람에게 알릴 수 있어요.',
     de: 'Wir können Plakate machen, um anderen etwas beizubringen.',
   },
+  'The ocean': {
+    'zh-Hans': '海洋',
+    ko: '바다',
+    de: 'Das Meer',
+  },
+  'Stray animals': {
+    'zh-Hans': '流浪动物',
+    ko: '떠돌이 동물',
+    de: 'Streunende Tiere',
+  },
+  'Our choices can change the lives of stray animals.': {
+    'zh-Hans': '我们的选择可以改变流浪动物的生活。',
+    ko: '우리의 선택은 떠돌이 동물의 삶을 바꿀 수 있어요.',
+    de: 'Unsere Entscheidungen können das Leben streunender Tiere verändern.',
+  },
+  'Panda is starting his PYPx. His topic is stray animals. A stray is a pet animal with no home.':
+    {
+      'zh-Hans':
+        '熊猫开始做他的 PYPx 了。他的主题是流浪动物。流浪动物就是没有家的宠物。',
+      ko: '판다가 PYPx를 시작해요. 주제는 떠돌이 동물이에요. 떠돌이 동물은 집이 없는 반려동물이에요.',
+      de: 'Panda beginnt seine PYPx. Sein Thema sind streunende Tiere. Ein Streuner ist ein Haustier ohne Zuhause.',
+    },
+  'I saw a cat living near my school.': {
+    'zh-Hans': '我看到一只猫住在学校附近。',
+    ko: '학교 근처에 사는 고양이를 봤어요.',
+    de: 'Ich habe eine Katze gesehen, die in der Nähe meiner Schule lebt.',
+  },
+  'Why do some dogs have no home?': {
+    'zh-Hans': '为什么有些狗没有家？',
+    ko: '왜 어떤 개는 집이 없을까요?',
+    de: 'Warum haben manche Hunde kein Zuhause?',
+  },
+  'Maybe strays find food in bins. I am not sure.': {
+    'zh-Hans': '也许流浪动物在垃圾桶里找吃的。我不确定。',
+    ko: '떠돌이 동물은 쓰레기통에서 먹이를 찾을지도 몰라요. 잘 모르겠어요.',
+    de: 'Vielleicht finden Streuner Futter in Mülleimern. Ich bin nicht sicher.',
+  },
+  'Dogs and cats need food and water.': {
+    'zh-Hans': '狗和猫需要食物和水。',
+    ko: '개와 고양이는 먹이와 물이 필요해요.',
+    de: 'Hunde und Katzen brauchen Futter und Wasser.',
+  },
+  'I want to find out who helps stray animals.': {
+    'zh-Hans': '我想知道谁在帮助流浪动物。',
+    ko: '누가 떠돌이 동물을 돕는지 알아보고 싶어요.',
+    de: 'Ich möchte herausfinden, wer streunenden Tieren hilft.',
+  },
+  'some cats and dogs have no home': {
+    'zh-Hans': '有些猫和狗没有家',
+    ko: '어떤 고양이와 개는 집이 없어요',
+    de: 'manche Katzen und Hunde kein Zuhause haben',
+  },
+  'animals need food and water': {
+    'zh-Hans': '动物需要食物和水',
+    ko: '동물은 먹이와 물이 필요해요',
+    de: 'Tiere Futter und Wasser brauchen',
+  },
+  'some people adopt pets': {
+    'zh-Hans': '有些人会领养宠物',
+    ko: '어떤 사람들은 동물을 입양해요',
+    de: 'manche Menschen Haustiere adoptieren',
+  },
+  'why animals become strays': {
+    'zh-Hans': '动物为什么会变成流浪动物',
+    ko: '동물이 왜 떠돌이가 되는지',
+    de: 'warum Tiere zu Streunern werden',
+  },
+  'how strays stay safe': {
+    'zh-Hans': '流浪动物怎样保护自己',
+    ko: '떠돌이 동물이 어떻게 안전하게 지내는지',
+    de: 'wie Streuner sich schützen',
+  },
+  'Panda has a big idea now. His teacher calls it the central idea: “Our choices can change the lives of stray animals.”':
+    {
+      'zh-Hans':
+        '熊猫现在有了一个大概念。老师把它叫做 “central idea”：“我们的选择可以改变流浪动物的生活。”',
+      ko: '이제 판다에게 큰 생각이 생겼어요. 선생님은 이것을 “central idea”라고 불러요: “우리의 선택은 떠돌이 동물의 삶을 바꿀 수 있어요.”',
+      de: 'Panda hat jetzt eine große Idee. Seine Lehrkraft nennt sie „central idea“: „Unsere Entscheidungen können das Leben streunender Tiere verändern.“',
+    },
+  'Does it help us understand the big idea: “Our choices can change the lives of stray animals”?':
+    {
+      'zh-Hans':
+        '它能帮助我们理解这个大概念吗：“我们的选择可以改变流浪动物的生活”？',
+      ko: '“우리의 선택은 떠돌이 동물의 삶을 바꿀 수 있어요”라는 큰 생각을 이해하는 데 도움이 되나요?',
+      de: 'Hilft es uns, die große Idee zu verstehen: „Unsere Entscheidungen können das Leben streunender Tiere verändern“?',
+    },
+  'Why animals become strays': {
+    'zh-Hans': '动物为什么会变成流浪动物',
+    ko: '동물이 떠돌이가 되는 이유',
+    de: 'Warum Tiere zu Streunern werden',
+  },
+  'People’s choices can leave a pet with no home. So it fits.': {
+    'zh-Hans': '人们的选择可能让宠物失去家。所以它符合。',
+    ko: '사람들의 선택 때문에 반려동물이 집을 잃을 수 있어요. 그래서 맞아요.',
+    de: 'Durch Entscheidungen von Menschen kann ein Haustier sein Zuhause verlieren. Also passt es.',
+  },
+  'My favourite kind of dog': {
+    'zh-Hans': '我最喜欢的狗的品种',
+    ko: '내가 가장 좋아하는 개의 종류',
+    de: 'Meine liebste Hunderasse',
+  },
+  'How to draw a cat': {
+    'zh-Hans': '怎样画一只猫',
+    ko: '고양이를 그리는 방법',
+    de: 'Wie man eine Katze malt',
+  },
+  'How living on the street affects animals': {
+    'zh-Hans': '流浪生活怎样影响动物',
+    ko: '거리 생활이 동물에게 주는 영향',
+    de: 'Wie sich das Leben auf der Straße auf Tiere auswirkt',
+  },
+  'It shows how strays live. So it helps us understand the big idea.': {
+    'zh-Hans': '它说明流浪动物怎样生活，所以能帮助我们理解大概念。',
+    ko: '떠돌이 동물이 어떻게 사는지 보여 줘요. 그래서 큰 생각을 이해하는 데 도움이 돼요.',
+    de: 'Es zeigt, wie Streuner leben. So hilft es uns, die große Idee zu verstehen.',
+  },
+  'What people can do to help stray animals': {
+    'zh-Hans': '人们能做什么来帮助流浪动物',
+    ko: '사람들이 떠돌이 동물을 위해 할 수 있는 일',
+    de: 'Was Menschen tun können, um streunenden Tieren zu helfen',
+  },
+  'Panda finds a note: “A stray cat got sick in the cold.” Your teacher asks: “Which line of inquiry does this fit?”':
+    {
+      'zh-Hans':
+        '熊猫找到一条笔记：“一只流浪猫在寒冷中生病了。”老师问：“这符合哪一条 line of inquiry？”',
+      ko: '판다가 노트를 찾았어요: “떠돌이 고양이가 추위 때문에 아팠어요.” 선생님이 물어요: “이것은 어떤 line of inquiry에 맞나요?”',
+      de: 'Panda findet eine Notiz: „Eine streunende Katze wurde in der Kälte krank.“ Deine Lehrkraft fragt: „Zu welcher line of inquiry passt das?“',
+    },
+  'This cat is already a stray. What happened to it on the street?': {
+    'zh-Hans': '这只猫已经是流浪猫了。它在街上遇到了什么事？',
+    ko: '이 고양이는 이미 떠돌이예요. 거리에서 무슨 일이 있었나요?',
+    de: 'Diese Katze ist schon eine Streunerin. Was ist ihr auf der Straße passiert?',
+  },
+  'how living on the street affects animals': {
+    'zh-Hans': '流浪生活怎样影响动物',
+    ko: '거리 생활이 동물에게 어떤 영향을 주는지',
+    de: 'wie sich das Leben auf der Straße auf Tiere auswirkt',
+  },
+  'Yes, the cold street made the cat sick.': {
+    'zh-Hans': '对，寒冷的街道让猫生病了。',
+    ko: '맞아요, 추운 거리 때문에 고양이가 아팠어요.',
+    de: 'Ja, die kalte Straße hat die Katze krank gemacht.',
+  },
+  'Nobody is helping in this note. Read it again.': {
+    'zh-Hans': '这条笔记里没有人在帮忙。再读一遍。',
+    ko: '이 노트에는 돕는 사람이 없어요. 다시 읽어 보세요.',
+    de: 'In dieser Notiz hilft niemand. Lies sie noch einmal.',
+  },
+  'I like cats': {
+    'zh-Hans': '我喜欢猫',
+    ko: '내가 고양이를 좋아하기 때문이에요',
+    de: 'ich Katzen mag',
+  },
+  'Cats are great! But say how the note fits the line.': {
+    'zh-Hans': '猫很棒！但是要说明这条笔记为什么符合。',
+    ko: '고양이는 멋져요! 하지만 노트가 왜 맞는지 말해 보세요.',
+    de: 'Katzen sind toll! Aber sag, warum die Notiz dazu passt.',
+  },
+  'it shows what happened to a cat': {
+    'zh-Hans': '它说明了一只猫遇到了什么事',
+    ko: '고양이에게 일어난 일을 보여 주기 때문이에요',
+    de: 'es zeigt, was einer Katze passiert ist',
+  },
+  'Why there are strays': {
+    'zh-Hans': '为什么会有流浪动物',
+    ko: '떠돌이 동물이 생기는 이유',
+    de: 'Warum es Streuner gibt',
+  },
+  'Life on the street': {
+    'zh-Hans': '街上的生活',
+    ko: '거리에서의 생활',
+    de: 'Leben auf der Straße',
+  },
+  'Some pets get lost and cannot find home.': {
+    'zh-Hans': '有些宠物走丢了，找不到家。',
+    ko: '어떤 반려동물은 길을 잃고 집을 찾지 못해요.',
+    de: 'Manche Haustiere gehen verloren und finden nicht nach Hause.',
+  },
+  'The pet had a home before. This tells us how it became a stray.': {
+    'zh-Hans': '这只宠物以前有家。这说明了它是怎样变成流浪动物的。',
+    ko: '이 동물은 전에 집이 있었어요. 어떻게 떠돌이가 되었는지 알려 줘요.',
+    de: 'Das Tier hatte früher ein Zuhause. Das zeigt, wie es zum Streuner wurde.',
+  },
+  'Cold, wet weather can make strays sick.': {
+    'zh-Hans': '又冷又湿的天气会让流浪动物生病。',
+    ko: '춥고 비 오는 날씨 때문에 떠돌이 동물이 아플 수 있어요.',
+    de: 'Kaltes, nasses Wetter kann Streuner krank machen.',
+  },
+  'What happens to strays outside? This is about life on the street.': {
+    'zh-Hans': '流浪动物在外面会遇到什么？这是关于街上的生活。',
+    ko: '떠돌이 동물은 밖에서 어떤 일을 겪나요? 이것은 거리에서의 생활에 대한 거예요.',
+    de: 'Was passiert Streunern draußen? Hier geht es um das Leben auf der Straße.',
+  },
+  'Families can adopt a pet from a shelter.': {
+    'zh-Hans': '家庭可以从收容所领养宠物。',
+    ko: '가족이 보호소에서 동물을 입양할 수 있어요.',
+    de: 'Familien können ein Tier aus dem Tierheim adoptieren.',
+  },
+  'Adopting is something people can do.': {
+    'zh-Hans': '领养是人们可以做的事。',
+    ko: '입양은 사람들이 할 수 있는 일이에요.',
+    de: 'Adoptieren ist etwas, das Menschen tun können.',
+  },
+  'Some families move and leave a pet behind.': {
+    'zh-Hans': '有些家庭搬家时把宠物留下了。',
+    ko: '어떤 가족은 이사하면서 반려동물을 두고 가요.',
+    de: 'Manche Familien ziehen um und lassen ein Haustier zurück.',
+  },
+  'Strays cannot always find food.': {
+    'zh-Hans': '流浪动物不一定能找到食物。',
+    ko: '떠돌이 동물은 먹이를 항상 찾을 수는 없어요.',
+    de: 'Streuner finden nicht immer Futter.',
+  },
+  'What is hard for strays? This is about life on the street.': {
+    'zh-Hans': '流浪动物有什么困难？这是关于街上的生活。',
+    ko: '떠돌이 동물에게 무엇이 힘들까요? 이것은 거리에서의 생활에 대한 거예요.',
+    de: 'Was ist schwer für Streuner? Hier geht es um das Leben auf der Straße.',
+  },
+  'We can give food and blankets to a shelter.': {
+    'zh-Hans': '我们可以给收容所送食物和毯子。',
+    ko: '우리는 보호소에 먹이와 담요를 줄 수 있어요.',
+    de: 'Wir können einem Tierheim Futter und Decken geben.',
+  },
+  'Look at two notes: “Some pets get lost and cannot find home” and “Some families move and leave a pet behind.” Your teacher asks: “Why did you group these?”':
+    {
+      'zh-Hans':
+        '看这两条笔记：“有些宠物走丢了，找不到家”和“有些家庭搬家时把宠物留下了”。老师问：“你为什么把它们放在一组？”',
+      ko: '두 노트를 보세요: “어떤 반려동물은 길을 잃고 집을 찾지 못해요”와 “어떤 가족은 이사하면서 반려동물을 두고 가요.” 선생님이 물어요: “왜 이것들을 함께 묶었나요?”',
+      de: 'Schau dir zwei Notizen an: „Manche Haustiere gehen verloren und finden nicht nach Hause“ und „Manche Familien ziehen um und lassen ein Haustier zurück.“ Deine Lehrkraft fragt: „Warum hast du diese zusammengelegt?“',
+    },
+  'dogs can be big or small': {
+    'zh-Hans': '狗可以很大，也可以很小',
+    ko: '개는 클 수도 있고 작을 수도 있어요',
+    de: 'Hunde groß oder klein sein können',
+  },
+  'some strays were pets before': {
+    'zh-Hans': '有些流浪动物以前是宠物',
+    ko: '어떤 떠돌이 동물은 전에 반려동물이었어요',
+    de: 'manche Streuner früher Haustiere waren',
+  },
+  'Without a name tag, a lost pet may not get home.': {
+    'zh-Hans': '没有名牌，走丢的宠物可能回不了家。',
+    ko: '이름표가 없으면 길 잃은 반려동물이 집에 못 돌아올 수도 있어요.',
+    de: 'Ohne Namensschild kommt ein verlorenes Haustier vielleicht nicht nach Hause.',
+  },
+  'The pet is lost. This tells us how it can become a stray.': {
+    'zh-Hans': '宠物走丢了。这说明它可能怎样变成流浪动物。',
+    ko: '반려동물이 길을 잃었어요. 어떻게 떠돌이가 될 수 있는지 알려 줘요.',
+    de: 'Das Haustier ist verloren. Das zeigt, wie es zum Streuner werden kann.',
+  },
+  'Some kittens and puppies are born on the street.': {
+    'zh-Hans': '有些小猫和小狗出生在街上。',
+    ko: '어떤 새끼 고양이와 강아지는 거리에서 태어나요.',
+    de: 'Manche Kätzchen und Welpen werden auf der Straße geboren.',
+  },
+  'They never had a home. This tells us why there are more strays.': {
+    'zh-Hans': '它们从来没有家。这说明为什么流浪动物会变多。',
+    ko: '이 동물들은 집이 있었던 적이 없어요. 왜 떠돌이 동물이 늘어나는지 알려 줘요.',
+    de: 'Sie hatten nie ein Zuhause. Das zeigt, warum es mehr Streuner gibt.',
+  },
+  'Busy roads are dangerous for strays.': {
+    'zh-Hans': '车多的马路对流浪动物很危险。',
+    ko: '차가 많은 길은 떠돌이 동물에게 위험해요.',
+    de: 'Viel befahrene Straßen sind gefährlich für Streuner.',
+  },
+  'Some strays are afraid of people.': {
+    'zh-Hans': '有些流浪动物怕人。',
+    ko: '어떤 떠돌이 동물은 사람을 무서워해요.',
+    de: 'Manche Streuner haben Angst vor Menschen.',
+  },
+  'How do these strays feel? This is about life on the street.': {
+    'zh-Hans': '这些流浪动物有什么感受？这是关于街上的生活。',
+    ko: '이 떠돌이 동물은 어떤 기분일까요? 이것은 거리에서의 생활에 대한 거예요.',
+    de: 'Wie fühlen sich diese Streuner? Hier geht es um das Leben auf der Straße.',
+  },
+  'Vets can help so fewer strays are born.': {
+    'zh-Hans': '兽医可以帮忙，让出生的流浪动物变少。',
+    ko: '수의사는 떠돌이 동물이 덜 태어나도록 도울 수 있어요.',
+    de: 'Tierärzte können helfen, damit weniger Streuner geboren werden.',
+  },
+  'Vets are people who help. This is something people can do.': {
+    'zh-Hans': '兽医是帮忙的人。这是人们可以做的事。',
+    ko: '수의사는 돕는 사람이에요. 이것은 사람들이 할 수 있는 일이에요.',
+    de: 'Tierärzte sind Menschen, die helfen. Das können Menschen tun.',
+  },
+  'We can tell an adult when a stray needs help.': {
+    'zh-Hans': '流浪动物需要帮助时，我们可以告诉大人。',
+    ko: '떠돌이 동물에게 도움이 필요하면 어른에게 말할 수 있어요.',
+    de: 'Wir können einem Erwachsenen sagen, wenn ein Streuner Hilfe braucht.',
+  },
 }
 
 export const riverUiTranslations = {
@@ -1163,5 +1453,210 @@ export const riverUiTranslations = {
     'zh-Hans': '探究循环',
     ko: '탐구 순환',
     de: 'Der Forschungskreislauf',
+  },
+  'Choose Panda’s topic': {
+    'zh-Hans': '选择熊猫的主题',
+    ko: '판다의 주제를 고르세요',
+    de: 'Wähle Pandas Thema',
+  },
+  Level: {
+    'zh-Hans': '关卡',
+    ko: '단계',
+    de: 'Level',
+  },
+  'Next level': {
+    'zh-Hans': '下一关',
+    ko: '다음 단계',
+    de: 'Nächstes Level',
+  },
+  'Finish the level before this one first.': {
+    'zh-Hans': '先完成前一关。',
+    ko: '먼저 앞 단계를 끝내세요.',
+    de: 'Schaffe zuerst das Level davor.',
+  },
+  'Catch the meaning.': {
+    'zh-Hans': '抓住意思。',
+    ko: '뜻을 잡으세요.',
+    de: 'Fang die Bedeutung.',
+  },
+  'Watch out for storm clouds!': {
+    'zh-Hans': '小心乌云！',
+    ko: '먹구름을 조심하세요!',
+    de: 'Pass auf die Gewitterwolken auf!',
+  },
+  'Now find the word for each meaning.': {
+    'zh-Hans': '现在根据意思找出词语。',
+    ko: '이제 뜻에 맞는 말을 찾으세요.',
+    de: 'Finde jetzt das Wort zu jeder Bedeutung.',
+  },
+  'Put the steps in order.': {
+    'zh-Hans': '把步骤按顺序排好。',
+    ko: '단계를 순서대로 놓으세요.',
+    de: 'Bring die Schritte in die richtige Reihenfolge.',
+  },
+  'The stones move! Read what each step means.': {
+    'zh-Hans': '石头会动！读一读每一步的意思。',
+    ko: '돌이 움직여요! 각 단계의 뜻을 읽어 보세요.',
+    de: 'Die Steine bewegen sich! Lies, was jeder Schritt bedeutet.',
+  },
+  'What comes before? What comes after?': {
+    'zh-Hans': '前一步是什么？后一步是什么？',
+    ko: '바로 앞은 무엇일까요? 바로 뒤는 무엇일까요?',
+    de: 'Was kommt davor? Was kommt danach?',
+  },
+  'Gulp three notes for each line.': {
+    'zh-Hans': '每条线索吸三条笔记。',
+    ko: '각 주제마다 노트를 세 개씩 삼키세요.',
+    de: 'Schluck drei Notizen für jedes Thema.',
+  },
+  'The notes are faster. Gulp four each time.': {
+    'zh-Hans': '笔记更快了。每次吸四条。',
+    ko: '노트가 더 빨라요. 네 개씩 삼키세요.',
+    de: 'Die Notizen sind schneller. Schluck jedes Mal vier.',
+  },
+  'Surprise! Gulp every note except one kind.': {
+    'zh-Hans': '惊喜！除了一种以外，其他笔记都吸进来。',
+    ko: '깜짝 놀랄걸요! 한 종류만 빼고 모두 삼키세요.',
+    de: 'Überraschung! Schluck alle Notizen außer einer Sorte.',
+  },
+  'Fill the rows.': {
+    'zh-Hans': '把每一行填满。',
+    ko: '줄을 채우세요.',
+    de: 'Fülle die Reihen.',
+  },
+  'It starts with stones, and notes fall faster.': {
+    'zh-Hans': '一开始就有石头，笔记也掉得更快。',
+    ko: '돌이 있는 채로 시작하고, 노트가 더 빨리 떨어져요.',
+    de: 'Es liegen schon Steine da, und die Notizen fallen schneller.',
+  },
+  'The columns swap places!': {
+    'zh-Hans': '各列会交换位置！',
+    ko: '칸이 자리를 바꿔요!',
+    de: 'Die Spalten tauschen die Plätze!',
+  },
+  'What do we call this?': {
+    'zh-Hans': '这叫什么？',
+    ko: '이것을 뭐라고 부를까요?',
+    de: 'Wie nennen wir das?',
+  },
+  'What comes after this?': {
+    'zh-Hans': '这一步之后是什么？',
+    ko: '이것 다음은 무엇일까요?',
+    de: 'Was kommt danach?',
+  },
+  'What comes before this?': {
+    'zh-Hans': '这一步之前是什么？',
+    ko: '이것 바로 앞은 무엇일까요?',
+    de: 'Was kommt davor?',
+  },
+  'Gulp every note except': {
+    'zh-Hans': '除了这个，其他都吸进来',
+    ko: '이것만 빼고 모두 삼키세요',
+    de: 'Schluck jede Notiz außer',
+  },
+  'Panda’s costumes': {
+    'zh-Hans': '熊猫的服装',
+    ko: '판다의 옷장',
+    de: 'Pandas Kostüme',
+  },
+  'Play to earn costumes. Panda wears them everywhere!': {
+    'zh-Hans': '玩游戏来赢得服装。熊猫到哪里都会穿着！',
+    ko: '게임을 하고 옷을 모으세요. 판다가 어디서나 입어요!',
+    de: 'Spiele, um Kostüme zu gewinnen. Panda trägt sie überall!',
+  },
+  'New costume!': {
+    'zh-Hans': '新服装！',
+    ko: '새 옷!',
+    de: 'Neues Kostüm!',
+  },
+  'Wear it': {
+    'zh-Hans': '穿上',
+    ko: '입기',
+    de: 'Anziehen',
+  },
+  'Wearing it': {
+    'zh-Hans': '正在穿',
+    ko: '입고 있어요',
+    de: 'Trägt er gerade',
+  },
+  Explorer: {
+    'zh-Hans': '探险家',
+    ko: '탐험가',
+    de: 'Entdecker',
+  },
+  Detective: {
+    'zh-Hans': '侦探',
+    ko: '탐정',
+    de: 'Detektiv',
+  },
+  Scientist: {
+    'zh-Hans': '科学家',
+    ko: '과학자',
+    de: 'Wissenschaftler',
+  },
+  'Super Panda': {
+    'zh-Hans': '超级熊猫',
+    ko: '슈퍼 판다',
+    de: 'Super-Panda',
+  },
+  'PYPx Star': {
+    'zh-Hans': 'PYPx 之星',
+    ko: 'PYPx 스타',
+    de: 'PYPx-Star',
+  },
+  'Ocean Diver': {
+    'zh-Hans': '海洋潜水员',
+    ko: '바다 잠수부',
+    de: 'Meerestaucher',
+  },
+  'Animal Vet': {
+    'zh-Hans': '动物医生',
+    ko: '동물 의사',
+    de: 'Tierarzt',
+  },
+  Teacher: {
+    'zh-Hans': '老师',
+    ko: '선생님',
+    de: 'Lehrkraft',
+  },
+  'Panda starts with this one.': {
+    'zh-Hans': '熊猫一开始就有这一件。',
+    ko: '판다가 처음부터 입는 옷이에요.',
+    de: 'Damit fängt Panda an.',
+  },
+  'Win 3 stars in the games.': {
+    'zh-Hans': '在游戏中赢得 3 颗星。',
+    ko: '게임에서 별 3개를 모으세요.',
+    de: 'Gewinne 3 Sterne in den Spielen.',
+  },
+  'Win 8 stars in the games.': {
+    'zh-Hans': '在游戏中赢得 8 颗星。',
+    ko: '게임에서 별 8개를 모으세요.',
+    de: 'Gewinne 8 Sterne in den Spielen.',
+  },
+  'Win 16 stars in the games.': {
+    'zh-Hans': '在游戏中赢得 16 颗星。',
+    ko: '게임에서 별 16개를 모으세요.',
+    de: 'Gewinne 16 Sterne in den Spielen.',
+  },
+  'Win 28 stars in the games.': {
+    'zh-Hans': '在游戏中赢得 28 颗星。',
+    ko: '게임에서 별 28개를 모으세요.',
+    de: 'Gewinne 28 Sterne in den Spielen.',
+  },
+  'Finish the three stops for The ocean.': {
+    'zh-Hans': '完成“海洋”主题的三个站点。',
+    ko: '“바다” 주제의 정거장 세 곳을 끝내세요.',
+    de: 'Schaffe die drei Stationen zum Thema „Das Meer“.',
+  },
+  'Finish the three stops for Stray animals.': {
+    'zh-Hans': '完成“流浪动物”主题的三个站点。',
+    ko: '“떠돌이 동물” 주제의 정거장 세 곳을 끝내세요.',
+    de: 'Schaffe die drei Stationen zum Thema „Streunende Tiere“.',
+  },
+  'Get every word right the first time in “What did my teacher mean?”': {
+    'zh-Hans': '在“老师是什么意思？”中，每个词都一次答对。',
+    ko: '“선생님 말씀은 무슨 뜻일까요?”에서 모든 말을 한 번에 맞히세요.',
+    de: 'Versteh bei „Was hat meine Lehrkraft gemeint?“ jedes Wort beim ersten Mal.',
   },
 } satisfies Translations
