@@ -1,10 +1,11 @@
+import { SpeakerIcon } from '../river/icons'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { riverContent } from '../../content/river'
 import type { RiverOption } from '../../content/schemas/river'
-import { Confetti } from '../../lib/Confetti'
 import { playEffect } from '../../lib/music'
 import { NextAdventureButton } from '../journey/NextAdventure'
+import { WinScene } from '../games/WinScene'
 import { NewCostumes } from '../costumes/NewCostumes'
 import { speak, stopSpeaking } from '../../lib/speech'
 import {
@@ -104,7 +105,7 @@ function Round({ isLast, onDone, round }: RoundProps) {
                 <HomeText text="Listen to your teacher" />
               </span>
             )}
-            <span aria-hidden="true">🔊</span>
+            <SpeakerIcon />
           </button>
           {showWords || solved ? null : (
             <button
@@ -158,8 +159,7 @@ function Results({
 
   return (
     <div className={styles.win}>
-      <Confetti />
-      <Panda mood="happy" />
+      <WinScene world="river" />
       <StepHeading>You are ready for your teacher!</StepHeading>
       <p className={styles.winMeaning}>
         {challengeWords.length - practise.length} / {challengeWords.length}{' '}

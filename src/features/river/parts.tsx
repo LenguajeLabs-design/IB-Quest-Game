@@ -1,3 +1,4 @@
+import { SpeakerIcon } from '../river/icons'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { homeLanguages } from '../../content/homeLanguages'
@@ -49,7 +50,7 @@ export function SpeakButton({
         type="button"
         onClick={() => speak(text)}
       >
-        <span aria-hidden="true">🔊</span>
+        <SpeakerIcon />
       </button>
       {language && line ? (
         <button
@@ -89,10 +90,13 @@ export function LanguagePicker() {
 /** The same background, top bar and card shape for every part of the game. */
 export function Page({
   art = 'river',
+  candy = false,
   children,
   wide = false,
 }: {
   art?: Art
+  /** A lavender and pink sky, for the games. */
+  candy?: boolean
   children: ReactNode
   /** Pages with the bottom menu are wide. Pages for playing are not. */
   wide?: boolean
@@ -105,9 +109,11 @@ export function Page({
     >
       <div
         aria-hidden="true"
-        className={styles.backdrop}
+        className={`${styles.backdrop} ${candy ? styles.candy : ''}`}
         style={{
-          backgroundImage: `linear-gradient(rgb(8 38 92 / 62%), rgb(7 28 75 / 86%)), url(${artUrl(art)})`,
+          backgroundImage: candy
+            ? undefined
+            : `linear-gradient(rgb(8 38 92 / 62%), rgb(7 28 75 / 86%)), url(${artUrl(art)})`,
         }}
       />
       {wide ? <div className={styles.riverInner}>{children}</div> : children}

@@ -1,4 +1,6 @@
-import { drawPanda, drawPhoto, drawSparks, roundBox, sky, textBox } from './art'
+import { drawPanda, drawPhoto, drawSparks, roundBox, textBox } from './art'
+import { bubble, paperCard } from './paper'
+import { drawWorld } from './scenery'
 import { riverContent } from '../../content/river'
 import { clamp, Game, type GameInput, type Level, type Paint } from './Game'
 import { getNotes, shuffle, type Line, type Note } from './notes'
@@ -201,20 +203,11 @@ export class NoteGulp extends Game {
   draw(paint: Paint) {
     const { calm, ctx } = paint
     const { height, width } = this
-    if (this.river.topic.id === 'ocean')
-      sky(ctx, width, height, '#1c86b8', '#0b3f73')
-    else sky(ctx, width, height, '#7a86c9', '#2e3f7d')
-    ctx.globalAlpha = 0.42
-    drawPhoto(ctx, paint.photo(this.river.topic.photo), 0, 0, width, height)
-    ctx.globalAlpha = 1
-    ctx.strokeStyle = 'rgb(255 255 255 / 45%)'
-    ctx.lineWidth = 2
+    drawWorld(ctx, this.river.topic.id === 'ocean' ? 'reef' : 'rooftops', width)
     for (let index = 0; index < 14; index += 1) {
       const rise = calm ? 0 : this.time * (22 + (index % 4) * 9)
       const y = height - ((index * 71 + rise) % (height + 30))
-      ctx.beginPath()
-      ctx.arc((index * 131) % width, y, 4 + (index % 4) * 2, 0, Math.PI * 2)
-      ctx.stroke()
+      bubble(ctx, (index * 131) % width, y, 4 + (index % 4) * 3)
     }
 
     const mouthX = this.pandaX + 30
@@ -249,21 +242,24 @@ export class NoteGulp extends Game {
       ctx.scale(size, size)
       const left = -this.cardWidth / 2
       const photoWidth = this.cardWidth * 0.36
-      roundBox(ctx, left, -69, this.cardWidth, cardHeight, 16, '#fff3b8')
+      paperCard(ctx, left, -69, this.cardWidth, cardHeight, '#fff3cf', {
+        lift: 8,
+        tape: '#ff9d7a',
+      })
       drawPhoto(
         ctx,
         paint.photo(note.photo),
-        left + 6,
-        -63,
+        left + 12,
+        -56,
         photoWidth,
-        cardHeight - 12,
-        12,
+        cardHeight - 26,
+        3,
       )
       textBox(paint, note.text, {
-        x: left + photoWidth + 14,
-        y: -63,
-        width: this.cardWidth - photoWidth - 24,
-        height: cardHeight - 12,
+        x: left + photoWidth + 20,
+        y: -56,
+        width: this.cardWidth - photoWidth - 32,
+        height: cardHeight - 24,
         size: 23,
       })
       ctx.restore()
@@ -281,15 +277,9 @@ export class NoteGulp extends Game {
       mood: this.oops > 0 ? 'oops' : 'happy',
       mouth: this.breathing ? 1 : this.oops > 0 ? 0.7 : 0,
     })
-    ctx.fillStyle = 'rgb(210 245 255 / 14%)'
-    ctx.strokeStyle = 'rgb(255 255 255 / 75%)'
-    ctx.lineWidth = 3
-    ctx.beginPath()
-    ctx.arc(this.pandaX + 1, this.y - 20 * round, 39 * round, 0, Math.PI * 2)
-    ctx.fill()
-    ctx.stroke()
+    bubble(ctx, this.pandaX + 1, this.y - 20 * round, 41 * round)
 
-    roundBox(ctx, 12, 12, 30 + this.needed * 26, 36, 18, 'rgb(7 28 75 / 72%)')
+    roundBox(ctx, 12, 12, 30 + this.needed * 26, 36, 18, 'rgb(62 48 150 / 85%)')
     for (let index = 0; index < this.needed; index += 1) {
       ctx.fillStyle =
         index < this.eaten.length ? '#ffd43d' : 'rgb(255 255 255 / 35%)'

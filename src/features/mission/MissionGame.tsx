@@ -3,10 +3,9 @@ import { useParams } from 'react-router-dom'
 import { PlaceholderPage } from '../../app/PlaceholderPage'
 import { contentRegistry, getContentCopy } from '../../content/registry'
 import type { MissionStep } from '../../content/schemas/mission'
-import { Confetti } from '../../lib/Confetti'
 import { playEffect } from '../../lib/music'
+import { WinScene } from '../games/WinScene'
 import { NewCostumes } from '../costumes/NewCostumes'
-import { Stars } from '../games/GameList'
 import { saveStars } from '../games/gameStars'
 import { NextAdventureButton } from '../journey/NextAdventure'
 import quest from '../quest/Quest.module.css'
@@ -14,7 +13,6 @@ import {
   Feedback,
   HomeText,
   Page,
-  Panda,
   SpeakButton,
   StepHeading,
   TopBar,
@@ -227,12 +225,8 @@ function RewardStep({ stars, step }: { stars: number; step: MissionStep }) {
   const body = getContentCopy(step.bodyKey)
   return (
     <div className={river.win}>
-      <Confetti />
-      <Panda mood="happy" />
+      <WinScene stars={stars} world="sky" />
       <StepHeading>Mission complete!</StepHeading>
-      <p className={quest.bigStars}>
-        <Stars count={stars} />
-      </p>
       <NewCostumes />
       <h2 className={quest.stampName}>
         <span aria-hidden="true">🏅 </span>

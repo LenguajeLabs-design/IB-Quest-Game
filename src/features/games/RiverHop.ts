@@ -1,13 +1,5 @@
-import {
-  cloud,
-  drawPanda,
-  drawSparks,
-  hills,
-  leaf,
-  roundBox,
-  sky,
-  textBox,
-} from './art'
+import { drawPanda, drawSparks, leaf, textBox } from './art'
+import { drawKoi, drawStone, drawWater, drawWorld } from './scenery'
 import { ease, Game, mix, type GameInput, type Level, type Paint } from './Game'
 import { cycle, shuffle, type ChallengeWord } from './notes'
 
@@ -231,36 +223,25 @@ export class RiverHop extends Game {
         (this.stoneBox(this.landed).middle - this.startX)
       : 0
     const travel = calm ? 0 : this.travelled + slide
-    sky(ctx, width, height, '#7fd0f5', '#f3fbe4')
-    cloud(ctx, width * 0.25, 58, 1)
-    cloud(ctx, width * 0.75, 92, 1.3)
-    hills(ctx, width, 300, 130, travel * 0.15, '#9ed8b0')
-    hills(ctx, width, 330, 90, travel * 0.3 + 200, '#5cb685')
-
+    drawWorld(ctx, 'river', width, { travel })
     const water = 352
-    ctx.fillStyle = '#2b93c9'
-    ctx.fillRect(0, water, width, height - water)
-
-    ctx.strokeStyle = 'rgb(255 255 255 / 45%)'
-    ctx.lineWidth = 4
-    for (let index = 0; index < 9; index += 1) {
-      const x =
-        ((((index * 143 - travel + this.time * (calm ? 0 : 14)) %
-          (width + 90)) +
-          width +
-          90) %
-          (width + 90)) -
-        60
-      const y = water + 18 + ((index * 47) % 120)
-      ctx.beginPath()
-      ctx.moveTo(x, y)
-      ctx.quadraticCurveTo(x + 18, y - 8, x + 36, y)
-      ctx.stroke()
+    drawWater(ctx, width, water, travel, calm ? 0 : this.time)
+    for (let index = 0; index < 3; index += 1) {
+      const swim = calm ? 0 : this.time * (26 + index * 9)
+      const span = width + 160
+      const x = (((index * 370 + swim - travel) % span) + span) % span
+      drawKoi(
+        ctx,
+        x - 80,
+        412 + index * 30,
+        calm ? 0 : Math.sin(this.time * 5 + index * 2),
+        index === 1,
+      )
     }
 
     // The stone Panda is standing on
     const startX = this.startX - slide
-    this.drawRock(ctx, startX, width < 620 ? 54 : 74, height - TOP, '#8b9aa5')
+    drawStone(ctx, startX, TOP, width < 620 ? 54 : 78, height - TOP, false)
 
     const show = this.shownAs
     this.stones.forEach(({ hidden, step }, index) => {
@@ -276,21 +257,12 @@ export class RiverHop extends Game {
       const x = middle - slide
       ctx.save()
       ctx.translate(0, sinking)
-      this.drawRock(ctx, x, stoneWidth, height - TOP, '#76858f')
-      roundBox(
-        ctx,
-        x - stoneWidth / 2 + 7,
-        TOP + 24,
-        stoneWidth - 14,
-        height - TOP - 34,
-        12,
-        '#fffdf4',
-      )
+      drawStone(ctx, x, TOP, stoneWidth, height - TOP, true)
       textBox(paint, step[show], {
-        x: x - stoneWidth / 2 + 10,
-        y: TOP + 28,
-        width: stoneWidth - 20,
-        height: height - TOP - 42,
+        x: x - stoneWidth / 2 + 14,
+        y: TOP + 32,
+        width: stoneWidth - 36,
+        height: height - TOP - 46,
         size: show === 'word' ? 28 : 23,
       })
       ctx.restore()
@@ -306,8 +278,8 @@ export class RiverHop extends Game {
       const { aimX } = this
       ctx.setLineDash([3, 11])
       ctx.lineCap = 'round'
-      ctx.strokeStyle = '#102c50'
-      ctx.lineWidth = 5
+      ctx.strokeStyle = '#fffbe8'
+      ctx.lineWidth = 6
       ctx.beginPath()
       ctx.moveTo(x + 20, y - 24)
       ctx.quadraticCurveTo((x + aimX) / 2, 40, aimX, TOP - 34)
@@ -344,17 +316,7 @@ export class RiverHop extends Game {
       mood: this.phase === 'splash' ? 'oops' : 'happy',
     })
     ctx.restore()
+    drawWorld(ctx, 'river', width, { front: true })
     drawSparks(paint, this.sparks)
-  }
-
-  private drawRock(
-    ctx: CanvasRenderingContext2D,
-    x: number,
-    width: number,
-    height: number,
-    color: string,
-  ) {
-    roundBox(ctx, x - width / 2, TOP, width, height + 30, 20, color)
-    roundBox(ctx, x - width / 2 - 3, TOP - 5, width + 6, 24, 12, '#63b34d')
   }
 }

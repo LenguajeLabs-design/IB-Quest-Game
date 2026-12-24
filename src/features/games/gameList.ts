@@ -1,7 +1,9 @@
 import type { RiverContent } from '../../content/schemas/river'
 import { getSkyWords, type WordSetId } from '../words/wordSets'
+import type { Act } from './Diorama'
 import type { Game, Level } from './Game'
 import { NoteGulp } from './NoteGulp'
+import type { World } from './scenery'
 import { RiverHop } from './RiverHop'
 import { SkyPanda } from './SkyPanda'
 import { TumblingNotes } from './TumblingNotes'
@@ -10,12 +12,16 @@ type GameInfo = {
   /** The child can choose which words to play with. */
   hasWordSets?: boolean
   create: (level: Level, river: RiverContent, words: WordSetId) => Game
+  /** What Panda does in the picture of this game. */
+  act: Act
   goal: string
   how: string
+  /** For its stamp in the passport. */
   icon: string
   id: string
   keys: string
   name: string
+  world: World
   /** What is new in each level. */
   twists: Record<Level, string>
 }
@@ -23,8 +29,10 @@ type GameInfo = {
 export const games: GameInfo[] = [
   {
     id: 'sky-panda',
-    name: 'Sky Panda',
     icon: '🪁',
+    name: 'Sky Panda',
+    act: 'fly',
+    world: 'sky',
     goal: 'Fly to what your teacher means.',
     how: 'Hold to fly up. Let go to float down.',
     keys: 'Space',
@@ -38,8 +46,10 @@ export const games: GameInfo[] = [
   },
   {
     id: 'river-hop',
-    name: 'River Hop',
     icon: '🍃',
+    name: 'River Hop',
+    act: 'hop',
+    world: 'river',
     goal: 'Hop along the steps of inquiry in the right order.',
     how: 'Hold to move the leaf. Let go to hop to it.',
     keys: 'Space',
@@ -52,8 +62,10 @@ export const games: GameInfo[] = [
   },
   {
     id: 'note-gulp',
-    name: 'Note Gulp',
     icon: '🫧',
+    name: 'Note Gulp',
+    act: 'gulp',
+    world: 'reef',
     goal: 'Gulp only the notes that fit the line of inquiry.',
     how: 'Hold and slide to move Panda. He breathes in while you hold.',
     keys: '↑ ↓ + Space',
@@ -66,8 +78,10 @@ export const games: GameInfo[] = [
   },
   {
     id: 'tumbling-notes',
-    name: 'Tumbling Notes',
     icon: '🧱',
+    name: 'Tumbling Notes',
+    act: 'sort',
+    world: 'lanterns',
     goal: 'Sort each falling note before it lands.',
     how: 'Tap a column to move the note. Tap it again to drop it.',
     keys: '← → ↓',

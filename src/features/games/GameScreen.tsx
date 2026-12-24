@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { PlaceholderPage } from '../../app/PlaceholderPage'
-import { Confetti } from '../../lib/Confetti'
 import { playEffect } from '../../lib/music'
 import { speak, stopSpeaking } from '../../lib/speech'
 import { joinHome } from '../river/homeSentence'
@@ -9,7 +8,6 @@ import {
   Feedback,
   HomeText,
   Page,
-  Panda,
   SpeakButton,
   StepHeading,
   TopBar,
@@ -25,6 +23,11 @@ import { games } from './gameList'
 import { Stars } from './GameList'
 import styles from './Games.module.css'
 import { loadStars, saveStars, starKey } from './gameStars'
+import { Diorama } from './Diorama'
+import { WinScene } from './WinScene'
+import { keepSprites } from './paper'
+import type { World } from './scenery'
+import { LockIcon } from '../river/icons'
 import { GameStage } from './GameStage'
 
 const NORMAL_SPEED = 1
@@ -173,7 +176,9 @@ function Finished({
   game,
   onNext,
   onReplay,
+  world,
 }: {
+  world: World
   game: Game
   /** Missing after the last level. */
   onNext: (() => void) | undefined
@@ -185,12 +190,8 @@ function Finished({
   const { translate } = useHomeLanguage()
   return (
     <div className={river.win}>
-      <Confetti />
-      <Panda mood="happy" />
+      <WinScene stars={game.stars} world={world} />
       <StepHeading>You did it!</StepHeading>
-      <p className={styles.bigStars}>
-        <Stars count={game.stars} />
-      </p>
       <NewCostumes />
       <p>
         {message}
@@ -247,6 +248,11 @@ function GameRoom({ info }: { info: (typeof games)[number] }) {
   const [slower, setSlower] = useState(false)
   const [stars, setStars] = useState(loadStars)
   const content = useRiver()
+  const costume = useCostume()
+  const world =
+    info.world === 'reef' && content.topic.id !== 'ocean'
+      ? 'rooftops'
+      : info.world
   const [search, setSearch] = useSearchParams()
   const wordSet =
     wordSets.find(({ id }) => id === search.get('words'))?.id ?? 'river'
@@ -260,6 +266,7 @@ function GameRoom({ info }: { info: (typeof games)[number] }) {
   const nextLevel = levels.find((option) => option === level + 1)
 
   function start(chosen = level) {
+    keepSprites(world)
     setLevel(chosen)
     setGame(info.create(chosen, content, wordSet))
     setFinished(false)
@@ -276,7 +283,7 @@ function GameRoom({ info }: { info: (typeof games)[number] }) {
   const playing = game && !finished
 
   return (
-    <Page>
+    <Page candy>
       <TopBar
         back="/games"
         backLabel="Games"
@@ -295,28 +302,32 @@ function GameRoom({ info }: { info: (typeof games)[number] }) {
         ) : game ? (
           <Finished
             game={game}
+            world={world}
             onNext={nextLevel ? () => start(nextLevel) : undefined}
             onReplay={() => start()}
           />
         ) : (
           <div className={river.win}>
-            <span aria-hidden="true" className={styles.introIcon}>
-              {info.icon}
-            </span>
+            <Diorama
+              act={info.act}
+              className={styles.introScene}
+              costume={costume}
+              ground="#fffaf3"
+              world={world}
+            />
             <StepHeading>{info.name}</StepHeading>
             <p className={river.winMeaning}>
               {info.goal}
               <HomeText text={info.goal} />
             </p>
             <div className={styles.how}>
-              <span aria-hidden="true">👆</span>
               <p>
                 {info.how}
                 <HomeText text={info.how} />
               </p>
               <SpeakButton label="Hear how to play" text={info.how} />
             </div>
-            <p className={styles.keys}>⌨️ {info.keys}</p>
+            <p className={styles.keys}>Keyboard: {info.keys}</p>
             {info.hasWordSets ? (
               <div
                 aria-label="Choose your words"
@@ -327,17 +338,14 @@ function GameRoom({ info }: { info: (typeof games)[number] }) {
                   Choose your words
                   <HomeText text="Choose your words" />
                 </strong>
-                {wordSets.map(({ icon, id, wordsName }) => (
+                {wordSets.map(({ id, wordsName }) => (
                   <button
                     aria-pressed={id === wordSet}
                     key={id}
                     type="button"
                     onClick={() => setSearch({ words: id }, { replace: true })}
                   >
-                    <span>
-                      <span aria-hidden="true">{icon} </span>
-                      {wordsName}
-                    </span>
+                    <span>{wordsName}</span>
                     <HomeText text={wordsName} />
                   </button>
                 ))}
@@ -354,7 +362,7 @@ function GameRoom({ info }: { info: (typeof games)[number] }) {
                 >
                   <strong>
                     <span aria-hidden="true">
-                      {isOpen(option) ? '' : '🔒 '}
+                      {isOpen(option) ? null : <LockIcon />}
                     </span>
                     Level {option}
                   </strong>
@@ -382,7 +390,7 @@ function GameRoom({ info }: { info: (typeof games)[number] }) {
                 onClick={() => setSlower(!slower)}
               >
                 <span>
-                  <span aria-hidden="true">{slower ? '✓ ' : '🐢 '}</span>
+                  <span aria-hidden="true">{slower ? '✓ ' : ''}</span>
                   Slower
                 </span>
                 <HomeText text="Slower" />
