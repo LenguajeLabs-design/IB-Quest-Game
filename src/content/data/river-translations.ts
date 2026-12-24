@@ -1184,6 +1184,11 @@ export const riverUiTranslations = {
     ko: '앞으로 듣게 될 다른 말',
     de: 'Weitere Wörter, die du hören wirst',
   },
+  'Your teacher asks': {
+    'zh-Hans': '老师问',
+    ko: '선생님이 물어요',
+    de: 'Deine Lehrkraft fragt',
+  },
   'Your teacher says': {
     'zh-Hans': '老师说',
     ko: '선생님 말씀',

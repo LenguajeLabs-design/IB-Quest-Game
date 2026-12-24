@@ -260,14 +260,21 @@ export function StreamPicture({ found }: { found: number }) {
 export function StepHeading({
   children,
   homeOf = children,
+  small = false,
 }: {
   children: string
   homeOf?: string
+  /** For steps where a question below matters more than the title. */
+  small?: boolean
 }) {
   const ref = useRef<HTMLHeadingElement>(null)
   useEffect(() => ref.current?.focus(), [])
   return (
-    <h1 className={styles.stepHeading} ref={ref} tabIndex={-1}>
+    <h1
+      className={`${styles.stepHeading} ${small ? (styles.smallHeading ?? '') : ''}`}
+      ref={ref}
+      tabIndex={-1}
+    >
       {children}
       <HomeText text={homeOf} />
     </h1>
