@@ -1,9 +1,10 @@
+import { SpeakerIcon } from '../river/icons'
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import type { RiverOption, RiverStopContent } from '../../content/schemas/river'
-import { Confetti } from '../../lib/Confetti'
 import { playEffect } from '../../lib/music'
 import { speak, stopSpeaking } from '../../lib/speech'
+import { WinScene } from '../games/WinScene'
 import { NewCostumes } from '../costumes/NewCostumes'
 import {
   DisplayBoard,
@@ -60,7 +61,7 @@ function HearStep({ onNext, stop }: StepProps) {
               “{hear.teacherSays}”
               <HomeText text={hear.teacherSays} />
             </span>
-            <span aria-hidden="true">🔊</span>
+            <SpeakerIcon />
           </button>
         </div>
       </div>
@@ -298,8 +299,7 @@ function WinStep({
 
   return (
     <div className={styles.win}>
-      <Confetti />
-      <Panda mood="happy" />
+      <WinScene world="river" />
       <StepHeading homeOf={stop.word}>{`You know “${stop.word}”!`}</StepHeading>
       <p className={styles.winMeaning}>
         {stop.meaning}{' '}

@@ -6,7 +6,7 @@ import { loadStars } from './gameStars'
 export function Arcade() {
   const [stars] = useState(loadStars)
   return (
-    <Page wide>
+    <Page candy wide>
       <PandaHeader
         text="Four games. Three levels each. Win stars and new costumes!"
         title="Panda’s Arcade"

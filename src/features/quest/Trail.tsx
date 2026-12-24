@@ -7,13 +7,12 @@ import type {
   PlaceTrail,
   PlaceWord,
 } from '../../content/schemas/places'
-import { Confetti } from '../../lib/Confetti'
 import { playEffect } from '../../lib/music'
 import { speak, stopSpeaking } from '../../lib/speech'
+import { WinScene } from '../games/WinScene'
 import { NewCostumes } from '../costumes/NewCostumes'
 import { PandaPicture } from '../costumes/PandaPicture'
 import { useCostume } from '../costumes/useCostume'
-import { Stars } from '../games/GameList'
 import { saveStars } from '../games/gameStars'
 import { NextAdventureButton } from '../journey/NextAdventure'
 import { shuffle } from '../river/challengeRounds'
@@ -23,7 +22,6 @@ import {
   Feedback,
   HomeText,
   Page,
-  Panda,
   SpeakButton,
   StepHeading,
   TopBar,
@@ -236,12 +234,11 @@ function Win({
     : 'You got everything right!'
   return (
     <div className={river.win}>
-      <Confetti />
-      <Panda mood="happy" />
+      <WinScene
+        stars={stars}
+        world={place.id === 'peaks' ? 'sky' : 'lanterns'}
+      />
       <StepHeading>You found every word!</StepHeading>
-      <p className={styles.bigStars}>
-        <Stars count={stars} />
-      </p>
       <NewCostumes />
       <p>
         {message}

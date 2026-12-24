@@ -100,7 +100,6 @@ a {
 
 @keyframes arrive {
   from {
-    opacity: 0;
     translate: 0 0.6rem;
   }
 }

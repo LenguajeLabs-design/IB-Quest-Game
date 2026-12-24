@@ -1,3 +1,4 @@
+import { SpeakerIcon } from '../river/icons'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { places } from '../../content/places'
@@ -112,7 +113,7 @@ export function HomePage() {
               speak(`Your next adventure is ${next.title}. ${next.text}`)
             }
           >
-            🔊
+            <SpeakerIcon />
           </button>
           <Link
             to={next.path}

@@ -2,27 +2,42 @@ import { Link } from 'react-router-dom'
 import { HomeText } from '../river/parts'
 import { PandaPicture } from '../costumes/PandaPicture'
 import { newCostumes, useCostume } from '../costumes/useCostume'
+import { StarIcon } from '../river/icons'
+import { Diorama } from './Diorama'
+import type { World } from './scenery'
 import { levels } from './Game'
 import { gameTotal } from './gameStars'
 import { games } from './gameList'
 import styles from './Games.module.css'
+
+const grounds: Record<World, string> = {
+  lanterns: '#5a35a8',
+  reef: '#4a3db3',
+  river: '#14705c',
+  rooftops: '#6a45ae',
+  sky: '#7a47bd',
+}
 
 export function GameList({ stars }: { stars: Record<string, number> }) {
   const costume = useCostume()
   const hasNew = newCostumes().length > 0
   return (
     <section className={styles.games} aria-labelledby="games-title">
-      <h2 id="games-title">
+      <h2 className="sr-only" id="games-title">
         Games to help you remember
-        <HomeText text="Games to help you remember" />
       </h2>
       <ul>
-        {games.map(({ goal, icon, id, name }) => (
+        {games.map(({ act, goal, id, name, world }) => (
           <li key={id}>
-            <Link to={`/games/${id}`}>
-              <span aria-hidden="true" className={styles.gameIcon}>
-                {icon}
-              </span>
+            <Link style={{ background: grounds[world] }} to={`/games/${id}`}>
+              <Diorama
+                act={act}
+                className={styles.poster}
+                costume={costume}
+                ground={grounds[world]}
+                still
+                world={world}
+              />
               <strong>
                 {name}
                 <HomeText text={name} />
@@ -36,7 +51,7 @@ export function GameList({ stars }: { stars: Record<string, number> }) {
                   aria-label={`${gameTotal(stars, id)} of ${levels.length * 3} stars`}
                   role="img"
                 >
-                  ★ {gameTotal(stars, id)} / {levels.length * 3}
+                  <StarIcon /> {gameTotal(stars, id)} / {levels.length * 3}
                 </span>
               </span>
             </Link>
@@ -71,8 +86,11 @@ export function Stars({ count }: { count: number }) {
       className={styles.gameStars}
       role="img"
     >
-      {'★'.repeat(count)}
-      {'☆'.repeat(3 - count)}
+      {[1, 2, 3].map((place) => (
+        <span className={place > count ? styles.noStar : ''} key={place}>
+          <StarIcon />
+        </span>
+      ))}
     </span>
   )
 }

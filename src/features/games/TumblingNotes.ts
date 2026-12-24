@@ -1,4 +1,6 @@
-import { drawPanda, drawPhoto, drawSparks, roundBox, sky, textBox } from './art'
+import { drawPanda, drawPhoto, drawSparks, roundBox, textBox } from './art'
+import { blob, cut, getSprite, paperCard, stamp } from './paper'
+import { drawWorld } from './scenery'
 import { riverContent } from '../../content/river'
 import {
   clamp,
@@ -180,7 +182,7 @@ export class TumblingNotes extends Game {
   draw(paint: Paint) {
     const { ctx } = paint
     const { columnWidth, floor, height, width } = this
-    sky(ctx, width, height, '#12386e', '#1b6f95')
+    drawWorld(ctx, 'lanterns', width)
     this.lines.forEach((line, index) => {
       const x = this.columnX(index)
       roundBox(
@@ -191,17 +193,17 @@ export class TumblingNotes extends Game {
         height - 12,
         18,
         index === this.column
-          ? 'rgb(255 255 255 / 24%)'
-          : 'rgb(255 255 255 / 9%)',
+          ? 'rgb(255 236 200 / 32%)'
+          : 'rgb(58 30 130 / 40%)',
       )
-      roundBox(
+      paperCard(
         ctx,
         x + 5,
         floor,
         columnWidth - 10,
         LABEL_HEIGHT - 6,
-        14,
-        { causes: '#ffd43d', effects: '#8fe3d6' }[line.id] ?? '#ffb59e',
+        { causes: '#ffe06b', effects: '#92ebd2' }[line.id] ?? '#ffb3cf',
+        { seed: index + 1 },
       )
       textBox(paint, line.label, {
         x: x + 11,
@@ -217,37 +219,26 @@ export class TumblingNotes extends Game {
         const x = this.columnX(index) + 10
         const y = floor - (row + 1) * BLOCK_HEIGHT + 3
         if (block.note) {
-          roundBox(ctx, x, y, columnWidth - 20, 52, 10, '#fffdf4')
+          paperCard(ctx, x, y, columnWidth - 20, 52, '#fff8e8', {
+            seed: row + index * 3,
+          })
           drawPhoto(
             ctx,
             paint.photo(block.note.photo),
-            x + 4,
-            y + 4,
-            columnWidth - 28,
-            44,
-            8,
+            x + 7,
+            y + 6,
+            columnWidth - 35,
+            40,
+            3,
           )
         } else {
-          roundBox(ctx, x, y, columnWidth - 20, 52, 14, '#7d8b96', '#5d6a74')
-          ctx.fillStyle = '#95a3ad'
-          for (const [across, down, size] of [
-            [0.18, 16, 7],
-            [0.42, 34, 9],
-            [0.6, 14, 6],
-            [0.8, 32, 8],
-          ] as const) {
-            ctx.beginPath()
-            ctx.ellipse(
-              x + (columnWidth - 20) * across,
-              y + down,
-              size * 1.5,
-              size * 0.8,
-              0,
-              0,
-              Math.PI * 2,
-            )
-            ctx.fill()
-          }
+          const w = Math.round(columnWidth - 20)
+          const stone = getSprite(`rock|${w}`, w + 30, 80, (rock) => {
+            cut(rock, blob(w / 2 + 15, 42, w / 2 - 4, 25, 9, 13), '#a894d8', 5)
+            cut(rock, blob(w * 0.36, 32, w * 0.2, 9, 4, 9), '#cdbdf0', 1)
+            cut(rock, blob(w * 0.72, 48, w * 0.12, 7, 6, 8), '#8a74c0', 1)
+          })
+          stamp(ctx, stone, x + w / 2, y + 26)
         }
       }),
     )
@@ -263,29 +254,28 @@ export class TumblingNotes extends Game {
     if (note) {
       const noteWidth = columnWidth - 16
       const x = width / 2 + this.drawnX - noteWidth / 2
-      ctx.save()
-      ctx.shadowColor = 'rgb(0 0 0 / 35%)'
-      ctx.shadowBlur = 16
-      roundBox(ctx, x, this.y, noteWidth, NOTE_HEIGHT, 14, '#fff3b8')
-      ctx.restore()
+      paperCard(ctx, x, this.y, noteWidth, NOTE_HEIGHT, '#fff3cf', {
+        lift: 10,
+        tape: '#ff9d7a',
+      })
       // A narrow note shows its photo. Its words are above the game.
       const wide = noteWidth > 200
-      const photoWidth = wide ? noteWidth * 0.38 : noteWidth - 10
+      const photoWidth = wide ? noteWidth * 0.38 : noteWidth - 22
       drawPhoto(
         ctx,
         paint.photo(note.photo),
-        x + 5,
-        this.y + 5,
+        x + 10,
+        this.y + 11,
         photoWidth,
-        NOTE_HEIGHT - 10,
-        10,
+        NOTE_HEIGHT - 22,
+        3,
       )
       if (wide)
         textBox(paint, note.text, {
-          x: x + photoWidth + 12,
-          y: this.y + 5,
-          width: noteWidth - photoWidth - 20,
-          height: NOTE_HEIGHT - 10,
+          x: x + photoWidth + 16,
+          y: this.y + 9,
+          width: noteWidth - photoWidth - 28,
+          height: NOTE_HEIGHT - 18,
           size: 20,
         })
       // Panda rides down on the note.

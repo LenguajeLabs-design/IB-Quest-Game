@@ -1,13 +1,4 @@
-import {
-  cloud,
-  drawPanda,
-  drawSparks,
-  hills,
-  leaf,
-  roundBox,
-  sky,
-  textBox,
-} from './art'
+import { drawKite, drawPanda, drawSparks, leaf, roundBox, textBox } from './art'
 import {
   clamp,
   ease,
@@ -17,6 +8,8 @@ import {
   type Level,
   type Paint,
 } from './Game'
+import { cloudCard } from './paper'
+import { drawBolt, drawCloud, drawWorld } from './scenery'
 import { getSkyWords, type SkyWords } from '../words/wordSets'
 import { shuffle, type ChallengeWord } from './notes'
 
@@ -197,14 +190,7 @@ export class SkyPanda extends Game {
     const { calm, ctx } = paint
     const { height, width } = this
     const travel = calm ? 0 : this.distance
-    sky(ctx, width, height, '#3aa0e8', '#d9f4ff')
-    for (let index = 0; index < 5; index += 1) {
-      const span = width + 240
-      const x = ((index * 257 - travel * 0.25) % span) + span
-      cloud(ctx, (x % span) - 120, 60 + ((index * 83) % 210), 1.1)
-    }
-    hills(ctx, width, 480, 130, travel * 0.3, '#8fd0a9')
-    hills(ctx, width, 500, 90, travel * 0.6 + 300, '#4fae7c')
+    drawWorld(ctx, 'sky', width, { travel })
 
     this.leaves.forEach(({ x, y }) =>
       leaf(ctx, x, y, 17, Math.sin(this.time * 4 + x / 60) * 0.5),
@@ -212,16 +198,8 @@ export class SkyPanda extends Game {
 
     for (const { hit, x, y } of this.storms) {
       ctx.globalAlpha = hit ? 0.4 : 1
-      cloud(ctx, x, y, 1.25, '#59637d')
-      ctx.fillStyle = '#ffd43d'
-      ctx.beginPath()
-      ctx.moveTo(x + 6, y + 14)
-      ctx.lineTo(x - 14, y + 46)
-      ctx.lineTo(x + 1, y + 44)
-      ctx.lineTo(x - 6, y + 72)
-      ctx.lineTo(x + 20, y + 36)
-      ctx.lineTo(x + 6, y + 37)
-      ctx.fill()
+      drawBolt(ctx, x + 4, y + 48)
+      drawCloud(ctx, x, y, 0.92, true)
       ctx.globalAlpha = 1
     }
 
@@ -230,22 +208,20 @@ export class SkyPanda extends Game {
     this.gates.forEach((gate, lane) => {
       const y = lane * laneHeight + 9
       const near = lane === this.lane
-      roundBox(
+      cloudCard(
         ctx,
         left,
         y,
         this.gateWidth,
-        laneHeight - 18,
-        38,
-        near ? '#fff6c9' : 'rgb(255 255 255 / 94%)',
-        near ? '#f2a900' : '#8cc7e8',
-        near ? 7 : 4,
+        laneHeight - 14,
+        near ? '#fff2a8' : '#ffffff',
+        near ? '#ff9a4d' : '#e9a8e0',
       )
       textBox(paint, this.level === 3 ? gate.word : gate.action, {
-        x: left + 18,
-        y: y + 8,
-        width: this.gateWidth - 36,
-        height: laneHeight - 34,
+        x: left + 30,
+        y: y + 22,
+        width: this.gateWidth - 60,
+        height: laneHeight - 62,
         size: 25,
       })
     })
@@ -267,28 +243,7 @@ export class SkyPanda extends Game {
     ctx.save()
     ctx.translate(this.pandaX, this.y)
     ctx.rotate(tilt + spin)
-    // A striped kite holds Panda up.
-    const flap = Math.sin(this.time * 9) * 3
-    ctx.strokeStyle = '#4a2417'
-    ctx.lineWidth = 2
-    ctx.beginPath()
-    ctx.moveTo(-36, -58 + flap)
-    ctx.lineTo(0, 8)
-    ctx.lineTo(38, -58 + flap)
-    ctx.stroke()
-    ;['#ff6b4a', '#ffd43d', '#25b7a8', '#6f7bf7'].forEach((color, index) => {
-      ctx.fillStyle = color
-      ctx.beginPath()
-      ctx.moveTo(-56 + index * 28, -56 + flap * (index % 3 ? 0.3 : 1))
-      ctx.quadraticCurveTo(-42 + index * 28, -96, 0, -92)
-      ctx.quadraticCurveTo(
-        -14 + index * 28,
-        -90,
-        -28 + index * 28,
-        -56 + flap * (index % 2 ? 1 : 0.3),
-      )
-      ctx.fill()
-    })
+    drawKite(ctx, this.time)
     drawPanda(ctx, {
       costume: paint.costume,
       x: 0,
@@ -300,7 +255,7 @@ export class SkyPanda extends Game {
     })
     ctx.restore()
 
-    roundBox(ctx, 12, 12, 92, 36, 18, 'rgb(7 28 75 / 72%)')
+    roundBox(ctx, 12, 12, 92, 36, 18, 'rgb(84 48 150 / 85%)')
     leaf(ctx, 36, 30, 12, -0.4)
     ctx.fillStyle = 'white'
     ctx.textAlign = 'left'

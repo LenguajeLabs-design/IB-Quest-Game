@@ -154,43 +154,6 @@ export function drawPhoto(
   ctx.restore()
 }
 
-export function sky(
-  ctx: CanvasRenderingContext2D,
-  width: number,
-  height: number,
-  top: string,
-  bottom: string,
-) {
-  const fill = ctx.createLinearGradient(0, 0, 0, height)
-  fill.addColorStop(0, top)
-  fill.addColorStop(1, bottom)
-  ctx.fillStyle = fill
-  ctx.fillRect(0, 0, width, height)
-}
-
-export function hills(
-  ctx: CanvasRenderingContext2D,
-  width: number,
-  base: number,
-  tall: number,
-  shift: number,
-  color: string,
-) {
-  ctx.fillStyle = color
-  ctx.beginPath()
-  ctx.moveTo(0, 600)
-  for (let x = 0; x <= width + 20; x += 20) {
-    const at = x + shift
-    ctx.lineTo(
-      x,
-      base -
-        tall * (0.5 + 0.35 * Math.sin(at / 130) + 0.15 * Math.sin(at / 47)),
-    )
-  }
-  ctx.lineTo(width + 20, 600)
-  ctx.fill()
-}
-
 function ellipse(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -204,22 +167,6 @@ function ellipse(
   ctx.beginPath()
   ctx.ellipse(x, y, width, height, turn, 0, Math.PI * 2)
   ctx.fill()
-}
-
-export function cloud(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  size: number,
-  color = 'rgb(255 255 255 / 80%)',
-) {
-  for (const [dx, dy, r] of [
-    [-34, 6, 20],
-    [-10, -6, 27],
-    [18, 0, 24],
-    [40, 8, 16],
-  ] as const)
-    ellipse(ctx, x + dx * size, y + dy * size, r * size, r * size * 0.82, color)
 }
 
 export function leaf(
@@ -236,14 +183,23 @@ export function leaf(
   ctx.moveTo(-size, 0)
   ctx.quadraticCurveTo(0, -size * 0.9, size, 0)
   ctx.quadraticCurveTo(0, size * 0.9, -size, 0)
-  ctx.fillStyle = '#a9e34b'
+  // Two halves of green paper, folded down the middle.
+  ctx.fillStyle = 'rgb(30 20 50 / 25%)'
+  ctx.translate(1, 4)
   ctx.fill()
-  ctx.strokeStyle = '#2f7d32'
-  ctx.lineWidth = 2.5
-  ctx.stroke()
+  ctx.translate(-1, -4)
+  ctx.fillStyle = '#4cc27a'
+  ctx.fill()
   ctx.beginPath()
-  ctx.moveTo(-size * 0.8, 0)
-  ctx.lineTo(size * 0.7, 0)
+  ctx.moveTo(-size, 0)
+  ctx.quadraticCurveTo(0, -size * 0.9, size, 0)
+  ctx.fillStyle = '#c0f07f'
+  ctx.fill()
+  ctx.strokeStyle = '#e6f7b8'
+  ctx.lineWidth = 1.6
+  ctx.beginPath()
+  ctx.moveTo(-size * 1.25, 0)
+  ctx.lineTo(size * 0.8, 0)
   ctx.stroke()
   ctx.restore()
 }
@@ -269,6 +225,68 @@ export function drawSparks({ calm, ctx }: Paint, sparks: Spark[]) {
   if (calm) return
   for (const { color, life, x, y } of sparks)
     star(ctx, x, y, 4 + life * 9, color)
+}
+
+/** One paper piece of Panda, with a thin shadow on the piece behind it. */
+const part: typeof ellipse = (ctx, x, y, width, height, color, turn = 0) => {
+  ellipse(ctx, x + 0.9, y + 2.2, width, height, 'rgb(38 10 24 / 24%)', turn)
+  ellipse(ctx, x, y, width, height, color, turn)
+}
+
+/** Soft light on something round. */
+function shine(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  size: number,
+) {
+  const light = ctx.createRadialGradient(x, y, 1, x, y, size)
+  light.addColorStop(0, 'rgb(255 236 190 / 60%)')
+  light.addColorStop(1, 'rgb(255 236 190 / 0%)')
+  ctx.fillStyle = light
+  ctx.beginPath()
+  ctx.arc(x, y, size, 0, Math.PI * 2)
+  ctx.fill()
+}
+
+/** The striped kite that holds Panda up. */
+export function drawKite(ctx: CanvasRenderingContext2D, time: number) {
+  const flap = Math.sin(time * 9) * 3
+  ctx.strokeStyle = '#7a4aa0'
+  ctx.lineWidth = 2
+  ctx.beginPath()
+  ctx.moveTo(-50, -57 + flap)
+  ctx.lineTo(0, 8)
+  ctx.lineTo(50, -57 + flap)
+  ctx.stroke()
+  const panels = ['#ff7ba8', '#ffd84f', '#5fd6c0', '#ffffff', '#9d7bf5']
+  const edge = (index: number) => -65 + index * 26
+  const hem = (index: number) =>
+    -58 + (index % 2 ? 7 : 0) + flap * (index % 2 ? 0.3 : 1)
+  for (const shadow of [true, false]) {
+    ctx.save()
+    if (shadow) ctx.translate(2, 6)
+    panels.forEach((color, index) => {
+      ctx.fillStyle = shadow ? 'rgb(40 15 50 / 26%)' : color
+      ctx.beginPath()
+      ctx.moveTo(edge(index), hem(index))
+      ctx.quadraticCurveTo(edge(index) * 0.95, -104, 0, -114)
+      ctx.quadraticCurveTo(
+        edge(index + 1) * 0.95,
+        -104,
+        edge(index + 1),
+        hem(index + 1),
+      )
+      ctx.quadraticCurveTo(
+        (edge(index) + edge(index + 1)) / 2,
+        -66,
+        edge(index),
+        hem(index),
+      )
+      ctx.fill()
+    })
+    ctx.restore()
+  }
 }
 
 /** Panda, looking right. `x` and `y` are the middle of his body. */
@@ -304,9 +322,9 @@ export function drawPanda(
     y,
   } = pose
   const outfit = costumeArt[costume]
-  const rust = '#d2602a'
-  const dark = '#4a2417'
-  const cream = '#fff1dc'
+  const rust = '#e8703a'
+  const dark = '#5a2c22'
+  const cream = '#fff6e6'
   ctx.save()
   ctx.translate(x, y)
   ctx.rotate(angle)
@@ -316,7 +334,7 @@ export function drawPanda(
   const rings = 9
   for (let ring = rings; ring >= 0; ring -= 1) {
     const along = ring / rings
-    ellipse(
+    part(
       ctx,
       -16 - along * 36,
       14 - Math.sin(along * 2.2 + tail) * 17 * along - along * 6,
@@ -327,25 +345,28 @@ export function drawPanda(
   }
 
   outfit.back?.(ctx, tail)
-  ellipse(ctx, -9, 29 - legs * 4, 7, 9, dark, -legs * 0.8)
-  ellipse(ctx, 10, 29 + legs * 2, 7, 9, dark, -legs * 0.8)
-  ellipse(ctx, 0, 14, 20, 19, rust)
-  ellipse(ctx, 6, 17, 12, 13, dark)
-  ellipse(ctx, 18, 12 - legs * 6, 6, 10, dark, -0.9 - legs * 0.4)
+  part(ctx, -9, 29 - legs * 4, 7, 9, dark, -legs * 0.8)
+  part(ctx, 10, 29 + legs * 2, 7, 9, dark, -legs * 0.8)
+  part(ctx, 0, 14, 21, 20, rust)
+  part(ctx, 6, 17, 12, 13, dark)
+  part(ctx, 18, 12 - legs * 6, 6, 10, dark, -0.9 - legs * 0.4)
 
   outfit.body?.(ctx, tail)
 
   // Ears and head
-  ellipse(ctx, -17, -37, 10, 11, dark, -0.4)
-  ellipse(ctx, 19, -37, 10, 11, dark, 0.4)
-  ellipse(ctx, -17, -36, 6.5, 7.5, cream, -0.4)
-  ellipse(ctx, 19, -36, 6.5, 7.5, cream, 0.4)
-  ellipse(ctx, 1, -20, 27, 22, rust)
-  ellipse(ctx, -17, -13, 9, 10, cream, 0.4)
-  ellipse(ctx, 21, -13, 8, 10, cream, -0.4)
-  ellipse(ctx, -8, -30, 5, 3.5, cream, -0.4)
-  ellipse(ctx, 14, -30, 5, 3.5, cream, 0.4)
-  ellipse(ctx, 4, -10, 13, 9.5, cream)
+  part(ctx, -17, -37, 10, 11, dark, -0.4)
+  part(ctx, 19, -37, 10, 11, dark, 0.4)
+  part(ctx, -17, -36, 6.5, 7.5, cream, -0.4)
+  part(ctx, 19, -36, 6.5, 7.5, cream, 0.4)
+  part(ctx, 1, -20, 29, 24.5, rust)
+  shine(ctx, -5, -30, 24)
+  part(ctx, -17, -13, 9, 10, cream, 0.4)
+  part(ctx, 21, -13, 8, 10, cream, -0.4)
+  part(ctx, -8, -30, 5, 3.5, cream, -0.4)
+  part(ctx, 14, -30, 5, 3.5, cream, 0.4)
+  part(ctx, 4, -10, 13, 9.5, cream)
+  ellipse(ctx, -15.5, -10, 5, 3.2, 'rgb(255 120 140 / 60%)')
+  ellipse(ctx, 22, -10, 4.6, 3.2, 'rgb(255 120 140 / 60%)')
 
   outfit.mask?.(ctx, tail)
 
@@ -371,10 +392,12 @@ export function drawPanda(
       ctx.stroke()
     }
   } else {
-    ellipse(ctx, -7, -21, 4.6, 5.6, '#21100a')
-    ellipse(ctx, 14, -21, 4.6, 5.6, '#21100a')
-    ellipse(ctx, -5.5, -23, 1.7, 1.9, 'white')
-    ellipse(ctx, 15.5, -23, 1.7, 1.9, 'white')
+    for (const eye of [-7, 14]) {
+      ellipse(ctx, eye, -21, 5.2, 6.8, '#2a1030')
+      ellipse(ctx, eye, -17.6, 3.2, 2.5, '#8a4a78')
+      ellipse(ctx, eye + 1.2, -23.6, 2.3, 2.6, 'white')
+      ellipse(ctx, eye - 1.9, -18.4, 1, 1.1, 'white')
+    }
   }
   if (mouth > 0.05) {
     ellipse(ctx, 7, -7, 4 + mouth * 9, 2 + mouth * 11, '#6b1f1f')
