@@ -173,7 +173,7 @@ describe('music and speech', () => {
 
     endOfOne()
     expect(lastVolume()).toBe(quiet)
-    ;(player?.onended as () => void)()
+    ;(player as { onended: unknown } as { onended: () => void }).onended()
     expect(lastVolume()).toBeGreaterThan(quiet)
     expect(spoken).toHaveLength(0)
 
