@@ -1,4 +1,5 @@
-import { drawPanda, drawSparks, leaf, textBox } from './art'
+import { drawHero } from '../characters/drawHero'
+import { drawSparks, leaf, textBox } from './art'
 import { drawKoi, drawStone, drawWater, drawWorld } from './scenery'
 import { ease, Game, mix, type GameInput, type Level, type Paint } from './Game'
 import { cycle, shuffle, type ChallengeWord } from './notes'
@@ -306,13 +307,13 @@ export class RiverHop extends Game {
       ctx.rect(0, 0, width, water + 30)
       ctx.clip()
     }
-    drawPanda(ctx, {
+    drawHero(ctx, {
       x,
       y,
       legs,
       squash,
       tail: this.time * 3,
-      costume: paint.costume,
+      look: paint.look,
       mood: this.phase === 'splash' ? 'oops' : 'happy',
     })
     ctx.restore()

@@ -34,4 +34,5 @@ The map prompt required original characters, geography, buildings, and compositi
 
 Before public release, the accountable product or legal owner must record the approved use, owner, retention policy for source files, and any required attribution.
 
-- Panda's costumes are drawn by code in `src/features/costumes/costumeArt.ts`. They are everyday jobs and made-up outfits, not copies of any character's costume. Keep it that way when adding costumes.
+- Panda and Turtle are drawn by code in `src/features/characters/characterArt.ts`. Every character has the same body points, so each costume fits. New characters must be original too.
+- The costumes are drawn by code in `src/features/costumes/costumeArt.ts`. They are everyday jobs and made-up outfits, not copies of any character's costume. Keep it that way when adding costumes.

@@ -71,7 +71,9 @@ describe('Inquiry River', () => {
     const user = userEvent.setup()
     const { unmount } = renderRiver('/river/tuning-in')
     await user.click(
-      screen.getByRole('button', { name: 'Share what he knows and wonders' }),
+      screen.getByRole('button', {
+        name: 'Share what Panda knows and wonders',
+      }),
     )
     await user.click(screen.getByText('Now help Panda do it'))
     unmount()

@@ -11,7 +11,7 @@ import { playEffect } from '../../lib/music'
 import { speak, stopSpeaking } from '../../lib/speech'
 import { WinScene } from '../games/WinScene'
 import { NewCostumes } from '../costumes/NewCostumes'
-import { PandaPicture } from '../costumes/PandaPicture'
+import { HeroPicture } from '../characters/HeroPicture'
 import { useCostume } from '../costumes/useCostume'
 import { saveStars } from '../games/gameStars'
 import { NextAdventureButton } from '../journey/NextAdventure'
@@ -65,7 +65,7 @@ function Path({
       ))}
       <span className={styles.walker} style={pathPoint(found / total)}>
         <span className={styles.hop} key={found}>
-          <PandaPicture alive costume={costume} />
+          <HeroPicture alive costume={costume} />
         </span>
       </span>
     </div>

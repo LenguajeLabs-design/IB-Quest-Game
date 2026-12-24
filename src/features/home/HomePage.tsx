@@ -5,7 +5,8 @@ import { places } from '../../content/places'
 import { riverContent } from '../../content/river'
 import { MusicButton } from '../../lib/MusicButton'
 import { speak } from '../../lib/speech'
-import { PandaPicture } from '../costumes/PandaPicture'
+import { HeroPicture } from '../characters/HeroPicture'
+import { useCharacter } from '../characters/useCharacter'
 import { useCostume } from '../costumes/useCostume'
 import { allStars } from '../games/allStars'
 import { loadStars, starTotal } from '../games/gameStars'
@@ -28,6 +29,7 @@ type Destination = {
 
 export function HomePage() {
   const costume = useCostume()
+  const { tell } = useCharacter()
   const { progress } = useRiverProgress()
   const [stars] = useState(loadStars)
   const [next] = useState(getNextAdventure)
@@ -75,11 +77,16 @@ export function HomePage() {
 
         <header className={styles.header}>
           <Link className={styles.explorer} to="/costumes">
-            <PandaPicture alive costume={costume} />
-            <span className="sr-only">Panda’s costumes.</span>
+            <HeroPicture alive costume={costume} />
+            <span className="sr-only">
+              {tell('Panda’s costumes. Change your character.')}
+            </span>
             <strong aria-label={`${starTotal(stars)} of ${allStars} stars`}>
               ★ {starTotal(stars)}
             </strong>
+            <span aria-hidden="true" className={styles.change}>
+              Change
+            </span>
           </Link>
           <p className={styles.logo}>
             IB <span>Quest</span>
@@ -99,9 +106,9 @@ export function HomePage() {
               Your next adventure
               <HomeText text="Your next adventure" />
             </p>
-            <h2 id="next-title">{next.title}</h2>
+            <h2 id="next-title">{tell(next.title)}</h2>
             <p>
-              {next.text}
+              {tell(next.text)}
               <HomeText text={next.text} />
             </p>
           </div>
@@ -110,7 +117,7 @@ export function HomePage() {
             className={styles.round}
             type="button"
             onClick={() =>
-              speak(`Your next adventure is ${next.title}. ${next.text}`)
+              speak(tell(`Your next adventure is ${next.title}. ${next.text}`))
             }
           >
             <SpeakerIcon />

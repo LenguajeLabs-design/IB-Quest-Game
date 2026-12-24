@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { DisplayBoard, HomeText, Page, PandaHeader } from './parts'
+import { useCharacter } from '../characters/useCharacter'
+import { DisplayBoard, HomeText, Page, HeroHeader } from './parts'
 import { getNextStop, useRiverProgress } from './progress'
 import styles from './River.module.css'
 import { TopicPicker } from './TopicPicker'
@@ -8,6 +9,7 @@ import { Photo } from './Photo'
 
 export function RiverMap() {
   const river = useRiver()
+  const { tell } = useCharacter()
   const { progress } = useRiverProgress()
   const nextStop = getNextStop(progress)
   const allDone = progress.completed.length === river.stops.length
@@ -20,7 +22,7 @@ export function RiverMap() {
 
   return (
     <Page wide>
-      <PandaHeader happy={allDone} text={greeting} title="Inquiry River" />
+      <HeroHeader happy={allDone} text={greeting} title="Inquiry River" />
       <TopicPicker />
 
       <ol className={styles.stopList}>
@@ -108,7 +110,7 @@ export function RiverMap() {
         </span>
         <div>
           <strong>
-            Panda’s Arcade
+            {tell('Panda’s Arcade')}
             <HomeText text="Panda’s Arcade" />
           </strong>
           <span>

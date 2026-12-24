@@ -27,14 +27,14 @@ export const riverData = {
         options: [
           {
             id: 'make-poster',
-            text: 'Make his final poster',
+            text: 'Make Panda’s final poster',
             correct: false,
             feedback:
               'Not yet! The poster comes later. Tuning in is the start.',
           },
           {
             id: 'share-ideas',
-            text: 'Share what he knows and wonders',
+            text: 'Share what Panda knows and wonders',
             correct: true,
             feedback: 'Yes! Tuning in means: What do I know? What do I wonder?',
           },
@@ -74,7 +74,7 @@ export const riverData = {
             id: 'animals-eat',
             text: 'Maybe sea animals eat plastic. I am not sure.',
             bucketId: 'wonder',
-            hint: '“Maybe” and “I am not sure” tell us he is still wondering.',
+            hint: '“Maybe” and “I am not sure” tell us Panda is still wondering.',
           },
           {
             photo: 'shopping-bags',
@@ -88,7 +88,7 @@ export const riverData = {
             id: 'clean',
             text: 'I want to find out who cleans the ocean.',
             bucketId: 'wonder',
-            hint: '“I want to find out” means he does not know yet.',
+            hint: '“I want to find out” means Panda does not know yet.',
           },
         ],
         done: 'Panda is tuned in! He knows some things and wonders about others.',
@@ -306,7 +306,7 @@ export const riverData = {
         options: [
           {
             id: 'group-notes',
-            text: 'Group his notes and look for patterns',
+            text: 'Group Panda’s notes and look for patterns',
             correct: true,
             feedback:
               'Yes! Sorting out helps us see what our information means.',

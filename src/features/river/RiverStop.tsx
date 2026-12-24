@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import type { RiverOption, RiverStopContent } from '../../content/schemas/river'
 import { playEffect } from '../../lib/music'
 import { speak, stopSpeaking } from '../../lib/speech'
+import { useCharacter } from '../characters/useCharacter'
 import { WinScene } from '../games/WinScene'
 import { NewCostumes } from '../costumes/NewCostumes'
 import {
@@ -12,7 +13,7 @@ import {
   HomeText,
   OptionButton,
   Page,
-  Panda,
+  Hero,
   SpeakButton,
   StepHeading,
   TopBar,
@@ -34,6 +35,7 @@ const stepNames = ['Hear it', 'Do it', 'Say it', 'Win it'] as const
 function HearStep({ onNext, stop }: StepProps) {
   const [picked, setPicked] = useState<RiverOption | null>(null)
   const { hear } = stop
+  const { tell } = useCharacter()
   const solved = picked?.correct ?? false
 
   return (
@@ -42,7 +44,7 @@ function HearStep({ onNext, stop }: StepProps) {
       <div className={styles.scene}>
         <div className={styles.scenePicture}>
           <Photo id={stop.photo} />
-          <Panda mood={picked ? (solved ? 'happy' : 'thinking') : 'calm'} />
+          <Hero mood={picked ? (solved ? 'happy' : 'thinking') : 'calm'} />
         </div>
         <div>
           <p className={styles.sceneText}>
@@ -83,7 +85,7 @@ function HearStep({ onNext, stop }: StepProps) {
       <Feedback good={solved} text={picked?.feedback ?? null} />
       {solved ? (
         <button className={styles.mainButton} type="button" onClick={onNext}>
-          Now help Panda do it
+          {tell('Now help Panda do it')}
           <HomeText text="Now help Panda do it" />
         </button>
       ) : null}
@@ -137,7 +139,7 @@ function SortStep({ onNext, stop }: StepProps) {
 
       {card ? (
         <div className={styles.cardRow}>
-          <Panda
+          <Hero
             mood={message ? (message.good ? 'happy' : 'thinking') : 'calm'}
           />
           <div className={styles.noteCard} key={card.id}>

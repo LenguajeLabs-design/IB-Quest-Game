@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import { HomeText } from '../river/parts'
-import { PandaPicture } from '../costumes/PandaPicture'
-import { newCostumes, useCostume } from '../costumes/useCostume'
+import { HeroPicture } from '../characters/HeroPicture'
+import { useCharacter } from '../characters/useCharacter'
+import { useLook } from '../characters/useLook'
+import { newCostumes } from '../costumes/useCostume'
 import { StarIcon } from '../river/icons'
 import { Diorama } from './Diorama'
 import type { World } from './scenery'
@@ -19,7 +21,8 @@ const grounds: Record<World, string> = {
 }
 
 export function GameList({ stars }: { stars: Record<string, number> }) {
-  const costume = useCostume()
+  const look = useLook()
+  const { tell } = useCharacter()
   const hasNew = newCostumes().length > 0
   return (
     <section className={styles.games} aria-labelledby="games-title">
@@ -33,17 +36,17 @@ export function GameList({ stars }: { stars: Record<string, number> }) {
               <Diorama
                 act={act}
                 className={styles.poster}
-                costume={costume}
+                look={look}
                 ground={grounds[world]}
                 still
                 world={world}
               />
               <strong>
-                {name}
+                {tell(name)}
                 <HomeText text={name} />
               </strong>
               <span>
-                {goal}
+                {tell(goal)}
                 <HomeText text={goal} />
               </span>
               <span className={styles.gameTotal}>
@@ -59,13 +62,13 @@ export function GameList({ stars }: { stars: Record<string, number> }) {
         ))}
       </ul>
       <Link className={styles.costumeLink} to="/costumes">
-        <PandaPicture costume={costume} />
+        <HeroPicture costume={look.costume} />
         <span>
           <strong>
-            Panda’s costumes
+            {tell('Panda’s costumes')}
             <HomeText text="Panda’s costumes" />
           </strong>
-          Play to earn costumes. Panda wears them everywhere!
+          {tell('Play to earn costumes. Panda wears them everywhere!')}
           <HomeText text="Play to earn costumes. Panda wears them everywhere!" />
         </span>
         {hasNew ? (

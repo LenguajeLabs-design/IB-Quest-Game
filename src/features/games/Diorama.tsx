@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
-import type { CostumeId } from '../costumes/costumes'
-import { drawKite, drawPanda, leaf } from './art'
+import { drawHero } from '../characters/drawHero'
+import type { Look } from '../characters/useLook'
+import { drawKite, leaf } from './art'
 import {
   bubble,
   cut,
@@ -25,7 +26,7 @@ export type Act = 'fly' | 'gulp' | 'hop' | 'sort' | 'win'
 
 type Show = {
   act: Act
-  costume: CostumeId
+  look: Look
   ground: string
   stars: number | undefined
   time: number
@@ -54,7 +55,7 @@ function drawGround(
 }
 
 function drawWin(ctx: CanvasRenderingContext2D, show: Show) {
-  const { costume, ground, stars, time, width } = show
+  const { look, ground, stars, time, width } = show
   const middle = width / 2
   if (stars !== undefined)
     [0, 1, 2].forEach((index) => {
@@ -95,8 +96,8 @@ function drawWin(ctx: CanvasRenderingContext2D, show: Show) {
   )
   stamp(ctx, hill, middle, stars === undefined ? 432 : 454)
   const hop = Math.abs(Math.sin(time * 3.1)) * 13
-  drawPanda(ctx, {
-    costume,
+  drawHero(ctx, {
+    look,
     size: 1.7,
     squash: 1 + (hop < 3 ? 0.05 : -0.02),
     tail: time * 3,
@@ -108,7 +109,7 @@ function drawWin(ctx: CanvasRenderingContext2D, show: Show) {
 
 const acts: Record<Act, (ctx: CanvasRenderingContext2D, show: Show) => void> = {
   win: drawWin,
-  fly: (ctx, { costume, time, width }) => {
+  fly: (ctx, { look, time, width }) => {
     drawCloud(ctx, width * 0.2, 356, 0.9)
     ;[0, 1, 2, 3].forEach((index) =>
       leaf(
@@ -124,17 +125,17 @@ const acts: Record<Act, (ctx: CanvasRenderingContext2D, show: Show) => void> = {
     ctx.rotate(-0.13 + Math.sin(time * 1.1) * 0.05)
     ctx.scale(1.75, 1.75)
     drawKite(ctx, time)
-    drawPanda(ctx, { costume, legs: 1, tail: time * 4, x: 0, y: 0 })
+    drawHero(ctx, { look, legs: 1, tail: time * 4, x: 0, y: 0 })
     ctx.restore()
   },
-  hop: (ctx, { costume, time, width }) => {
+  hop: (ctx, { look, time, width }) => {
     drawWater(ctx, width, 372, 0, time)
     drawKoi(ctx, width * 0.5, 432, Math.sin(time * 4), false)
     drawStone(ctx, width * 0.2, 316, 96, 190, false)
     drawStone(ctx, width * 0.84, 290, 128, 210, false)
-    drawPanda(ctx, {
+    drawHero(ctx, {
       angle: 0.12,
-      costume,
+      look,
       legs: 1,
       size: 1.75,
       tail: time * 3,
@@ -143,7 +144,7 @@ const acts: Record<Act, (ctx: CanvasRenderingContext2D, show: Show) => void> = {
     })
     leaf(ctx, width * 0.84, 254, 25, Math.sin(time * 2) * 0.2)
   },
-  gulp: (ctx, { costume, time, width }) => {
+  gulp: (ctx, { look, time, width }) => {
     ctx.save()
     ctx.translate(width * 0.78, 178 + Math.sin(time * 1.4) * 8)
     ctx.rotate(0.12)
@@ -163,8 +164,8 @@ const acts: Record<Act, (ctx: CanvasRenderingContext2D, show: Show) => void> = {
     ctx.stroke()
     ctx.restore()
     const y = 268 + Math.sin(time * 1.2) * 9
-    drawPanda(ctx, {
-      costume,
+    drawHero(ctx, {
+      look,
       legs: 0.7,
       mouth: 1,
       size: 1.85,
@@ -181,7 +182,7 @@ const acts: Record<Act, (ctx: CanvasRenderingContext2D, show: Show) => void> = {
         5 + (index % 3) * 4,
       )
   },
-  sort: (ctx, { costume, time, width }) => {
+  sort: (ctx, { look, time, width }) => {
     ;['#ffe06b', '#92ebd2', '#ffb3cf'].forEach((color, index) => {
       const x = width * (0.2 + index * 0.3)
       paperCard(
@@ -200,7 +201,7 @@ const acts: Record<Act, (ctx: CanvasRenderingContext2D, show: Show) => void> = {
     ctx.save()
     ctx.translate(width * 0.5, 262 + Math.sin(time * 1.6) * 10)
     ctx.rotate(-0.06)
-    drawPanda(ctx, { costume, size: 1.6, tail: time * 3, x: 4, y: -72 })
+    drawHero(ctx, { look, size: 1.6, tail: time * 3, x: 4, y: -72 })
     paperCard(ctx, -66, -24, 132, 72, '#fff3cf', { tape: '#ff9d7a' })
     ctx.restore()
   },
@@ -210,7 +211,7 @@ const acts: Record<Act, (ctx: CanvasRenderingContext2D, show: Show) => void> = {
 export function Diorama({
   act,
   className,
-  costume,
+  look,
   ground,
   label,
   stars,
@@ -219,7 +220,7 @@ export function Diorama({
 }: {
   act: Act
   className?: string | undefined
-  costume: CostumeId
+  look: Look
   ground: string
   label?: string | undefined
   stars?: number | undefined
@@ -251,7 +252,7 @@ export function Diorama({
       ctx.setTransform(scale, 0, 0, scale, 0, 0)
       const travel = time * 26
       drawWorld(ctx, world, width, { travel })
-      acts[act](ctx, { act, costume, ground, stars, time, width, world })
+      acts[act](ctx, { act, look, ground, stars, time, width, world })
       drawWorld(ctx, world, width, { front: true })
       drawGround(ctx, width, ground)
     }
@@ -273,7 +274,7 @@ export function Diorama({
       frame = requestAnimationFrame(next)
     })
     return () => cancelAnimationFrame(frame)
-  }, [act, costume, ground, stars, still, world])
+  }, [act, look, ground, stars, still, world])
 
   return (
     <canvas

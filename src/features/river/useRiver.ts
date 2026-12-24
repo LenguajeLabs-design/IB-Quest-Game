@@ -1,6 +1,8 @@
 import { useSyncExternalStore } from 'react'
+import { characters, retell } from '../characters/characters'
+import { useCharacter } from '../characters/useCharacter'
 import { riverContent, riverTopics } from '../../content/river'
-import type { TopicId } from '../../content/schemas/river'
+import type { RiverContent, TopicId } from '../../content/schemas/river'
 
 const STORAGE_KEY = 'ib-quest:topic:v1'
 const listeners = new Set<() => void>()
@@ -36,7 +38,30 @@ function subscribe(listener: () => void) {
   }
 }
 
-/** The content for the topic that Panda is inquiring into. */
+/** The same content, with every line told about the chosen character. */
+function tellAll<Part>(part: Part, tell: (text: string) => string): Part {
+  if (typeof part === 'string') return tell(part) as Part
+  if (Array.isArray(part))
+    return part.map((item) => tellAll(item, tell)) as Part
+  if (part && typeof part === 'object')
+    return Object.fromEntries(
+      Object.entries(part).map(([key, value]) => [key, tellAll(value, tell)]),
+    ) as Part
+  return part
+}
+
+const told = new Map<string, RiverContent>(
+  characters.flatMap(({ id }) =>
+    riverTopics.map((river): [string, RiverContent] => [
+      `${id} ${river.topic.id}`,
+      tellAll(river, (text) => retell(id, text, 'en')),
+    ]),
+  ),
+)
+
+/** The content for the topic that the player is inquiring into. */
 export function useRiver() {
-  return useSyncExternalStore(subscribe, () => current)
+  const river = useSyncExternalStore(subscribe, () => current)
+  const { character } = useCharacter()
+  return told.get(`${character} ${river.topic.id}`) ?? river
 }

@@ -37,7 +37,7 @@ function fakeCanvas() {
   }) as unknown as CanvasRenderingContext2D
   const paint: Paint = {
     calm: false,
-    costume: 'explorer',
+    look: { character: 'panda', costume: 'explorer' },
     ctx,
     font: 'sans-serif',
     home: () => undefined,

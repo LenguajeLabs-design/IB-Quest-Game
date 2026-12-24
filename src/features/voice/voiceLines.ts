@@ -2,6 +2,7 @@ import { homeLanguages, type HomeLanguage } from '../../content/homeLanguages'
 import { places } from '../../content/places'
 import { contentRegistry, getContentCopy } from '../../content/registry'
 import { riverTopics } from '../../content/river'
+import { characters, retell } from '../characters/characters'
 import { games } from '../games/gameList'
 import { getNotes } from '../games/notes'
 import { getAdventures } from '../journey/adventures'
@@ -169,8 +170,15 @@ export function getVoiceLines(): VoiceLine[] {
       ...answers(id),
     ].map((text) => ({ language: voice, text: text ?? '' })),
   )
+  // Lines about Panda are recorded for every character.
+  const all = characters.flatMap(({ id }) =>
+    [...english, ...home].map(({ language, text }) => {
+      const told = homeLanguages.find(({ voice }) => voice === language)?.id
+      return { language, text: retell(id, text, told ?? 'en') }
+    }),
+  )
   const unique = new Map(
-    [...english, ...home]
+    all
       .filter(({ text }) => text)
       .map((line) => [`${line.language}:${line.text}`, line]),
   )

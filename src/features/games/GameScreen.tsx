@@ -15,7 +15,8 @@ import {
 import river from '../river/River.module.css'
 import { useHomeLanguage } from '../river/useHomeLanguage'
 import { NewCostumes } from '../costumes/NewCostumes'
-import { useCostume } from '../costumes/useCostume'
+import { useCharacter } from '../characters/useCharacter'
+import { useLook } from '../characters/useLook'
 import { useRiver } from '../river/useRiver'
 import { wordSets } from '../words/wordSets'
 import { levels, type Game, type Level } from './Game'
@@ -56,7 +57,8 @@ function Playing({
   const [paused, setPaused] = useState(false)
   const { translate } = useHomeLanguage()
   const { feedback, prompt } = view
-  const costume = useCostume()
+  const hero = useLook()
+  const { tell } = useCharacter()
   const topRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
@@ -97,7 +99,7 @@ function Playing({
   return (
     <>
       <h1 className="sr-only" ref={topRef}>
-        {info.name}
+        {tell(info.name)}
       </h1>
       <div className={styles.prompt}>
         <div className={styles.promptButtons}>
@@ -132,10 +134,10 @@ function Playing({
       </div>
       <div className={styles.stageFrame}>
         <GameStage
-          costume={costume}
+          look={hero}
           game={game}
           home={translate}
-          label={`${info.name}. ${info.goal} ${info.how}`}
+          label={tell(`${info.name}. ${info.goal} ${info.how}`)}
           paused={paused}
           speed={speed}
           onStep={onStep}
@@ -247,12 +249,14 @@ function Finished({
 }
 
 function GameRoom({ info }: { info: (typeof games)[number] }) {
+  const { tell } = useCharacter()
+  const name = tell(info.name)
   const [game, setGame] = useState<Game | null>(null)
   const [finished, setFinished] = useState(false)
   const [slower, setSlower] = useState(false)
   const [stars, setStars] = useState(loadStars)
   const content = useRiver()
-  const costume = useCostume()
+  const hero = useLook()
   const world =
     info.world === 'reef' && content.topic.id !== 'ocean'
       ? 'rooftops'
@@ -291,7 +295,7 @@ function GameRoom({ info }: { info: (typeof games)[number] }) {
       <TopBar
         back="/games"
         backLabel="Games"
-        title={game ? `${info.name} · Level ${level}` : info.name}
+        title={game ? `${name} · Level ${level}` : name}
       ></TopBar>
       <section
         className={`${river.playCard} ${playing ? styles.playingCard : ''}`}
@@ -315,18 +319,18 @@ function GameRoom({ info }: { info: (typeof games)[number] }) {
             <Diorama
               act={info.act}
               className={styles.introScene}
-              costume={costume}
+              look={hero}
               ground="#fffaf3"
               world={world}
             />
-            <StepHeading>{info.name}</StepHeading>
+            <StepHeading>{name}</StepHeading>
             <p className={river.winMeaning}>
               {info.goal}
               <HomeText text={info.goal} />
             </p>
             <div className={styles.how}>
               <p>
-                {info.how}
+                {tell(info.how)}
                 <HomeText text={info.how} />
               </p>
               <SpeakButton label="Hear how to play" text={info.how} />

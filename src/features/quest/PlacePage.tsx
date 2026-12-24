@@ -4,7 +4,7 @@ import { PlaceholderPage } from '../../app/PlaceholderPage'
 import { places } from '../../content/places'
 import { Stars } from '../games/GameList'
 import { loadStars } from '../games/gameStars'
-import { HomeText, Page, PandaHeader } from '../river/parts'
+import { HomeText, Page, HeroHeader } from '../river/parts'
 import styles from './Quest.module.css'
 
 /** Learner Profile Peaks, the ATL Skills Lab or the Concept Compass. */
@@ -35,7 +35,7 @@ export function PlacePage() {
 
   return (
     <Page art={place.id} wide>
-      <PandaHeader happy={!next} text={place.intro} title={place.name} />
+      <HeroHeader happy={!next} text={place.intro} title={place.name} />
       <ul className={styles.trails}>
         {cards.map((card) => {
           const action = stars[card.id]

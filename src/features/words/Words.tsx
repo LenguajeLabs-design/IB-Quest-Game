@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { speak } from '../../lib/speech'
-import { HomeText, Page, PandaHeader } from '../river/parts'
+import { HomeText, Page, HeroHeader } from '../river/parts'
 import { Photo } from '../river/Photo'
 import { useHomeLanguage } from '../river/useHomeLanguage'
 import styles from './Words.module.css'
@@ -23,7 +23,7 @@ export function Words() {
 
   return (
     <Page wide>
-      <PandaHeader
+      <HeroHeader
         happy={collected.size === wordTotal}
         text="Collect every word. Tap one to hear it."
         title="My Words"
@@ -31,7 +31,7 @@ export function Words() {
         <p className={styles.total}>
           💬 {collected.size} / {wordTotal}
         </p>
-      </PandaHeader>
+      </HeroHeader>
       <div className={styles.sets} role="group" aria-label="Choose your words">
         {wordSets.map(({ icon, id, words, wordsName }) => (
           <button

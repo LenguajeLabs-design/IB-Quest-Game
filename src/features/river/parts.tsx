@@ -5,7 +5,8 @@ import { homeLanguages } from '../../content/homeLanguages'
 import type { RiverOption } from '../../content/schemas/river'
 import { MusicButton } from '../../lib/MusicButton'
 import { speak } from '../../lib/speech'
-import { PandaPicture } from '../costumes/PandaPicture'
+import { HeroPicture } from '../characters/HeroPicture'
+import { useCharacter } from '../characters/useCharacter'
 import { useCostume } from '../costumes/useCostume'
 import { joinHome } from './homeSentence'
 import { artUrl, type Art } from './artUrl'
@@ -41,6 +42,7 @@ export function SpeakButton({
   text: string
 }) {
   const { language, translate } = useHomeLanguage()
+  const { tell } = useCharacter()
   const line = home ?? translate(text)
   return (
     <span className={styles.speakGroup}>
@@ -48,7 +50,7 @@ export function SpeakButton({
         aria-label={label}
         className={styles.speakButton}
         type="button"
-        onClick={() => speak(text)}
+        onClick={() => speak(tell(text))}
       >
         <SpeakerIcon />
       </button>
@@ -153,8 +155,8 @@ export function TopBar({
   )
 }
 
-/** Panda says hello at the top of each page that has the bottom menu. */
-export function PandaHeader({
+/** The character says hello at the top of each page that has the bottom menu. */
+export function HeroHeader({
   children,
   happy = false,
   text,
@@ -165,46 +167,48 @@ export function PandaHeader({
   text: string
   title: string
 }) {
+  const { tell } = useCharacter()
   return (
     <>
       <Toolbar />
       <header className={styles.riverHeader}>
-        <Panda mood={happy ? 'happy' : 'calm'} />
+        <Hero mood={happy ? 'happy' : 'calm'} />
         <div className={styles.riverGreeting}>
           <h1>
-            {title}
+            {tell(title)}
             <HomeText text={title} />
           </h1>
           <p>
-            {text}
+            {tell(text)}
             <HomeText text={text} />
           </p>
           {children}
-          <SpeakButton text={text} label="Hear Panda" />
+          <SpeakButton text={text} label={tell('Hear Panda')} />
         </div>
       </header>
     </>
   )
 }
 
-export function Panda({ mood }: { mood: 'calm' | 'happy' | 'thinking' }) {
+export function Hero({ mood }: { mood: 'calm' | 'happy' | 'thinking' }) {
   const costume = useCostume()
   return (
     <span
       className={`${styles.panda} ${styles[mood] ?? ''}`}
       aria-hidden="true"
     >
-      <PandaPicture alive costume={costume} />
+      <HeroPicture alive costume={costume} />
     </span>
   )
 }
 
 export function DisplayBoard({ completed }: { completed: string[] }) {
   const { stops } = useRiver()
+  const { tell } = useCharacter()
   return (
     <section className={styles.board} aria-labelledby="board-title">
       <h2 id="board-title">
-        Panda’s PYPx display
+        {tell('Panda’s PYPx display')}
         <HomeText text="Panda’s PYPx display" />
       </h2>
       <ul>

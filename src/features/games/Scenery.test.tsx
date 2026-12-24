@@ -1,3 +1,4 @@
+import { characters } from '../characters/characters'
 import { act, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Diorama, type Act } from './Diorama'
@@ -108,23 +109,26 @@ describe('paper scenery', () => {
     expect([one(), one(), one()]).toEqual([two(), two(), two()])
   })
 
-  it.each<Act>(['fly', 'gulp', 'hop', 'sort', 'win'])(
-    'shows Panda in the %s picture',
-    (scene) => {
-      render(
-        <Diorama
-          act={scene}
-          costume="explorer"
-          ground="#fff"
-          stars={2}
-          still
-          world="sky"
-        />,
-      )
-      expect(calls).toContain('ellipse')
-      expect(numbers.every(Number.isFinite)).toBe(true)
-    },
-  )
+  it.each(
+    characters.flatMap(({ id }) =>
+      (['fly', 'gulp', 'hop', 'sort', 'win'] as Act[]).map(
+        (scene) => [id, scene] as const,
+      ),
+    ),
+  )('shows %s in the %s picture', (character, scene) => {
+    render(
+      <Diorama
+        act={scene}
+        look={{ character, costume: 'explorer' }}
+        ground="#fff"
+        stars={2}
+        still
+        world="sky"
+      />,
+    )
+    expect(calls).toContain('ellipse')
+    expect(numbers.every(Number.isFinite)).toBe(true)
+  })
 
   it('says how many stars were won, and moves', () => {
     const frames: FrameRequestCallback[] = []
