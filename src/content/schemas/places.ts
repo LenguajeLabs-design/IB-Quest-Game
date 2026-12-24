@@ -10,9 +10,8 @@ const PhotoSchema = z.enum(Object.keys(photos) as PhotoId[])
 const PlaceWordSchema = z
   .object({
     id: IdSchema,
-    icon: TextSchema,
-    /** A real photo to show in place of the icon. */
-    photo: PhotoSchema.optional(),
+    /** A real photo that shows what the word means. */
+    photo: PhotoSchema,
     word: TextSchema,
     meaning: TextSchema,
     /** A short story to match with the word. It must not name the word. */

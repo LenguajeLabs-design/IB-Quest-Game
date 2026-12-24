@@ -135,7 +135,7 @@ export class TumblingNotes extends Game {
       const line = this.lines.find(({ id }) => id === note.bucketId)
       this.wrong(
         { text: note.hint },
-        { title: note.text, detail: line?.label ?? '' },
+        { photo: note.photo, title: note.text, detail: line?.label ?? '' },
       )
     }
 

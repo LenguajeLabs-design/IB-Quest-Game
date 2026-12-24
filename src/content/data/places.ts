@@ -27,7 +27,6 @@ export const placesData: PlaceContent[] = [
         words: [
           {
             id: 'inquirer',
-            icon: '🔍',
             photo: 'bug-in-hand',
             word: 'Inquirer',
             meaning: 'Someone who is curious and asks questions.',
@@ -35,7 +34,6 @@ export const placesData: PlaceContent[] = [
           },
           {
             id: 'knowledgeable',
-            icon: '📚',
             photo: 'library-chair',
             word: 'Knowledgeable',
             meaning:
@@ -44,7 +42,6 @@ export const placesData: PlaceContent[] = [
           },
           {
             id: 'thinker',
-            icon: '🧩',
             photo: 'chess-friends',
             word: 'Thinker',
             meaning: 'Someone who thinks carefully to solve problems.',
@@ -52,7 +49,6 @@ export const placesData: PlaceContent[] = [
           },
           {
             id: 'communicator',
-            icon: '💬',
             photo: 'talk-to-group',
             word: 'Communicator',
             meaning: 'Someone who shares ideas well and listens to others.',
@@ -60,7 +56,6 @@ export const placesData: PlaceContent[] = [
           },
           {
             id: 'principled',
-            icon: '⚖️',
             photo: 'match-handshake',
             word: 'Principled',
             meaning: 'Someone who is honest and fair.',
@@ -75,7 +70,6 @@ export const placesData: PlaceContent[] = [
         words: [
           {
             id: 'open-minded',
-            icon: '🚪',
             photo: 'hammock-talk',
             word: 'Open-minded',
             meaning:
@@ -84,7 +78,6 @@ export const placesData: PlaceContent[] = [
           },
           {
             id: 'caring',
-            icon: '💛',
             photo: 'holding-hands',
             word: 'Caring',
             meaning: 'Someone who is kind and helps others.',
@@ -92,7 +85,6 @@ export const placesData: PlaceContent[] = [
           },
           {
             id: 'risk-taker',
-            icon: '🧗',
             photo: 'stepping-stones',
             word: 'Risk-taker',
             meaning: 'Someone who is brave and tries new things.',
@@ -100,7 +92,6 @@ export const placesData: PlaceContent[] = [
           },
           {
             id: 'balanced',
-            icon: '🤸',
             photo: 'bike-help',
             word: 'Balanced',
             meaning: 'Someone who makes time for learning, play and rest.',
@@ -108,7 +99,6 @@ export const placesData: PlaceContent[] = [
           },
           {
             id: 'reflective',
-            icon: '🪞',
             photo: 'careful-writing',
             word: 'Reflective',
             meaning:
@@ -140,35 +130,35 @@ export const placesData: PlaceContent[] = [
         words: [
           {
             id: 'thinking-skills',
-            icon: '🧠',
+            photo: 'cube-in-hand',
             word: 'Thinking skills',
             meaning: 'Using your mind to solve problems and make ideas.',
             clue: 'We compare two answers and decide which one makes more sense.',
           },
           {
             id: 'research-skills',
-            icon: '🔎',
+            photo: 'library-reading',
             word: 'Research skills',
             meaning: 'Finding information and checking that it is true.',
             clue: 'We look in books and on websites. We write down where we found the facts.',
           },
           {
             id: 'communication-skills',
-            icon: '🗣️',
+            photo: 'giving-a-talk',
             word: 'Communication skills',
             meaning: 'Sharing ideas by speaking, writing and listening.',
             clue: 'We practise our talk so that everyone can understand it.',
           },
           {
             id: 'social-skills',
-            icon: '🤝',
+            photo: 'map-together',
             word: 'Social skills',
             meaning: 'Working well with other people.',
             clue: 'We share the jobs in our group and take turns.',
           },
           {
             id: 'self-management-skills',
-            icon: '⏰',
+            photo: 'week-planner',
             word: 'Self-management skills',
             meaning: 'Looking after your time, your things and your feelings.',
             clue: 'I make a plan, pack my bag and finish my work on time.',
@@ -198,28 +188,28 @@ export const placesData: PlaceContent[] = [
         words: [
           {
             id: 'form',
-            icon: '🔷',
+            photo: 'shell-in-hand',
             word: 'Form',
             meaning: 'What is it like?',
             clue: 'We look at an animal shelter. How big is it? What is inside?',
           },
           {
             id: 'function',
-            icon: '⚙️',
+            photo: 'turning-gears',
             word: 'Function',
             meaning: 'How does it work?',
             clue: 'We look at a recycling machine. What does each part do?',
           },
           {
             id: 'causation',
-            icon: '🎯',
+            photo: 'water-drop',
             word: 'Causation',
             meaning: 'Why is it like this?',
             clue: 'Some dogs have no home. What made this happen?',
           },
           {
             id: 'change',
-            icon: '🦋',
+            photo: 'turning-leaves',
             word: 'Change',
             meaning: 'How is it changing?',
             clue: 'This beach was clean ten years ago. What is different now?',
@@ -233,21 +223,21 @@ export const placesData: PlaceContent[] = [
         words: [
           {
             id: 'connection',
-            icon: '🔗',
+            photo: 'joined-ropes',
             word: 'Connection',
             meaning: 'How is it linked to other things?',
             clue: 'Litter falls in a river. How does this touch the sea and the animals?',
           },
           {
             id: 'perspective',
-            icon: '👓',
+            photo: 'friends-talk',
             word: 'Perspective',
             meaning: 'What do different people think?',
             clue: 'A shop owner and a cat lover talk about strays. What does each one say?',
           },
           {
             id: 'responsibility',
-            icon: '🙌',
+            photo: 'feeding-strays',
             word: 'Responsibility',
             meaning: 'What should we do?',
             clue: 'We know that litter hurts animals. What is our job now?',

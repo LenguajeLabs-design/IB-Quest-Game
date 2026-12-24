@@ -17,6 +17,7 @@ import {
   StepHeading,
   TopBar,
 } from '../river/parts'
+import { Photo } from '../river/Photo'
 import river from '../river/River.module.css'
 
 type StepProps = {
@@ -49,8 +50,8 @@ function StoryStep({ onReady, step }: StepProps) {
     <>
       <StepHeading>Be Open-Minded</StepHeading>
       <div className={quest.posters} aria-hidden="true">
-        <span>🧒🏽 🏔️</span>
-        <span>🐠 👧🏻</span>
+        <Photo decorative id="snowy-mountain" />
+        <Photo decorative id="reef-fish" />
       </div>
       {story.map((text) => (
         <div className={quest.clue} key={text}>
@@ -78,10 +79,8 @@ function TermStep({ onReady, step }: StepProps) {
   const toggle = simple ? 'Show full English' : 'Show Simple English'
   return (
     <>
-      <div className={quest.meet}>
-        <span aria-hidden="true" className={quest.wordIcon}>
-          🚪
-        </span>
+      <div className={`${quest.meet} ${quest.meetPhoto}`}>
+        <Photo className={quest.wordPhoto} id="hammock-talk" />
         <div>
           <p className={quest.kicker}>
             Today’s power word
@@ -112,16 +111,16 @@ function TermStep({ onReady, step }: StepProps) {
 function ComparisonStep({ onReady, step }: StepProps) {
   if (step.type !== 'exampleComparison') return null
   const examples = [
-    { icon: '🌟', name: 'Open-minded', key: step.exampleKey },
-    { icon: '🧱', name: 'Not yet', key: step.nonExampleKey },
-  ]
+    { photo: 'open-gate', name: 'Open-minded', key: step.exampleKey },
+    { photo: 'locked-door', name: 'Not yet', key: step.nonExampleKey },
+  ] as const
   return (
     <>
       <StepHeading>{getContentCopy(step.promptKey)}</StepHeading>
       <div className={quest.examples}>
-        {examples.map(({ icon, key, name }) => (
+        {examples.map(({ key, name, photo }) => (
           <article key={name}>
-            <span aria-hidden="true">{icon}</span>
+            <Photo decorative id={photo} />
             <h2>
               {name}
               <HomeText text={name} />

@@ -78,11 +78,6 @@
   border-radius: 1.4rem;
 }
 
-.words li > button > span:first-child {
-  font-size: 3rem;
-  line-height: 1.2;
-}
-
 .words strong {
   font-family: var(--font-display);
   font-size: 1.45rem;

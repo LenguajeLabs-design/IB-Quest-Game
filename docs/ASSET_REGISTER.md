@@ -21,7 +21,7 @@ This register records the provenance and review state of visual assets used by t
 
 ## Photos and music
 
-- `public/photos/*.jpg`: 44 real photos (16 for the ocean topic, 18 for the stray animals topic, 10 for the learner profile words) from the Open Images dataset, originally posted on Flickr, added 2026-12-23 and 2026-12-24. All are listed there as CC BY 2.0; confirm each source page before public release. They are cropped and resized. Titles, photographers and source links are in `src/content/data/photos.ts` and shown on the in-game Photo credits page.
+- `public/photos/*.jpg`: 66 real photos (16 for the ocean topic, 18 for the stray animals topic, 10 for the learner profile words, 19 for the other words, 3 for the Be Open-Minded mission) from the Open Images dataset, originally posted on Flickr, added 2026-12-23 and 2026-12-24. All are listed there as CC BY 2.0; confirm each source page before public release. They are cropped and resized. Titles, photographers and source links are in `src/content/data/photos.ts` and shown on the in-game Photo credits page.
 - Sound effects: played by the browser from notes written for this project. No samples are used.
 
 ## Game art

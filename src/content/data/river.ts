@@ -456,10 +456,11 @@ export const riverData = {
       meaning: 'Doing something with what I learned.',
     },
   ],
-  /** Each word needs one action and some things a teacher might say. */
+  /** Each word needs a photo, one action and things a teacher might say. */
   challenge: [
     {
       id: 'tuning-in',
+      photo: 'aquarium-window',
       action: 'Share what I already know and wonder',
       teacherSays: [
         'Before we start, let’s do some tuning in.',
@@ -468,6 +469,7 @@ export const riverData = {
     },
     {
       id: 'central-idea',
+      photo: 'glowing-bulb',
       action: 'Say the one big idea I am learning about',
       teacherSays: [
         'What is your central idea?',
@@ -476,6 +478,7 @@ export const riverData = {
     },
     {
       id: 'lines-of-inquiry',
+      photo: 'watermelon-parts',
       action: 'Look at the smaller parts of the big idea',
       teacherSays: [
         'Let’s check our lines of inquiry.',
@@ -484,6 +487,7 @@ export const riverData = {
     },
     {
       id: 'finding-out',
+      photo: 'microscope',
       action: 'Read, ask and watch to get information',
       teacherSays: [
         'This week is all about finding out.',
@@ -492,6 +496,7 @@ export const riverData = {
     },
     {
       id: 'sorting-out',
+      photo: 'sorted-market',
       action: 'Group my notes and look for patterns',
       teacherSays: [
         'Your group is ready for sorting out.',
@@ -500,6 +505,7 @@ export const riverData = {
     },
     {
       id: 'going-further',
+      photo: 'deep-diver',
       action: 'Follow a new question more deeply',
       teacherSays: [
         'I think you are ready for going further.',
@@ -508,6 +514,7 @@ export const riverData = {
     },
     {
       id: 'making-conclusions',
+      photo: 'whiteboard-ideas',
       action: 'Say what I think now, and why',
       teacherSays: [
         'It is time to start making conclusions.',
@@ -516,6 +523,7 @@ export const riverData = {
     },
     {
       id: 'taking-action',
+      photo: 'beach-clean-up',
       action: 'Use what I learned to help or change something',
       teacherSays: [
         'How will your group be taking action?',

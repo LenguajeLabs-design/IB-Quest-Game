@@ -25,6 +25,7 @@ import {
   StepHeading,
   TopBar,
 } from './parts'
+import { Photo } from './Photo'
 import { useRiverProgress } from './progress'
 import styles from './River.module.css'
 import { useHomeLanguage } from './useHomeLanguage'
@@ -124,6 +125,7 @@ function Round({ isLast, onDone, round }: RoundProps) {
           <OptionButton
             key={option.id}
             option={option}
+            photo={option.photo}
             picked={picked?.id === option.id}
             onPick={() => pick(option)}
           />
@@ -172,8 +174,9 @@ function Results({
       <NewCostumes />
       {practise.length ? (
         <ul className={styles.practiseList}>
-          {practise.map(({ id, meaning, word }) => (
+          {practise.map(({ id, meaning, photo, word }) => (
             <li key={id}>
+              <Photo decorative id={photo} />
               <div>
                 <strong>
                   {riverContent.stops.some((stop) => stop.id === id) ? (
