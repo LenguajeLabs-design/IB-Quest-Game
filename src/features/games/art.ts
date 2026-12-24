@@ -298,6 +298,8 @@ export function drawPanda(
     costume?: CostumeId
     legs?: number
     mood?: 'happy' | 'oops'
+    /** An open mouth that smiles, not one that breathes in. */
+    laugh?: boolean
     /** 0 is closed and 1 is wide open. */
     mouth?: number
     size?: number
@@ -312,6 +314,7 @@ export function drawPanda(
     angle = 0,
     blink = false,
     costume = 'explorer',
+    laugh = false,
     legs = 0,
     mood = 'happy',
     mouth = 0,
@@ -399,7 +402,16 @@ export function drawPanda(
       ellipse(ctx, eye - 1.9, -18.4, 1, 1.1, 'white')
     }
   }
-  if (mouth > 0.05) {
+  if (laugh) {
+    ctx.fillStyle = '#6b1f1f'
+    ctx.beginPath()
+    ctx.moveTo(-4, -10)
+    ctx.quadraticCurveTo(5, -7, 14, -10)
+    ctx.quadraticCurveTo(13, 3, 5, 3)
+    ctx.quadraticCurveTo(-3, 3, -4, -10)
+    ctx.fill()
+    ellipse(ctx, 5, -0.6, 4.6, 2.6, '#ff8a8a')
+  } else if (mouth > 0.05) {
     ellipse(ctx, 7, -7, 4 + mouth * 9, 2 + mouth * 11, '#6b1f1f')
     ellipse(ctx, 7, -3 + mouth * 3, 2 + mouth * 5, 1 + mouth * 4, '#ff8a8a')
   } else {

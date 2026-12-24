@@ -26,6 +26,7 @@ import {
   StepHeading,
   TopBar,
 } from '../river/parts'
+import { Photo } from '../river/Photo'
 import river from '../river/River.module.css'
 import { useHomeLanguage } from '../river/useHomeLanguage'
 import styles from './Quest.module.css'
@@ -86,10 +87,17 @@ function Meet({ onReady, words }: { onReady: () => void; words: PlaceWord[] }) {
   const label = isLast ? 'I am ready to play' : 'Next word'
   return (
     <>
-      <div className={styles.meet} key={item.id}>
-        <span aria-hidden="true" className={styles.wordIcon}>
-          {item.icon}
-        </span>
+      <div
+        className={`${styles.meet} ${item.photo ? styles.meetPhoto : ''}`}
+        key={item.id}
+      >
+        {item.photo ? (
+          <Photo className={styles.wordPhoto} id={item.photo} />
+        ) : (
+          <span aria-hidden="true" className={styles.wordIcon}>
+            {item.icon}
+          </span>
+        )}
         <div>
           <p className={styles.kicker}>
             Meet the word
@@ -170,7 +178,11 @@ function Question({
         </p>
         <SpeakButton label="Hear the story" text={word.clue} />
       </div>
-      <div className={river.options}>
+      <div
+        className={`${river.options} ${
+          choices.every(({ photo }) => photo) ? styles.photoChoices : ''
+        }`}
+      >
         {choices.map((choice) => (
           <button
             aria-pressed={picked?.id === choice.id}
@@ -185,8 +197,12 @@ function Question({
             type="button"
             onClick={() => pick(choice)}
           >
-            <span aria-hidden="true">{choice.icon}</span>
-            {choice.word}
+            {choice.photo ? (
+              <Photo decorative id={choice.photo} />
+            ) : (
+              <span aria-hidden="true">{choice.icon}</span>
+            )}
+            <strong>{choice.word}</strong>
           </button>
         ))}
       </div>

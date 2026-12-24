@@ -212,7 +212,11 @@ function Finished({
               <SpeakButton
                 label={`Hear: ${title}`}
                 text={`${title.replace(/\.$/, '')}. ${detail}`}
-                home={joinHome(translate(title), translate(detail))}
+                home={joinHome(
+                  translate(title),
+                  translate(detail),
+                  title.endsWith('.') ? ' ' : '. ',
+                )}
               />
             </li>
           ))}

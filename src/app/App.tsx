@@ -1,3 +1,4 @@
+import { unlockVoice } from '../lib/speech'
 import { useEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { HomeText } from '../features/river/parts'
@@ -51,8 +52,12 @@ export function App() {
   }, [pathname])
 
   useEffect(() => {
-    document.addEventListener('click', unlockMusic)
-    return () => document.removeEventListener('click', unlockMusic)
+    const unlock = () => {
+      unlockMusic()
+      unlockVoice()
+    }
+    document.addEventListener('click', unlock)
+    return () => document.removeEventListener('click', unlock)
   }, [])
 
   return (

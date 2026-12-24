@@ -22,6 +22,7 @@ import { Photo } from './Photo'
 import { homeSentence, joinHome } from './homeSentence'
 import { getNextStop, useRiverProgress } from './progress'
 import styles from './River.module.css'
+import { sayAnswer } from './sayAnswer'
 import { useRiver } from './useRiver'
 import { useHomeLanguage } from './useHomeLanguage'
 
@@ -201,11 +202,13 @@ function SayStep({ onNext, stop }: StepProps) {
   const { say } = stop
   const { language, translate } = useHomeLanguage()
   const ready = say.parts.every(({ id }) => choices[id]?.correct)
-  const sentence = say.parts
-    .map(({ id, starter }) => `${starter} ${choices[id]?.text ?? '…'}`)
-    .join(' ')
-    .replace(/ I notice/, '. I notice')
-    .concat('.')
+  const sentence = sayAnswer(
+    say.parts.map(({ id, starter }) => ({
+      id,
+      starter,
+      text: choices[id]?.text,
+    })),
+  )
   const home = language
     ? homeSentence(
         language.id,
@@ -261,8 +264,9 @@ function SayStep({ onNext, stop }: StepProps) {
               type="button"
               onClick={() => speak(sentence)}
             >
+              <SpeakerIcon />
               <span>
-                <span aria-hidden="true">🔊 </span>Hear it first
+                Hear it first
                 <HomeText text="Hear it first" />
               </span>
             </button>

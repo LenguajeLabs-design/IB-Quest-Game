@@ -1000,7 +1000,9 @@ export function drawWorld(
       },
     )
     const moved = (travel * speed) % TILE
-    for (let x = -moved; x < width; x += TILE)
+    // The leaves at the front are only in the corner.
+    const end = front && speed === 0 ? 1 : width
+    for (let x = -moved; x < end; x += TILE)
       stamp(ctx, sprite, x + TILE / 2, (top + bottom) / 2)
   })
 }
