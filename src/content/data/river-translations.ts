@@ -46,20 +46,20 @@ export const riverContentTranslations: Translations = {
     ko: '판다는 무엇을 해야 할까요?',
     de: 'Was soll Panda tun?',
   },
-  'Make his final poster': {
+  'Make Panda’s final poster': {
     'zh-Hans': '做最后的海报',
     ko: '마지막 포스터 만들기',
-    de: 'Sein fertiges Plakat machen',
+    de: 'Pandas fertiges Plakat machen',
   },
   'Not yet! The poster comes later. Tuning in is the start.': {
     'zh-Hans': '还没到时候！海报以后再做。“Tuning in” 是第一步。',
     ko: '아직 아니에요! 포스터는 나중에 만들어요. “Tuning in”은 시작 단계예요.',
     de: 'Noch nicht! Das Plakat kommt später. „Tuning in“ ist der Anfang.',
   },
-  'Share what he knows and wonders': {
-    'zh-Hans': '说说他知道什么、想知道什么',
+  'Share what Panda knows and wonders': {
+    'zh-Hans': '说说熊猫知道什么、想知道什么',
     ko: '아는 것과 궁금한 것 말하기',
-    de: 'Erzählen, was er weiß und was er sich fragt',
+    de: 'Erzählen, was Panda weiß und was er sich fragt',
   },
   'Yes! Tuning in means: What do I know? What do I wonder?': {
     'zh-Hans': '对！“Tuning in” 就是想：我知道什么？我想知道什么？',
@@ -121,11 +121,11 @@ export const riverContentTranslations: Translations = {
     ko: '바다 동물이 플라스틱을 먹을지도 몰라요. 잘 모르겠어요.',
     de: 'Vielleicht fressen Meerestiere Plastik. Ich bin nicht sicher.',
   },
-  '“Maybe” and “I am not sure” tell us he is still wondering.': {
+  '“Maybe” and “I am not sure” tell us Panda is still wondering.': {
     'zh-Hans':
-      '“Maybe”（也许）和 “I am not sure”（我不确定）告诉我们，他还在想。',
+      '“Maybe”（也许）和 “I am not sure”（我不确定）告诉我们，熊猫还在想。',
     ko: '“Maybe”(어쩌면)와 “I am not sure”(잘 모르겠어요)는 아직 궁금해한다는 뜻이에요.',
-    de: '„Maybe“ (vielleicht) und „I am not sure“ (ich bin nicht sicher) zeigen, dass er es sich noch fragt.',
+    de: '„Maybe“ (vielleicht) und „I am not sure“ (ich bin nicht sicher) zeigen, dass Panda es sich noch fragt.',
   },
   'Many shopping bags are made of plastic.': {
     'zh-Hans': '很多购物袋是塑料做的。',
@@ -142,10 +142,10 @@ export const riverContentTranslations: Translations = {
     ko: '누가 바다를 청소하는지 알아보고 싶어요.',
     de: 'Ich möchte herausfinden, wer das Meer sauber macht.',
   },
-  '“I want to find out” means he does not know yet.': {
-    'zh-Hans': '“I want to find out”（我想弄清楚）说明他还不知道。',
+  '“I want to find out” means Panda does not know yet.': {
+    'zh-Hans': '“I want to find out”（我想弄清楚）说明熊猫还不知道。',
     ko: '“I want to find out”(알아보고 싶어요)은 아직 모른다는 뜻이에요.',
-    de: '„I want to find out“ (ich möchte herausfinden) heißt, dass er es noch nicht weiß.',
+    de: '„I want to find out“ (ich möchte herausfinden) heißt, dass Panda es noch nicht weiß.',
   },
   'Panda is tuned in! He knows some things and wonders about others.': {
     'zh-Hans': '熊猫进入主题了！有些事他知道，有些事他还想知道。',
@@ -452,10 +452,10 @@ export const riverContentTranslations: Translations = {
     ko: '정보가 많이 모였어요. 이제 “sorting out”을 할 시간이에요.',
     de: 'Ihr habt viele Informationen. Jetzt ist es Zeit für „sorting out“.',
   },
-  'Group his notes and look for patterns': {
+  'Group Panda’s notes and look for patterns': {
     'zh-Hans': '把笔记分组，找出规律',
     ko: '노트를 묶고 규칙 찾기',
-    de: 'Seine Notizen gruppieren und Muster suchen',
+    de: 'Pandas Notizen gruppieren und Muster suchen',
   },
   'Yes! Sorting out helps us see what our information means.': {
     'zh-Hans': '对！“Sorting out” 帮助我们看懂信息的意思。',
@@ -1184,6 +1184,16 @@ export const riverUiTranslations = {
     ko: '앞으로 듣게 될 다른 말',
     de: 'Weitere Wörter, die du hören wirst',
   },
+  'Who do you want to be?': {
+    'zh-Hans': '你想当谁？',
+    ko: '누가 되고 싶어요?',
+    de: 'Wer möchtest du sein?',
+  },
+  'Your teacher asks': {
+    'zh-Hans': '老师问',
+    ko: '선생님이 물어요',
+    de: 'Deine Lehrkraft fragt',
+  },
   'Your teacher says': {
     'zh-Hans': '老师说',
     ko: '선생님 말씀',
@@ -1577,7 +1587,7 @@ export const riverUiTranslations = {
   'Wearing it': {
     'zh-Hans': '正在穿',
     ko: '입고 있어요',
-    de: 'Trägt er gerade',
+    de: 'Wird getragen',
   },
   Explorer: {
     'zh-Hans': '探险家',

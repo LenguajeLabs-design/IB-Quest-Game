@@ -1,4 +1,5 @@
-import { drawPanda, drawPhoto, drawSparks, roundBox, textBox } from './art'
+import { drawHero } from '../characters/drawHero'
+import { drawPhoto, drawSparks, roundBox, textBox } from './art'
 import { blob, cut, getSprite, paperCard, stamp } from './paper'
 import { drawWorld } from './scenery'
 import { riverContent } from '../../content/river'
@@ -279,8 +280,8 @@ export class TumblingNotes extends Game {
           size: 20,
         })
       // Panda rides down on the note.
-      drawPanda(ctx, {
-        costume: paint.costume,
+      drawHero(ctx, {
+        look: paint.look,
         x: x + noteWidth - 32,
         y: this.y - 27,
         size: 0.72,

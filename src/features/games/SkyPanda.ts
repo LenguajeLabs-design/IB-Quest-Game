@@ -1,4 +1,5 @@
-import { drawKite, drawPanda, drawSparks, leaf, roundBox, textBox } from './art'
+import { drawHero } from '../characters/drawHero'
+import { drawKite, drawSparks, leaf, roundBox, textBox } from './art'
 import {
   clamp,
   ease,
@@ -244,8 +245,8 @@ export class SkyPanda extends Game {
     ctx.translate(this.pandaX, this.y)
     ctx.rotate(tilt + spin)
     drawKite(ctx, this.time)
-    drawPanda(ctx, {
-      costume: paint.costume,
+    drawHero(ctx, {
+      look: paint.look,
       x: 0,
       y: 0,
       legs: 1,

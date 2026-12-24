@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { HomeText, Page, Panda } from '../features/river/parts'
+import { HomeText, Page, Hero } from '../features/river/parts'
 import river from '../features/river/River.module.css'
 
 /** Shown when an address does not match any part of the game. */
@@ -8,7 +8,7 @@ export function PlaceholderPage() {
     <Page>
       <section className={river.playCard}>
         <div className={river.win}>
-          <Panda mood="thinking" />
+          <Hero mood="thinking" />
           <h1 className={river.stepHeading}>Trail not found</h1>
           <p>
             This path is not on the map.

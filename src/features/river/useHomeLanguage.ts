@@ -1,4 +1,6 @@
 import { useSyncExternalStore } from 'react'
+import { characters, retell, type CharacterId } from '../characters/characters'
+import { useCharacter } from '../characters/useCharacter'
 import {
   placeContentTranslations,
   placeUiTranslations,
@@ -19,9 +21,22 @@ const translations: Record<string, Record<HomeLanguage, string>> = {
   ...placeContentTranslations,
   ...placeUiTranslations,
 }
+// Lines about Panda can also be found by the way other characters tell them.
+const allTranslations = Object.fromEntries(
+  Object.entries(translations).flatMap(([text, lines]) =>
+    characters.map(({ id }) => [retell(id, text, 'en'), lines]),
+  ),
+)
+
 /** The home-language version, or undefined when it is missing. */
-export const translateTo = (id: HomeLanguage, text: string) =>
-  translations[text]?.[id]
+export function translateTo(
+  id: HomeLanguage,
+  text: string,
+  character: CharacterId = 'panda',
+) {
+  const line = allTranslations[text]?.[id]
+  return line && retell(character, line, id)
+}
 
 const listeners = new Set<() => void>()
 
@@ -55,10 +70,12 @@ function subscribe(listener: () => void) {
 
 export function useHomeLanguage() {
   const id = useSyncExternalStore(subscribe, () => current)
+  const { character } = useCharacter()
 
   return {
     language: findHomeLanguage(id),
     /** The home-language version, or undefined when support is off or missing. */
-    translate: (text: string) => (id ? translateTo(id, text) : undefined),
+    translate: (text: string) =>
+      id ? translateTo(id, text, character) : undefined,
   }
 }

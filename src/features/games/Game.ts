@@ -1,5 +1,5 @@
 import type { PhotoId } from '../../content/data/photos'
-import type { CostumeId } from '../costumes/costumes'
+import type { Look } from '../characters/useLook'
 import type { EffectName } from '../../lib/music'
 
 /** Games are drawn on a stage that is always this tall. Its width changes. */
@@ -43,7 +43,7 @@ export type Paint = {
   ctx: CanvasRenderingContext2D
   font: string
   home: (text: string) => string | undefined
-  costume: CostumeId
+  look: Look
   photo: (id: PhotoId) => HTMLImageElement | undefined
 }
 

@@ -1,23 +1,30 @@
 import { useEffect, useRef } from 'react'
-import { drawPanda } from '../games/art'
-import type { CostumeId } from './costumes'
+import type { CostumeId } from '../costumes/costumes'
+import type { CharacterId } from './characters'
+import { drawHero } from './drawHero'
+import { useCharacter } from './useCharacter'
 
 const SIZE = 240
 const FRAME_MS = 50
 
-/** Panda in a costume. A secret one is only a shadow. */
-export function PandaPicture({
+/** The player's character in a costume. A secret one is only a shadow. */
+export function HeroPicture({
   alive = false,
+  character,
   className,
   costume,
   secret = false,
 }: {
-  /** Breathes, blinks and moves his tail. */
+  /** Breathes, blinks and moves. */
   alive?: boolean
+  /** Someone other than the chosen character. */
+  character?: CharacterId
   className?: string | undefined
   costume: CostumeId
   secret?: boolean
 }) {
+  const chosen = useCharacter().character
+  const shown = character ?? chosen
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -28,9 +35,9 @@ export function PandaPicture({
       if (!ctx) return
       ctx.globalCompositeOperation = 'source-over'
       ctx.clearRect(0, 0, SIZE, SIZE)
-      drawPanda(ctx, {
+      drawHero(ctx, {
         blink: seconds % 3.7 > 3.55,
-        costume,
+        look: { character: shown, costume },
         size: 2,
         squash: 1 + Math.sin(seconds * 2.4) * 0.012,
         tail: 0.4 + Math.sin(seconds * 1.7) * 0.45,
@@ -56,7 +63,7 @@ export function PandaPicture({
       frame = requestAnimationFrame(next)
     })
     return () => cancelAnimationFrame(frame)
-  }, [alive, costume, secret])
+  }, [alive, costume, secret, shown])
 
   return (
     <canvas

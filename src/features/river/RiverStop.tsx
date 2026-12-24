@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import type { RiverOption, RiverStopContent } from '../../content/schemas/river'
 import { playEffect } from '../../lib/music'
 import { speak, stopSpeaking } from '../../lib/speech'
+import { useCharacter } from '../characters/useCharacter'
 import { WinScene } from '../games/WinScene'
 import { NewCostumes } from '../costumes/NewCostumes'
 import {
@@ -12,7 +13,7 @@ import {
   HomeText,
   OptionButton,
   Page,
-  Panda,
+  Hero,
   SpeakButton,
   StepHeading,
   TopBar,
@@ -23,6 +24,7 @@ import { homeSentence, joinHome } from './homeSentence'
 import { getNextStop, useRiverProgress } from './progress'
 import styles from './River.module.css'
 import { sayAnswer } from './sayAnswer'
+import { splitPrompt } from './splitPrompt'
 import { useRiver } from './useRiver'
 import { useHomeLanguage } from './useHomeLanguage'
 
@@ -33,6 +35,7 @@ const stepNames = ['Hear it', 'Do it', 'Say it', 'Win it'] as const
 function HearStep({ onNext, stop }: StepProps) {
   const [picked, setPicked] = useState<RiverOption | null>(null)
   const { hear } = stop
+  const { tell } = useCharacter()
   const solved = picked?.correct ?? false
 
   return (
@@ -41,7 +44,7 @@ function HearStep({ onNext, stop }: StepProps) {
       <div className={styles.scene}>
         <div className={styles.scenePicture}>
           <Photo id={stop.photo} />
-          <Panda mood={picked ? (solved ? 'happy' : 'thinking') : 'calm'} />
+          <Hero mood={picked ? (solved ? 'happy' : 'thinking') : 'calm'} />
         </div>
         <div>
           <p className={styles.sceneText}>
@@ -82,7 +85,7 @@ function HearStep({ onNext, stop }: StepProps) {
       <Feedback good={solved} text={picked?.feedback ?? null} />
       {solved ? (
         <button className={styles.mainButton} type="button" onClick={onNext}>
-          Now help Panda do it
+          {tell('Now help Panda do it')}
           <HomeText text="Now help Panda do it" />
         </button>
       ) : null}
@@ -120,8 +123,8 @@ function SortStep({ onNext, stop }: StepProps) {
 
   return (
     <>
-      <StepHeading>{sort.title}</StepHeading>
-      <p className={styles.instruction}>
+      <StepHeading small>{sort.title}</StepHeading>
+      <p className={`${styles.instruction} ${styles.ask}`}>
         {sort.instruction}{' '}
         <SpeakButton label="Hear what to do" text={sort.instruction} />
         <HomeText text={sort.instruction} />
@@ -136,7 +139,7 @@ function SortStep({ onNext, stop }: StepProps) {
 
       {card ? (
         <div className={styles.cardRow}>
-          <Panda
+          <Hero
             mood={message ? (message.good ? 'happy' : 'thinking') : 'calm'}
           />
           <div className={styles.noteCard} key={card.id}>
@@ -201,6 +204,9 @@ function SayStep({ onNext, stop }: StepProps) {
   const [latest, setLatest] = useState<RiverOption | null>(null)
   const { say } = stop
   const { language, translate } = useHomeLanguage()
+  const prompt = splitPrompt(say.prompt)
+  const homeLine = translate(say.prompt)
+  const homePrompt = homeLine ? splitPrompt(homeLine) : undefined
   const ready = say.parts.every(({ id }) => choices[id]?.correct)
   const sentence = sayAnswer(
     say.parts.map(({ id, starter }) => ({
@@ -222,11 +228,30 @@ function SayStep({ onNext, stop }: StepProps) {
 
   return (
     <>
-      <StepHeading>Build your answer</StepHeading>
-      <p className={styles.instruction}>
-        {say.prompt} <SpeakButton label="Hear the question" text={say.prompt} />
-        <HomeText text={say.prompt} />
-      </p>
+      <StepHeading small>Build your answer</StepHeading>
+      {prompt.notes.length > 0 ? (
+        <ul className={styles.askNotes}>
+          {prompt.notes.map((note, index) => (
+            <li key={note}>
+              {note}
+              <HomeText text={note} home={homePrompt?.notes[index]} />
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <div className={styles.askBubble}>
+        <p>
+          <small>
+            Your teacher asks
+            <HomeText text="Your teacher asks" />
+          </small>
+          <strong>
+            “{prompt.question}”
+            <HomeText text={prompt.question} home={homePrompt?.question} />
+          </strong>
+        </p>
+        <SpeakButton label="Hear the question" text={say.prompt} />
+      </div>
       {say.parts.map((part) => (
         <fieldset className={styles.sayPart} key={part.id}>
           <legend>

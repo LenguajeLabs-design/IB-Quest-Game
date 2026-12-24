@@ -1,4 +1,5 @@
-import { drawPanda, drawPhoto, drawSparks, roundBox, textBox } from './art'
+import { drawHero } from '../characters/drawHero'
+import { drawPhoto, drawSparks, roundBox, textBox } from './art'
 import { bubble, paperCard } from './paper'
 import { drawWorld } from './scenery'
 import { riverContent } from '../../content/river'
@@ -266,14 +267,14 @@ export class NoteGulp extends Game {
     }
 
     const round = 1 + this.eaten.length * 0.06 + (this.full > 0 ? 0.14 : 0)
-    drawPanda(ctx, {
+    drawHero(ctx, {
       x: this.pandaX,
       y: this.y,
       legs: 0.7,
       size: round,
       squash: this.full > 0 ? 1.12 : 1,
       tail: this.time * 4,
-      costume: paint.costume,
+      look: paint.look,
       mood: this.oops > 0 ? 'oops' : 'happy',
       mouth: this.breathing ? 1 : this.oops > 0 ? 0.7 : 0,
     })

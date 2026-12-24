@@ -2,9 +2,10 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { costumes, earnedCostumes } from '../costumes/costumes'
 import { resetCostumes } from '../costumes/useCostume'
+import { setCharacter, useCharacter } from '../characters/useCharacter'
 import { allStars } from '../games/allStars'
 import { clearStars, loadStars, starTotal } from '../games/gameStars'
-import { HomeText, Page, PandaHeader } from '../river/parts'
+import { HomeText, Page, HeroHeader } from '../river/parts'
 import { useRiverProgress } from '../river/progress'
 import river from '../river/River.module.css'
 import { setTopic } from '../river/useRiver'
@@ -22,6 +23,7 @@ const look = () => ({
 /** The explorer's passport: one stamp for each finished adventure. */
 export function Journey() {
   const { reset } = useRiverProgress()
+  const { tell } = useCharacter()
   const [{ adventures, costumeCount, stars, wordCount }, setView] =
     useState(look)
   const [confirmReset, setConfirmReset] = useState(false)
@@ -39,7 +41,7 @@ export function Journey() {
 
   return (
     <Page wide>
-      <PandaHeader happy={allDone} text={text} title="My Journey" />
+      <HeroHeader happy={allDone} text={text} title="My Journey" />
       <ul className={styles.totals}>
         {totals.map(({ icon, name, of, value }) => (
           <li key={name}>
@@ -83,7 +85,7 @@ export function Journey() {
         {confirmReset ? (
           <>
             <span>
-              Clear all of Panda’s work?
+              {tell('Clear all of Panda’s work?')}
               <HomeText text="Clear all of Panda’s work?" />
             </span>
             <button
@@ -92,6 +94,7 @@ export function Journey() {
                 reset()
                 clearStars()
                 resetCostumes()
+                setCharacter('panda')
                 setView(look())
                 setConfirmReset(false)
               }}

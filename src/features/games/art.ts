@@ -1,5 +1,3 @@
-import { costumeArt } from '../costumes/costumeArt'
-import type { CostumeId } from '../costumes/costumes'
 import type { Paint, Spark } from './Game'
 
 type Lines = {
@@ -154,7 +152,7 @@ export function drawPhoto(
   ctx.restore()
 }
 
-function ellipse(
+export function ellipse(
   ctx: CanvasRenderingContext2D,
   x: number,
   y: number,
@@ -227,28 +225,6 @@ export function drawSparks({ calm, ctx }: Paint, sparks: Spark[]) {
     star(ctx, x, y, 4 + life * 9, color)
 }
 
-/** One paper piece of Panda, with a thin shadow on the piece behind it. */
-const part: typeof ellipse = (ctx, x, y, width, height, color, turn = 0) => {
-  ellipse(ctx, x + 0.9, y + 2.2, width, height, 'rgb(38 10 24 / 24%)', turn)
-  ellipse(ctx, x, y, width, height, color, turn)
-}
-
-/** Soft light on something round. */
-function shine(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  size: number,
-) {
-  const light = ctx.createRadialGradient(x, y, 1, x, y, size)
-  light.addColorStop(0, 'rgb(255 236 190 / 60%)')
-  light.addColorStop(1, 'rgb(255 236 190 / 0%)')
-  ctx.fillStyle = light
-  ctx.beginPath()
-  ctx.arc(x, y, size, 0, Math.PI * 2)
-  ctx.fill()
-}
-
 /** The striped kite that holds Panda up. */
 export function drawKite(ctx: CanvasRenderingContext2D, time: number) {
   const flap = Math.sin(time * 9) * 3
@@ -287,141 +263,4 @@ export function drawKite(ctx: CanvasRenderingContext2D, time: number) {
     })
     ctx.restore()
   }
-}
-
-/** Panda, looking right. `x` and `y` are the middle of his body. */
-export function drawPanda(
-  ctx: CanvasRenderingContext2D,
-  pose: {
-    angle?: number
-    blink?: boolean
-    costume?: CostumeId
-    legs?: number
-    mood?: 'happy' | 'oops'
-    /** An open mouth that smiles, not one that breathes in. */
-    laugh?: boolean
-    /** 0 is closed and 1 is wide open. */
-    mouth?: number
-    size?: number
-    /** More than 1 is short and wide. Less than 1 is tall and thin. */
-    squash?: number
-    tail?: number
-    x: number
-    y: number
-  },
-) {
-  const {
-    angle = 0,
-    blink = false,
-    costume = 'explorer',
-    laugh = false,
-    legs = 0,
-    mood = 'happy',
-    mouth = 0,
-    size = 1,
-    squash = 1,
-    tail = 0,
-    x,
-    y,
-  } = pose
-  const outfit = costumeArt[costume]
-  const rust = '#e8703a'
-  const dark = '#5a2c22'
-  const cream = '#fff6e6'
-  ctx.save()
-  ctx.translate(x, y)
-  ctx.rotate(angle)
-  ctx.scale(size * squash, size / squash)
-
-  // A thick tail with rings, from the back of the body.
-  const rings = 9
-  for (let ring = rings; ring >= 0; ring -= 1) {
-    const along = ring / rings
-    part(
-      ctx,
-      -16 - along * 36,
-      14 - Math.sin(along * 2.2 + tail) * 17 * along - along * 6,
-      9.5 - along * 1.5,
-      9.5 - along * 1.5,
-      ring === rings ? dark : ring % 3 === 1 ? '#f3a56b' : rust,
-    )
-  }
-
-  outfit.back?.(ctx, tail)
-  part(ctx, -9, 29 - legs * 4, 7, 9, dark, -legs * 0.8)
-  part(ctx, 10, 29 + legs * 2, 7, 9, dark, -legs * 0.8)
-  part(ctx, 0, 14, 21, 20, rust)
-  part(ctx, 6, 17, 12, 13, dark)
-  part(ctx, 18, 12 - legs * 6, 6, 10, dark, -0.9 - legs * 0.4)
-
-  outfit.body?.(ctx, tail)
-
-  // Ears and head
-  part(ctx, -17, -37, 10, 11, dark, -0.4)
-  part(ctx, 19, -37, 10, 11, dark, 0.4)
-  part(ctx, -17, -36, 6.5, 7.5, cream, -0.4)
-  part(ctx, 19, -36, 6.5, 7.5, cream, 0.4)
-  part(ctx, 1, -20, 29, 24.5, rust)
-  shine(ctx, -5, -30, 24)
-  part(ctx, -17, -13, 9, 10, cream, 0.4)
-  part(ctx, 21, -13, 8, 10, cream, -0.4)
-  part(ctx, -8, -30, 5, 3.5, cream, -0.4)
-  part(ctx, 14, -30, 5, 3.5, cream, 0.4)
-  part(ctx, 4, -10, 13, 9.5, cream)
-  ellipse(ctx, -15.5, -10, 5, 3.2, 'rgb(255 120 140 / 60%)')
-  ellipse(ctx, 22, -10, 4.6, 3.2, 'rgb(255 120 140 / 60%)')
-
-  outfit.mask?.(ctx, tail)
-
-  if (mood === 'oops') {
-    ctx.strokeStyle = '#21100a'
-    ctx.lineWidth = 3
-    ctx.lineCap = 'round'
-    for (const eye of [-7, 14]) {
-      ctx.beginPath()
-      ctx.moveTo(eye - 4, -25)
-      ctx.lineTo(eye + 4, -18)
-      ctx.moveTo(eye + 4, -25)
-      ctx.lineTo(eye - 4, -18)
-      ctx.stroke()
-    }
-  } else if (blink) {
-    ctx.strokeStyle = '#21100a'
-    ctx.lineWidth = 2.6
-    ctx.lineCap = 'round'
-    for (const eye of [-7, 14]) {
-      ctx.beginPath()
-      ctx.arc(eye, -23, 5, 0.4, Math.PI - 0.4)
-      ctx.stroke()
-    }
-  } else {
-    for (const eye of [-7, 14]) {
-      ellipse(ctx, eye, -21, 5.2, 6.8, '#2a1030')
-      ellipse(ctx, eye, -17.6, 3.2, 2.5, '#8a4a78')
-      ellipse(ctx, eye + 1.2, -23.6, 2.3, 2.6, 'white')
-      ellipse(ctx, eye - 1.9, -18.4, 1, 1.1, 'white')
-    }
-  }
-  if (laugh) {
-    ctx.fillStyle = '#6b1f1f'
-    ctx.beginPath()
-    ctx.moveTo(-4, -10)
-    ctx.quadraticCurveTo(5, -7, 14, -10)
-    ctx.quadraticCurveTo(13, 3, 5, 3)
-    ctx.quadraticCurveTo(-3, 3, -4, -10)
-    ctx.fill()
-    ellipse(ctx, 5, -0.6, 4.6, 2.6, '#ff8a8a')
-  } else if (mouth > 0.05) {
-    ellipse(ctx, 7, -7, 4 + mouth * 9, 2 + mouth * 11, '#6b1f1f')
-    ellipse(ctx, 7, -3 + mouth * 3, 2 + mouth * 5, 1 + mouth * 4, '#ff8a8a')
-  } else {
-    ctx.strokeStyle = '#4a2417'
-    ctx.lineWidth = 2
-    ctx.beginPath()
-    ctx.arc(4, -10, 5, 0.3, Math.PI - 0.3)
-    ctx.stroke()
-  }
-  ellipse(ctx, 5, -14 - mouth * 4, 4.2, 3, '#21100a')
-  outfit.top?.(ctx, tail)
-  ctx.restore()
 }

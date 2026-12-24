@@ -20,7 +20,7 @@ import {
   HomeText,
   OptionButton,
   Page,
-  Panda,
+  Hero,
   SpeakButton,
   StepHeading,
   TopBar,
@@ -83,7 +83,7 @@ function Round({ isLast, onDone, round }: RoundProps) {
     <>
       <StepHeading>What should you do?</StepHeading>
       <div className={styles.listen}>
-        <Panda mood={picked ? (solved ? 'happy' : 'thinking') : 'calm'} />
+        <Hero mood={picked ? (solved ? 'happy' : 'thinking') : 'calm'} />
         <div>
           <button
             className={styles.teacherBubble}

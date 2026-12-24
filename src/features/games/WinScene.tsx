@@ -1,5 +1,5 @@
 import { Confetti } from '../../lib/Confetti'
-import { useCostume } from '../costumes/useCostume'
+import { useLook } from '../characters/useLook'
 import { Diorama } from './Diorama'
 import styles from './Games.module.css'
 import type { World } from './scenery'
@@ -18,7 +18,7 @@ export function WinScene({
       <Diorama
         act="win"
         className={styles.winScene}
-        costume={useCostume()}
+        look={useLook()}
         ground="#fffaf3"
         label={stars === undefined ? undefined : `${stars} of 3 stars`}
         stars={stars}

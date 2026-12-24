@@ -1,0 +1,51 @@
+.picker {
+  margin-bottom: 1.4rem;
+  color: white;
+}
+
+.picker h2 {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-title);
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.picker > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.picker button {
+  display: grid;
+  flex: 0 1 17rem;
+  min-width: 0;
+  padding: 0.6rem 0.8rem 1rem;
+  justify-items: center;
+  color: #102c50;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  background: #dff2ff;
+  border: 0.35rem solid transparent;
+  border-radius: 2rem 1.7rem 2.1rem 1.8rem;
+}
+
+.picker button[aria-pressed='true'] {
+  background: #fff3c2;
+  border-color: #ffc21a;
+}
+
+.picker canvas {
+  width: min(100%, 11rem);
+  height: auto;
+}
+
+@media (max-width: 600px) {
+  .picker > div {
+    flex-wrap: nowrap;
+  }
+}
