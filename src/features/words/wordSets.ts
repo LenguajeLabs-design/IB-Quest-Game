@@ -1,9 +1,10 @@
 import { places } from '../../content/places'
-import type { PlaceId } from '../../content/schemas/places'
+import type { PlaceId, PlaceWord } from '../../content/schemas/places'
 import { loadStars } from '../games/gameStars'
 import { challengeWords, type ChallengeWord } from '../river/challengeRounds'
 import { loadProgress } from '../river/progress'
 
+type WordCard = Pick<PlaceWord, 'icon' | 'id' | 'meaning' | 'photo' | 'word'>
 export type WordSetId = 'river' | PlaceId
 
 const riverIcons: Record<string, string> = {
@@ -25,7 +26,7 @@ export const wordSets = [
     wordsName: 'Inquiry words',
     icon: '🌊',
     path: '/river',
-    words: challengeWords.map(({ id, meaning, word }) => ({
+    words: challengeWords.map(({ id, meaning, word }): WordCard => ({
       id,
       icon: riverIcons[id] ?? '⭐',
       meaning,
@@ -38,7 +39,7 @@ export const wordSets = [
     wordsName,
     icon,
     path: `/places/${id}`,
-    words: trails.flatMap(({ words }) => words),
+    words: trails.flatMap(({ words }): WordCard[] => words),
   })),
 ]
 

@@ -19,6 +19,10 @@ const translations: Record<string, Record<HomeLanguage, string>> = {
   ...placeContentTranslations,
   ...placeUiTranslations,
 }
+/** The home-language version, or undefined when it is missing. */
+export const translateTo = (id: HomeLanguage, text: string) =>
+  translations[text]?.[id]
+
 const listeners = new Set<() => void>()
 
 function load(): HomeLanguage | null {
@@ -55,6 +59,6 @@ export function useHomeLanguage() {
   return {
     language: findHomeLanguage(id),
     /** The home-language version, or undefined when support is off or missing. */
-    translate: (text: string) => (id ? translations[text]?.[id] : undefined),
+    translate: (text: string) => (id ? translateTo(id, text) : undefined),
   }
 }

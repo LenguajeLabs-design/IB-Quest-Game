@@ -1,9 +1,10 @@
 import { useSyncExternalStore } from 'react'
-import { BAR_SECONDS, playBar, playNote } from './tune'
+import { BAR_SECONDS, bars, playNote } from './tune'
 
 const STORAGE_KEY = 'ib-quest:music:v1'
-const NORMAL_VOLUME = 0.32
+const NORMAL_VOLUME = 0.26
 const QUIET_VOLUME = 0.05
+const LOOP_FROM = 0.3
 
 const effects = {
   correct: [79, 84],
@@ -22,9 +23,7 @@ let allowed = true
 let quiet = false
 let context: AudioContext | undefined
 let musicOutput: GainNode | undefined
-let timer: number | undefined
-let nextBar = 0
-let nextBarTime = 0
+let loading = false
 
 function loadChoice() {
   try {
@@ -34,32 +33,36 @@ function loadChoice() {
   }
 }
 
-function scheduleBars() {
-  if (!context || !musicOutput) return
-  while (nextBarTime < context.currentTime + 1.5) {
-    playBar(context, musicOutput, nextBar, nextBarTime)
-    nextBar += 1
-    nextBarTime += BAR_SECONDS
+/** The tune is a recording, so that games have the whole device to run on. */
+async function loadTheme(ready: AudioContext, output: AudioNode) {
+  try {
+    const file = await fetch(`${import.meta.env.BASE_URL}music/theme.m4a`)
+    if (!file.ok) throw new Error('No music')
+    const theme = ready.createBufferSource()
+    theme.buffer = await ready.decodeAudioData(await file.arrayBuffer())
+    // The recording is a little longer than the tune, so that it can go round
+    // without a gap. The loop starts after the silence some devices add.
+    theme.loop = true
+    theme.loopStart = LOOP_FROM
+    theme.loopEnd = LOOP_FROM + bars.length * BAR_SECONDS
+    theme.connect(output)
+    theme.start()
+  } catch {
+    // The game works without music. The next tap tries again.
+    loading = false
   }
-}
-
-function stop() {
-  window.clearInterval(timer)
-  timer = undefined
-  void context?.suspend()
 }
 
 function update() {
   if (!context) return
   if (!enabled || !allowed || document.hidden) {
-    stop()
+    void context.suspend()
     return
   }
   void context.resume()
-  if (timer !== undefined) return
-  nextBarTime = Math.max(nextBarTime, context.currentTime + 0.1)
-  scheduleBars()
-  timer = window.setInterval(scheduleBars, 400)
+  if (loading || !musicOutput) return
+  loading = true
+  void loadTheme(context, musicOutput)
 }
 
 /** Browsers only allow sound after a tap, so call this from a tap or key. */

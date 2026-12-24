@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { speak } from '../../lib/speech'
 import { HomeText, Page, PandaHeader } from '../river/parts'
+import { Photo } from '../river/Photo'
 import { useHomeLanguage } from '../river/useHomeLanguage'
 import styles from './Words.module.css'
 import { collectedWords, wordSets, wordTotal } from './wordSets'
@@ -51,13 +52,17 @@ export function Words() {
         ))}
       </div>
       <ul className={styles.words}>
-        {set.words.map(({ icon, id, meaning, word }) => {
+        {set.words.map(({ icon, id, meaning, word, photo }) => {
           const mine = collected.has(id)
           const home = translate(word)
           return (
             <li className={mine ? styles.mine : ''} key={id}>
               <button type="button" onClick={() => hear(word, meaning)}>
-                <span aria-hidden="true">{icon}</span>
+                {photo ? (
+                  <Photo className={styles.photo} decorative id={photo} />
+                ) : (
+                  <span aria-hidden="true">{icon}</span>
+                )}
                 <strong>
                   {word}
                   <HomeText text={word} />

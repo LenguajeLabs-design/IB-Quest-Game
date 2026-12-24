@@ -1,5 +1,5 @@
 /**
- * Photos used in Inquiry River. Every photo is licensed CC BY 2.0, which asks
+ * Photos used in the game. Every photo is licensed CC BY 2.0, which asks
  * us to name the photographer and say that the photo was changed.
  */
 export const photos = {
@@ -207,6 +207,67 @@ export const photos = {
     title: 'DUKE AND DAISY - Adopted',
     author: 'Nora Morgan',
     source: 'https://www.flickr.com/photos/noramorgan/6971435468',
+  },
+  'bug-in-hand': {
+    alt: 'A small round bug curled on someone’s hand',
+    title: 'IMG_5849',
+    author: 'mriggen',
+    source: 'https://www.flickr.com/photos/riggenransom/4848769163',
+  },
+  'library-chair': {
+    alt: 'Someone reading in a green chair, with bookshelves all around',
+    title: 'BUGA_2011_ 022',
+    author: 'Ralf Schulze',
+    source: 'https://www.flickr.com/photos/rs-foto/5639080706',
+  },
+  'chess-friends': {
+    alt: 'Two children thinking about a game of chess',
+    title:
+      '요즘 애들이 체스를 배워서 저녁마다 열심히 하고 있는 중. 용돈 모아 큰 체스 살 정도로 매니아...',
+    author: 'Channy Yun',
+    source: 'https://www.flickr.com/photos/seokchanyun/6568628045',
+  },
+  'talk-to-group': {
+    alt: 'A man using his hands to explain an idea to a group',
+    title: 'College Fair - 2014 - Hill - 2',
+    author: 'Lacey  Loftin',
+    source: 'https://www.flickr.com/photos/riseupms/15620309763',
+  },
+  'match-handshake': {
+    alt: 'Two wrestlers shaking hands before a fair match',
+    title: 'MaristWrestling2012-2013-WoodwardWarEagle-0376',
+    author: 'John Trainor',
+    source: 'https://www.flickr.com/photos/trainor/8299191552',
+  },
+  'hammock-talk': {
+    alt: 'Two friends talking and listening in a hammock',
+    title: 'IMG_0254',
+    author: '準建築人手札網站 Forgemind ArchiMedia',
+    source: 'https://www.flickr.com/photos/eager/15049644089',
+  },
+  'holding-hands': {
+    alt: 'One friend holding another friend’s hand',
+    title: 'friends',
+    author: 'woolennium',
+    source: 'https://www.flickr.com/photos/woolennium/270903071',
+  },
+  'stepping-stones': {
+    alt: 'A child leaping across stepping stones',
+    title: 'Jump over the sun',
+    author: 'Hide',
+    source: 'https://www.flickr.com/photos/heyeased-n/7215549796',
+  },
+  'bike-help': {
+    alt: 'A child learning to ride a bike outside with help',
+    title: 'DSCF0096',
+    author: 'Austen Squarepants',
+    source: 'https://www.flickr.com/photos/swruler/221110425',
+  },
+  'careful-writing': {
+    alt: 'A student thinking and writing',
+    title: 'students signing up for activities',
+    author: 'Rex Pe',
+    source: 'https://www.flickr.com/photos/goldendragon613/296795763',
   },
 } as const
 

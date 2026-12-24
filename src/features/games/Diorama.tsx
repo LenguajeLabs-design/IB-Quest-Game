@@ -100,7 +100,7 @@ function drawWin(ctx: CanvasRenderingContext2D, show: Show) {
     size: 1.7,
     squash: 1 + (hop < 3 ? 0.05 : -0.02),
     tail: time * 3,
-    mouth: 0.45,
+    laugh: true,
     x: middle,
     y: (stars === undefined ? 312 : 334) - hop,
   })

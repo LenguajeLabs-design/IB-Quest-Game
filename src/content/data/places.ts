@@ -28,6 +28,7 @@ export const placesData: PlaceContent[] = [
           {
             id: 'inquirer',
             icon: '🔍',
+            photo: 'bug-in-hand',
             word: 'Inquirer',
             meaning: 'Someone who is curious and asks questions.',
             clue: 'Leo sees a strange bug. He asks, “What is it? Where does it live?”',
@@ -35,6 +36,7 @@ export const placesData: PlaceContent[] = [
           {
             id: 'knowledgeable',
             icon: '📚',
+            photo: 'library-chair',
             word: 'Knowledgeable',
             meaning:
               'Someone who learns about many things and uses what they know.',
@@ -43,6 +45,7 @@ export const placesData: PlaceContent[] = [
           {
             id: 'thinker',
             icon: '🧩',
+            photo: 'chess-friends',
             word: 'Thinker',
             meaning: 'Someone who thinks carefully to solve problems.',
             clue: 'The puzzle is hard. Sam tries to work it out, step by step.',
@@ -50,6 +53,7 @@ export const placesData: PlaceContent[] = [
           {
             id: 'communicator',
             icon: '💬',
+            photo: 'talk-to-group',
             word: 'Communicator',
             meaning: 'Someone who shares ideas well and listens to others.',
             clue: 'Mei explains her idea with words and a drawing. Then she listens to the others.',
@@ -57,6 +61,7 @@ export const placesData: PlaceContent[] = [
           {
             id: 'principled',
             icon: '⚖️',
+            photo: 'match-handshake',
             word: 'Principled',
             meaning: 'Someone who is honest and fair.',
             clue: 'Omar breaks a rule by accident. He tells the truth about it.',
@@ -71,6 +76,7 @@ export const placesData: PlaceContent[] = [
           {
             id: 'open-minded',
             icon: '🚪',
+            photo: 'hammock-talk',
             word: 'Open-minded',
             meaning:
               'Someone who listens to ideas that are different from their own.',
@@ -79,6 +85,7 @@ export const placesData: PlaceContent[] = [
           {
             id: 'caring',
             icon: '💛',
+            photo: 'holding-hands',
             word: 'Caring',
             meaning: 'Someone who is kind and helps others.',
             clue: 'A new student is sad. Kai sits with them and helps.',
@@ -86,6 +93,7 @@ export const placesData: PlaceContent[] = [
           {
             id: 'risk-taker',
             icon: '🧗',
+            photo: 'stepping-stones',
             word: 'Risk-taker',
             meaning: 'Someone who is brave and tries new things.',
             clue: 'Nina is nervous, but she sings on a stage for the first time.',
@@ -93,6 +101,7 @@ export const placesData: PlaceContent[] = [
           {
             id: 'balanced',
             icon: '🤸',
+            photo: 'bike-help',
             word: 'Balanced',
             meaning: 'Someone who makes time for learning, play and rest.',
             clue: 'Tom does his homework, plays outside and goes to bed on time.',
@@ -100,6 +109,7 @@ export const placesData: PlaceContent[] = [
           {
             id: 'reflective',
             icon: '🪞',
+            photo: 'careful-writing',
             word: 'Reflective',
             meaning:
               'Someone who thinks about what went well and what to do better.',
