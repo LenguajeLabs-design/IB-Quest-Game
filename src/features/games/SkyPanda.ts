@@ -179,7 +179,7 @@ export class SkyPanda extends Game {
       this.oops = 1
       this.wrong(
         { word: picked.word, text: picked.meaning },
-        { title: word.word, detail: word.meaning },
+        { photo: word.photo, title: word.word, detail: word.meaning },
       )
     }
     this.gates = []

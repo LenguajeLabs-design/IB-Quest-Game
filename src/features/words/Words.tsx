@@ -52,17 +52,13 @@ export function Words() {
         ))}
       </div>
       <ul className={styles.words}>
-        {set.words.map(({ icon, id, meaning, word, photo }) => {
+        {set.words.map(({ id, meaning, word, photo }) => {
           const mine = collected.has(id)
           const home = translate(word)
           return (
             <li className={mine ? styles.mine : ''} key={id}>
               <button type="button" onClick={() => hear(word, meaning)}>
-                {photo ? (
-                  <Photo className={styles.photo} decorative id={photo} />
-                ) : (
-                  <span aria-hidden="true">{icon}</span>
-                )}
+                <Photo className={styles.photo} decorative id={photo} />
                 <strong>
                   {word}
                   <HomeText text={word} />

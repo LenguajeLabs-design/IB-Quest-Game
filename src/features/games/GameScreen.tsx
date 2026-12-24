@@ -12,6 +12,7 @@ import {
   StepHeading,
   TopBar,
 } from '../river/parts'
+import { Photo } from '../river/Photo'
 import river from '../river/River.module.css'
 import { useHomeLanguage } from '../river/useHomeLanguage'
 import { NewCostumes } from '../costumes/NewCostumes'
@@ -201,8 +202,9 @@ function Finished({
       </p>
       {game.toPractise.length ? (
         <ul className={river.practiseList}>
-          {game.toPractise.map(({ detail, title }) => (
+          {game.toPractise.map(({ detail, photo, title }) => (
             <li key={title}>
+              <Photo decorative id={photo} />
               <div>
                 <strong>
                   {title}

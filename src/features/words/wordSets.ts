@@ -4,19 +4,8 @@ import { loadStars } from '../games/gameStars'
 import { challengeWords, type ChallengeWord } from '../river/challengeRounds'
 import { loadProgress } from '../river/progress'
 
-type WordCard = Pick<PlaceWord, 'icon' | 'id' | 'meaning' | 'photo' | 'word'>
+type WordCard = Pick<PlaceWord, 'id' | 'meaning' | 'photo' | 'word'>
 export type WordSetId = 'river' | PlaceId
-
-const riverIcons: Record<string, string> = {
-  'central-idea': '💡',
-  'lines-of-inquiry': '🌊',
-  'tuning-in': '📻',
-  'finding-out': '🔎',
-  'sorting-out': '🗂️',
-  'going-further': '🚀',
-  'making-conclusions': '🧠',
-  'taking-action': '🙌',
-}
 
 /** Every word in the game, grouped by the place that teaches it. */
 export const wordSets = [
@@ -26,10 +15,10 @@ export const wordSets = [
     wordsName: 'Inquiry words',
     icon: '🌊',
     path: '/river',
-    words: challengeWords.map(({ id, meaning, word }): WordCard => ({
+    words: challengeWords.map(({ id, meaning, photo, word }): WordCard => ({
       id,
-      icon: riverIcons[id] ?? '⭐',
       meaning,
+      photo,
       word,
     })),
   },
@@ -72,8 +61,9 @@ export function getSkyWords(id: WordSetId = 'river'): SkyWords {
   return {
     label: place.question,
     words: place.trails.flatMap(({ words }) =>
-      words.map(({ clue, id: wordId, meaning, word }) => ({
+      words.map(({ clue, id: wordId, meaning, photo, word }) => ({
         id: wordId,
+        photo,
         word,
         meaning,
         action: word,

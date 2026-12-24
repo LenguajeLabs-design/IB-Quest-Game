@@ -87,17 +87,8 @@ function Meet({ onReady, words }: { onReady: () => void; words: PlaceWord[] }) {
   const label = isLast ? 'I am ready to play' : 'Next word'
   return (
     <>
-      <div
-        className={`${styles.meet} ${item.photo ? styles.meetPhoto : ''}`}
-        key={item.id}
-      >
-        {item.photo ? (
-          <Photo className={styles.wordPhoto} id={item.photo} />
-        ) : (
-          <span aria-hidden="true" className={styles.wordIcon}>
-            {item.icon}
-          </span>
-        )}
+      <div className={`${styles.meet} ${styles.meetPhoto}`} key={item.id}>
+        <Photo className={styles.wordPhoto} id={item.photo} />
         <div>
           <p className={styles.kicker}>
             Meet the word
@@ -178,11 +169,7 @@ function Question({
         </p>
         <SpeakButton label="Hear the story" text={word.clue} />
       </div>
-      <div
-        className={`${river.options} ${
-          choices.every(({ photo }) => photo) ? styles.photoChoices : ''
-        }`}
-      >
+      <div className={`${river.options} ${styles.photoChoices}`}>
         {choices.map((choice) => (
           <button
             aria-pressed={picked?.id === choice.id}
@@ -197,11 +184,7 @@ function Question({
             type="button"
             onClick={() => pick(choice)}
           >
-            {choice.photo ? (
-              <Photo decorative id={choice.photo} />
-            ) : (
-              <span aria-hidden="true">{choice.icon}</span>
-            )}
+            <Photo decorative id={choice.photo} />
             <strong>{choice.word}</strong>
           </button>
         ))}
@@ -262,8 +245,9 @@ function Win({
       </p>
       {missed.length ? (
         <ul className={river.practiseList}>
-          {missed.map(({ id, meaning, word }) => (
+          {missed.map(({ id, meaning, photo, word }) => (
             <li key={id}>
+              <Photo decorative id={photo} />
               <div>
                 <strong>
                   {word}

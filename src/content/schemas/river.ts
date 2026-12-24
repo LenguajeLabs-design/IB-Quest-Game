@@ -122,6 +122,8 @@ export const RiverContentSchema = z
         z
           .object({
             id: SlugSchema,
+            /** A real photo that shows what the word means. */
+            photo: PhotoSchema,
             action: TextSchema,
             teacherSays: z.array(TextSchema).min(1),
           })

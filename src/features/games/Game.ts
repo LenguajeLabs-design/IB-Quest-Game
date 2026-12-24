@@ -32,7 +32,7 @@ export const idleInput: GameInput = {
 
 export type Prompt = { label: string; text: string }
 export type GameFeedback = { good: boolean; text: string; word?: string }
-export type Practice = { detail: string; title: string }
+export type Practice = { detail: string; photo: PhotoId; title: string }
 
 export const levels = [1, 2, 3] as const
 export type Level = (typeof levels)[number]

@@ -8,6 +8,8 @@ import { speak } from '../../lib/speech'
 import { HeroPicture } from '../characters/HeroPicture'
 import { useCharacter } from '../characters/useCharacter'
 import { useCostume } from '../costumes/useCostume'
+import type { PhotoId } from '../../content/data/photos'
+import { Photo } from './Photo'
 import { joinHome } from './homeSentence'
 import { artUrl, type Art } from './artUrl'
 import styles from './River.module.css'
@@ -322,10 +324,12 @@ export function Feedback({
 export function OptionButton({
   onPick,
   option,
+  photo,
   picked,
 }: {
   onPick: () => void
   option: RiverOption
+  photo?: PhotoId | undefined
   picked: boolean
 }) {
   const state = picked ? (option.correct ? styles.right : styles.wrong) : ''
@@ -333,12 +337,15 @@ export function OptionButton({
     <div className={styles.optionRow}>
       <button
         aria-pressed={picked}
-        className={`${styles.option} ${state}`}
+        className={`${styles.option} ${photo ? styles.photoOption : ''} ${state}`}
         type="button"
         onClick={onPick}
       >
-        {option.text}
-        <HomeText text={option.text} />
+        {photo ? <Photo decorative id={photo} /> : null}
+        <span>
+          {option.text}
+          <HomeText text={option.text} />
+        </span>
       </button>
       <SpeakButton label={`Hear: ${option.text}`} text={option.text} />
     </div>

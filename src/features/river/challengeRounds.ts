@@ -1,3 +1,4 @@
+import type { PhotoId } from '../../content/data/photos'
 import { riverContent } from '../../content/river'
 import type { RiverOption } from '../../content/schemas/river'
 
@@ -11,7 +12,7 @@ export const challengeWords = riverContent.challenge.map((item) => {
 
 export type ChallengeWord = (typeof challengeWords)[number]
 export type ChallengeRound = {
-  options: RiverOption[]
+  options: (RiverOption & { photo: PhotoId })[]
   teacherSays: string
   word: ChallengeWord
 }
@@ -31,6 +32,7 @@ export function makeRound(word: ChallengeWord): ChallengeRound {
     teacherSays: shuffle(word.teacherSays)[0] ?? word.word,
     options: shuffle([word, ...others.slice(0, 2)]).map((option) => ({
       id: option.id,
+      photo: option.photo,
       text: option.action,
       correct: option.id === word.id,
       feedback: option.word,

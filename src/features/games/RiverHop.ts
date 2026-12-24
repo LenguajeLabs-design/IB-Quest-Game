@@ -203,7 +203,11 @@ export class RiverHop extends Game {
       stone.hidden = true
       this.wrong(
         { word: stone.step.word, text: stone.step.meaning },
-        { title: this.target.word, detail: this.target.meaning },
+        {
+          photo: this.target.photo,
+          title: this.target.word,
+          detail: this.target.meaning,
+        },
       )
     } else {
       // Missing every stone is a slip, not a wrong answer.
