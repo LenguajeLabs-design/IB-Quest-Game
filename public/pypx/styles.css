@@ -124,3 +124,25 @@ footer { font-size: .86rem; display: flex; gap: 12px; flex-wrap: wrap; justify-c
 @media print { .topbar,.primary,.outline,.speech-status,.stage-grid,.progress,.example-tabs,footer { display:none !important; } .hero { display: block; background: white; color: #111; min-height: 0; } .hero-copy { padding: 15px; color: #111; } .hero-img { max-height: 180px; } .hero .eyebrow,.hero .quiet { color: #333; } .wrap { padding: 12px; } .detail { box-shadow: none; } }
 .example-picture { aspect-ratio: 1; min-height: 0; align-self: center; width: 100%; }
 @media (max-width: 700px) { .example-picture { aspect-ratio: 1; min-height: 0; } }
+
+/* Read-aloud controls remain available when learners scroll to another section. */
+.audio-controls { position: sticky; top: 0; z-index: 5; background: var(--white); border-bottom: 1px solid var(--line); box-shadow: 0 3px 10px #133b3210; }
+.audio-control-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; width: 100%; padding: 8px max(4vw, 18px); }
+.audio-status { flex: 1 1 180px; min-width: 0; color: var(--muted); font-size: .88rem; }
+.audio-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.audio-button { padding: 7px 11px; min-height: 44px; border: 1px solid #9eb5a8; border-radius: 8px; color: var(--deep); background: var(--white); font-size: .88rem; font-weight: 700; }
+.audio-button:not(:disabled):hover { background: #e3eee7; }
+.speak-text { display: inline-grid; place-items: center; width: 44px; min-width: 44px; height: 44px; margin: 0 0 0 6px; padding: 0; border: 1px solid #9eb5a8; border-radius: 50%; color: var(--deep); background: var(--white); vertical-align: middle; line-height: 1; }
+.speak-text::before, .speak-word::before { content: '🔊'; font-size: 1rem; }
+.speak-text:not(:disabled):hover, .speak-word:not(:disabled):hover { background: #e3eee7; }
+.speak-text.is-current, .speak-word.is-current { background: #ffdf9a; border-color: #aa511b; box-shadow: 0 0 0 2px #aa511b; }
+.speak-text.is-current::before, .speak-word.is-current::before { content: '⏸'; font-size: 1.15rem; }
+.speak-text.is-paused::before, .speak-word.is-paused::before { content: '▶'; }
+.section-heading > p, .example-copy, .mission, .action, .task-panel, .vocab-panel { min-width: 0; }
+@media (max-width: 700px) {
+  html { scroll-padding-top: 135px; }
+  .audio-control-inner { padding: 6px max(4vw, 12px); gap: 4px; }
+  .audio-status { flex-basis: 100%; font-size: .8rem; }
+  .audio-button { padding: 5px 8px; font-size: .82rem; }
+}
+@media print { .audio-controls, .speak-text, .speak-word { display: none !important; } }
