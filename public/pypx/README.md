@@ -12,7 +12,10 @@ have fluent educators review them before use with children.
 
 Speech uses the operating system/browser's available voices and may be
 unavailable for some languages or devices. Only the published instructional
-text is spoken. There is no login, backend, analytics, input capture, or
+text is spoken, one paragraph or learning prompt at a time. The sticky audio
+bar offers pause/resume, stop and a mute toggle (mute lasts for the current
+page visit). Selecting another speaker replaces the current utterance. There
+is no login, backend, analytics, input capture, or
 persistent student progress. Progress is a temporary per-page-visit checklist.
 
 The four original generated field-guide images were supplied in this workspace
@@ -26,5 +29,5 @@ No student photographs, identifying data, or official IB marks are used.
 Run a static server from the repository's `public` folder or start Vite with
 the existing development command. Navigate to `/pypx/`. Test all six stages,
 the four languages, three example paths, progress toggles, PDF link,
-and read-aloud on each target device. A physical school iPad check is
+and paragraph read-aloud, pause/resume, stop and mute on each target device. A physical school iPad check is
 required before a child pilot.
