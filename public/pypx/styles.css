@@ -31,9 +31,11 @@ h4 { font-size: 1.35rem; }
 .topbar { display: flex; align-items: center; gap: 28px; justify-content: space-between; padding: 18px max(4vw, 18px); background: var(--white); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 9px; white-space: nowrap; text-decoration: none; font-size: 1.12rem; font-weight: 640; }
 .compass { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--deep); color: var(--gold); font-size: 1.65rem; }
-.topbar nav { display: flex; flex-wrap: wrap; gap: 20px; font-weight: 650; font-size: .88rem; }
+.topbar nav { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; font-weight: 650; font-size: .88rem; }
 .topbar nav a { text-decoration: none; }
 .topbar nav a:hover { text-decoration: underline; }
+.topbar nav .game-link { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 8px; background: var(--teal); color: white; font-weight: 750; }
+.topbar nav .game-link:hover { background: var(--deep); }
 .language { display: flex; gap: 7px; align-items: center; font-size: .86rem; }
 .language select { background: var(--white); color: var(--ink); border: 1px solid #8ea79e; border-radius: 8px; padding: 8px; min-height: 44px; }
 .hero { display: grid; grid-template-columns: 1fr 1.12fr; min-height: 450px; background: var(--deep); color: white; }

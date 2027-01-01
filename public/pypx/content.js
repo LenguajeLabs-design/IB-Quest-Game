@@ -5,6 +5,7 @@
 window.discoveryContent = {
   ui: {
     skip: ['Skip to inquiry journey','跳到探究之旅','탐구 여정으로 건너뛰기','Zur Forschungsreise springen'],
+    game: ['Play IB Quest Game','玩 IB Quest 游戏','IB Quest 게임 하기','IB Quest spielen'],
     journey: ['Inquiry journey','探究之旅','탐구 여정','Forschungsreise'],
     museum: ['Museum mission','博物馆任务','박물관 미션','Museumsmission'],
     guide: ['Field guide (PDF)','实践指南（PDF）','현장 안내서(PDF)','Entdeckerheft (PDF)'],

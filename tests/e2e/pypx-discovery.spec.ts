@@ -6,9 +6,16 @@ test('PYPX Discovery supports all stages and languages', async ({ page }) => {
   await page.goto('/pypx/')
   await expect(page.locator('#stage-title')).toHaveText('Tune in')
   await expect(page.locator('.stage')).toHaveCount(6)
+  const gameLink = page.locator('a.game-link')
+  await expect(gameLink).toHaveText('Play IB Quest Game')
+  await expect(gameLink).toHaveAttribute(
+    'href',
+    'https://lenguajelabs-design.github.io/IB-Quest-Game/',
+  )
 
   for (const language of ['en', 'zh', 'ko', 'de']) {
     await page.locator('#lang').selectOption(language)
+    await expect(gameLink).toBeVisible()
     for (let i = 0; i < 6; i += 1) {
       await page.locator('.stage').nth(i).click()
       await expect(page.locator('#tasks li')).toHaveCount(3)
