@@ -45,7 +45,7 @@ test('PYPX Discovery supports all stages and languages', async ({ page }) => {
   expect(errors).toEqual([])
 })
 
-test('PYPX read-aloud supports individual text and audio controls', async ({ page }) => {
+test('PYPX individual read-aloud and audio controls', async ({ page }) => {
   await page.addInitScript(() => {
     const data = () => document.documentElement.dataset
     let active: SpeechSynthesisUtterance | null = null
@@ -79,7 +79,7 @@ test('PYPX read-aloud supports individual text and audio controls', async ({ pag
         },
       },
     })
-    document.addEventListener('speech-test-end', () => {
+    document.addEventListener('speech-end', () => {
       active?.dispatchEvent(new Event('end'))
       active = null
       data().speechState = 'stopped'
@@ -124,7 +124,7 @@ test('PYPX read-aloud supports individual text and audio controls', async ({ pag
   await expect(root).toHaveAttribute('data-speech-text', exampleText)
   await expect(root).toHaveAttribute('data-speech-count', '2')
   await expect(speaker).not.toHaveClass(/is-current/)
-  await page.evaluate(() => document.dispatchEvent(new Event('speech-test-end')))
+  await page.evaluate(() => document.dispatchEvent(new Event('speech-end')))
   await expect(stop).toBeDisabled()
   await expect(pause).toBeDisabled()
 
@@ -147,7 +147,7 @@ test('PYPX read-aloud supports individual text and audio controls', async ({ pag
   await expect(root).toHaveAttribute('data-speech-count', '4')
   await speaker.click()
   await expect(root).toHaveAttribute('data-speech-lang', 'zh-CN')
-  await page.locator('#frames .frame > div').first().locator('.speak-text').click()
+  await page.locator('#frames .frame .speak-text').first().click()
   await expect(root).toHaveAttribute('data-speech-lang', 'en-US')
   await page.locator('#next').click()
   await expect(root).toHaveAttribute('data-speech-state', 'stopped')
