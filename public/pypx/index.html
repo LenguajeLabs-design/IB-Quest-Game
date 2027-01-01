@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A multilingual Grade 5 PYP Exhibition inquiry field guide.">
+  <meta name="theme-color" content="#123a37">
+  <title>PYPX Discovery — Inquiry Field Guide</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./content.js" defer></script>
+  <script src="./discovery.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#journey" data-t="skip">Skip to the inquiry journey</a>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="compass" aria-hidden="true">✦</span><span>PYPX <strong>Discovery</strong></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#journey" data-t="journey">Inquiry journey</a>
+      <a href="#museum" data-t="museum">Museum mission</a>
+      <a href="./assets/field-guide.pdf" target="_blank" rel="noopener" data-t="guide">Field guide (PDF)</a>
+    </nav>
+    <div class="language"><label for="lang" data-t="language">Language</label><select id="lang">
+      <option value="en">English</option><option value="zh">简体中文</option><option value="ko">한국어</option><option value="de">Deutsch</option>
+    </select></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-t="eyebrow">GRADE 5 · PYP EXHIBITION</p>
+        <h1 data-t="heroTitle">Every big discovery starts with a question.</h1>
+        <p class="intro" data-t="heroText">Explore something that matters to you. Follow your curiosity, build knowledge, and share your learning with the world.</p>
+        <a class="primary" href="#journey" data-t="start">Start exploring →</a>
+        <p class="quiet" data-t="heroNote">Six stages · Seven weeks · Your own inquiry</p>
+      </div>
+      <img class="hero-img" src="./assets/hero.webp" alt="Two young explorers looking up at a colorful museum installation" data-alt="heroAlt">
+    </section>
+    <section id="journey" class="section wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-t="mapEyebrow">YOUR INQUIRY MAP</p><h2 data-t="mapTitle">From curiosity to exhibition</h2></div>
+        <p data-t="mapText">Select any stage. Inquiry is not always a straight line — you can return to a stage when you have new questions.</p>
+      </div>
+      <div id="stages" class="stage-grid" role="group" aria-label="Inquiry stages"></div>
+      <p id="progress" class="progress" aria-live="polite"></p>
+      <article id="stage-detail" class="detail" aria-labelledby="stage-title">
+        <div class="detail-top"><div><span id="stage-number" class="eyebrow"></span><h2 id="stage-title" tabindex="-1"></h2><p id="stage-question" class="question"></p></div><button id="speak" type="button" class="outline">🔊 <span data-t="listen">Read aloud</span></button></div>
+        <p id="stage-description" class="lead"></p>
+        <div id="speech-status" class="sr-only" aria-live="polite"></div>
+        <div class="lesson-grid">
+          <section class="task-panel"><h3 data-t="tryTitle">Try these steps</h3><ol id="tasks"></ol><h3 data-t="frameTitle">Words to start with</h3><div id="frames" class="frames"></div></section>
+          <section class="vocab-panel"><h3 data-t="vocabTitle">Inquiry vocabulary</h3><p class="quiet" data-t="vocabNote">Learn the English word and use your language to understand it.</p><div id="vocab"></div></section>
+        </div>
+        <div class="examples">
+          <div class="section-heading"><div><p class="eyebrow" data-t="exampleEyebrow">SEE THE STAGE IN ACTION</p><h3 data-t="exampleTitle">Three inquiry paths</h3></div><p data-t="exampleNote">Choose an example. Use the same thinking for your own topic.</p></div>
+          <div class="example-tabs" id="example-tabs" role="group" aria-label="Worked examples"></div>
+          <div class="example-card"><div id="example-picture" class="example-picture" role="img"></div><div class="example-copy"><h4 id="example-name"></h4><p id="example-content"></p><p id="example-focus" class="takeaway"></p></div></div>
+        </div>
+        <div class="reflection"><div><h3 data-t="checkTitle">Ready to move on?</h3><p id="reflection"></p></div><button id="complete" class="outline" type="button"></button></div>
+        <div class="pager"><button id="prev" class="outline" type="button" data-t="prev">← Previous stage</button><button id="next" class="primary" type="button" data-t="next">Next stage →</button></div>
+      </article>
+    </section>
+    <section id="museum" class="museum-section">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow" data-t="museumEyebrow">FAMILY FIELD MISSION</p><h2 data-t="museumTitle">Become an exhibition detective!</h2></div><a class="outline" href="./assets/field-guide.pdf" target="_blank" rel="noopener" data-t="download">Open printable guide (PDF)</a></div>
+        <div class="museum-intro"><img src="./assets/museum.webp" alt="Four examples of museum experiences: art, fossil, gears and a model city" data-alt="museumAlt" loading="lazy"><div><p class="lead" data-t="museumIntro">Visit a museum or gallery with your family. Find five exhibits you love. Talk, sketch, or take notes; photograph only where allowed.</p><p data-t="museumNote">This is a family adventure, not homework. Let your curiosity lead!</p></div></div>
+        <div id="mission" class="mission-grid"></div>
+        <div class="action-box"><h3 data-t="makeTitle">Now make it yours</h3><p data-t="makeText">Connect one exhibit to your own PYPX topic. What could you make, show, or let visitors try?</p><div id="actions" class="action-grid"></div></div>
+      </div>
+    </section>
+    <section class="wrap final-section"><h2 data-t="finalTitle">Your exhibition is a conversation.</h2><p data-t="finalText">Help visitors experience your learning, ask questions and understand why it matters. Your action can be small and meaningful.</p><a class="primary" href="#journey" data-t="back">Return to the inquiry map ↑</a></section>
+  </main>
+  <footer><span>PYPX Discovery · Federico Orozco</span><span data-t="footer">Independent learning resource · No login or student data collection</span></footer>
+</body>
+</html>

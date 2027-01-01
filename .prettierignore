@@ -5,3 +5,5 @@ playwright-report
 test-results
 pnpm-lock.yaml
 DEVELOPMENT_PLAN.md
+# Standalone static field-guide export, maintained separately from React source.
+public/pypx/
