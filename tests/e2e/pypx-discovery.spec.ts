@@ -18,11 +18,10 @@ test('PYPX Discovery supports six stages and four languages', async ({ page }) =
         await page.locator('#example-tabs button').nth(j).click()
         await expect(page.locator('#example-content')).not.toBeEmpty()
       }
-      const scrollWidth = await page.evaluate(
-        () => document.documentElement.scrollWidth,
-      )
-      const windowWidth = await page.evaluate(() => window.innerWidth)
-      expect(scrollWidth).toBeLessThanOrEqual(windowWidth)
+      const hasOverflow = await page.evaluate(() => {
+        return document.documentElement.scrollWidth > window.innerWidth
+      })
+      expect(hasOverflow).toBe(false)
     }
   }
 
