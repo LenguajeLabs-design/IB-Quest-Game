@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('PYPX Discovery supports six stages and four languages', async ({ page }) => {
+test('PYPX Discovery supports all stages and languages', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/pypx/')
