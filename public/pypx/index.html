@@ -24,6 +24,16 @@
       <option value="en">English</option><option value="zh">简体中文</option><option value="ko">한국어</option><option value="de">Deutsch</option>
     </select></div>
   </header>
+  <div id="audio-controls" class="audio-controls" role="group" aria-label="Read-aloud controls">
+    <div class="audio-control-inner">
+      <p id="speech-status" class="audio-status" role="status" aria-live="polite">Tap a speaker to hear just that text.</p>
+      <div class="audio-buttons">
+        <button id="pause-audio" class="audio-button" type="button" disabled>⏸ <span data-t="pauseAudio">Pause</span></button>
+        <button id="stop-audio" class="audio-button" type="button" disabled>■ <span data-t="stopAudio">Stop</span></button>
+        <button id="mute-audio" class="audio-button" type="button">🔇 <span data-t="muteAudio">Mute audio</span></button>
+      </div>
+    </div>
+  </div>
   <main>
     <section class="hero">
       <div class="hero-copy">
@@ -43,9 +53,8 @@
       <div id="stages" class="stage-grid" role="group" aria-label="Inquiry stages"></div>
       <p id="progress" class="progress" aria-live="polite"></p>
       <article id="stage-detail" class="detail" aria-labelledby="stage-title">
-        <div class="detail-top"><div><span id="stage-number" class="eyebrow"></span><h2 id="stage-title" tabindex="-1"></h2><p id="stage-question" class="question"></p></div><button id="speak" type="button" class="outline">🔊 <span data-t="listen">Read aloud</span></button></div>
+        <div class="detail-top"><div><span id="stage-number" class="eyebrow"></span><h2 id="stage-title" tabindex="-1"></h2><p id="stage-question" class="question"></p></div></div>
         <p id="stage-description" class="lead"></p>
-        <div id="speech-status" class="sr-only" aria-live="polite"></div>
         <div class="lesson-grid">
           <section class="task-panel"><h3 data-t="tryTitle">Try these steps</h3><ol id="tasks"></ol><h3 data-t="frameTitle">Words to start with</h3><div id="frames" class="frames"></div></section>
           <section class="vocab-panel"><h3 data-t="vocabTitle">Inquiry vocabulary</h3><p class="quiet" data-t="vocabNote">Learn the English word and use your language to understand it.</p><div id="vocab"></div></section>
